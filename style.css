@@ -196,3 +196,19 @@ dialog[open]{animation:rise .2s ease-out}
 #chatError{color:#9d391b;font-size:13px}
 #chatError:empty{display:none}
 @media(max-height:520px){#chatPanel .row{height:36px}#chatPanel:not([hidden]){gap:2px}#chatPanel strong{font-size:16px}}
+@media(max-width:900px),(max-height:660px),(pointer:coarse){
+ body.puzzle #guideBox{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);left:50%;transform:translateX(-50%);right:auto;width:min(94vw,340px);max-height:calc(100dvh - 164px - env(safe-area-inset-bottom));z-index:3}
+ body.puzzle #guideBox.fold{left:50%;right:auto;width:min(95vw,414px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:5px 8px;gap:4px}
+ body.puzzle #guideBox.fold :is(#meter,#instruction){display:none}
+ body.puzzle #guideBox.fold #assist{grid-column:1/-1;margin:0}
+ body.puzzle #guideBox.fold #progress{font-size:12px;margin-right:4px;overflow-wrap:anywhere}
+ body.puzzle #guideBox.fold .row{gap:2px}
+ body.puzzle #guideBox.fold :is(#all,#hint){padding:0 8px}
+ body.puzzle #guideBox:not(.fold) #mini{max-height:25dvh;object-fit:contain}
+ body.puzzle #guideBox:not(.fold)>.row:first-child{position:sticky;top:0;background:#fff9ed}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body.puzzle #guideBox,body.puzzle #guideBox.fold{left:auto;right:max(10px,env(safe-area-inset-right));transform:none;bottom:max(8px,env(safe-area-inset-bottom));width:min(55vw,380px);max-height:calc(100dvh - 84px)}
+ body.puzzle footer{left:max(8px,env(safe-area-inset-left));max-width:39vw}
+ body.puzzle #info{white-space:normal}
+}

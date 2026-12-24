@@ -25,11 +25,26 @@ export function puzzle(build,api){
  const lit=new T.MeshStandardMaterial({color:0xffed68,emissive:0xffb811,emissiveIntensity:.7})
  const key=()=> 'pitpit:model:'+model.file
  const found=p=>build.board.some(q=>matches(q,p))
+ const compact=matchMedia('(max-width:900px),(max-height:660px),(pointer:coarse)')
+ compact.addEventListener('change',()=>{if(model)el('guideBox').classList.toggle('fold',compact.matches)})
+ let lastFit=0
+ function fitZoom(){
+  const extent=Math.max(...loose.map(m=>Math.hypot(m.position.x,m.position.z)))+2
+  return Math.min((camera.top-camera.bottom)*.68,(camera.right-camera.left)*.84)/(2*extent)
+ }
+ addEventListener('resize',()=>{
+  if(!model||!loose.length||completed)return
+  const fitted=camera.zoom===lastFit
+  lastFit=fitZoom()
+  if(fitted){
+   camera.zoom=lastFit
+   camera.updateProjectionMatrix()
+  }
+ })
  function frame(){
   stop?.()
   home()
-  const extent=Math.max(...loose.map(m=>Math.hypot(m.position.x,m.position.z)))+2
-  camera.zoom=Math.min((camera.top-camera.bottom)*.68,(camera.right-camera.left)*.84)/(2*extent)
+  camera.zoom=lastFit=fitZoom()
   camera.updateProjectionMatrix()
   api.refresh()
  }
@@ -81,7 +96,7 @@ export function puzzle(build,api){
   el('modelMenu').close()
   el('catalog').hidden=true
   el('tips').hidden=true
-  el('guideBox').classList.toggle('fold',innerWidth<750)
+  el('guideBox').classList.toggle('fold',compact.matches)
   modelTable(true,slots)
   fitBoard()
   levels=[...new Set(pieces.map(p=>p.y))].sort((a,b)=>a-b)

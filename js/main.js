@@ -5,7 +5,7 @@ import {batch,sparkle,twinkle} from './effects.js'
 import {lobby} from './lobby.js'
 import {share} from './shared.js'
 import {setSize} from './rules.js'
-import {fitBoard} from './scene.js'
+import {animateTable,fitBoard} from './scene.js'
 let apiUid,shared,online,networked=false,locked={}
 import {puzzle} from './puzzle.js'
 import {workshop} from './workshop.js'
@@ -295,8 +295,8 @@ online=lobby({
  }
 })
 if(!online.joining)game.resume()
-renderer.setAnimationLoop(()=>{
- if(!dirty)return
+renderer.setAnimationLoop(now=>{
+ if(!animateTable(now,dirty)&&!dirty)return
  dirty=twinkle()
  if(ghost.visible&&candidate){
   position(ghost,candidate)

@@ -1,3 +1,4 @@
+import {companions} from './companions.js'
 import {prefs} from './preferences.js'
 import {room} from './room.js'
 import * as T from 'three'
@@ -34,7 +35,7 @@ function resize(){
  camera.updateProjectionMatrix()
 }
 resize()
-addEventListener('resize',resize)
+addEventListener('resize',()=>{resize();layout();backdrop.draw(style)})
 scene.add(new T.HemisphereLight(0xfff6e9,0xffdccb,1.65))
 const sun=new T.DirectionalLight(0xffefd5,2.08)
 sun.position.set(-10,19,6)
@@ -79,10 +80,15 @@ function wood(){
 }
 const table=put(new T.PlaneGeometry(400,400),wood(),0,-.55,0)
 table.rotation.x=-Math.PI/2
-renderer.localClippingEnabled=true
+
 renderer.shadowMap.autoUpdate=false
-const backdrop=room(scene,table,camera)
-let radius=0
+const backdrop=room(table)
+let radius=0,style=0
+const friends=companions(scene,camera)
+export const animateTable=friends.animate
+function layout(){
+ friends.place(radius||size*.71,innerWidth/innerHeight<1.14)
+}
 const sage=paint('#a0c8ad')
 export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
 const studs=new T.InstancedMesh(cylinder(.285,.15),sage,22*22)
@@ -103,27 +109,24 @@ function shade(x,z,w,d){
 }
 const baseShadow=shade(0,0,14,14)
 const firstDecor=scene.children.length
-const cream=paint('#ffead0')
+
 function pot(x,z,r,h,m){
  shade(x,z,2*r,2*r)
  put(new T.CylinderGeometry(r,r*.8,h,64),m,x,h/2-.54,z)
  put(new T.TorusGeometry(r-.04,.09,12,64),m,x,h-.54,z).rotation.x=Math.PI/2
  put(cylinder(r-.12,.06),paint('#593626'),x,h-.59,z)
 }
-pot(9,-6,1.36,2.55,cream)
-put(new T.TorusGeometry(.64,.17,12,40),cream,10.4,.8,-6)
-put(new T.TorusGeometry(1.15,.035,8,64),paint('#b97c4e'),9,2.03,-6).rotation.x=Math.PI/2
-pot(-10,3,1.38,2.2,paint('#ce795a'))
+pot(-10,-3,1.38,2.2,paint('#ce795a'))
 for(let i=0;i<22;i++){
  const a=i*2.4, radius=1.28-i*.045
- const leaf=put(new T.SphereGeometry(1,20,12),paint(['#508669','#7aaa68','#96ba73'][i%3]),-10+Math.sin(a)*radius,2+i*.055,3+Math.cos(a)*radius)
+ const leaf=put(new T.SphereGeometry(1,20,12),paint(['#508669','#7aaa68','#96ba73'][i%3]),-10+Math.sin(a)*radius,2+i*.055,-3+Math.cos(a)*radius)
  leaf.scale.set(.48,.29,radius+.58)
  leaf.rotation.order='YXZ'
  leaf.rotation.set(-.25-i*.042,a,0)
 }
 export function draw(){
  controls.update()
- backdrop.align(radius||size*.80)
+ backdrop.align(renderer)
  renderer.render(scene,camera)
 }
 const decor=scene.children.slice(firstDecor).map(mesh=>({mesh,x:mesh.position.x}))
@@ -139,12 +142,14 @@ export function fitBoard(){
  studs.instanceMatrix.needsUpdate=true
  studs.computeBoundingSphere()
  for(const {mesh,x} of decor)mesh.position.x=x+Math.sign(x)*(size-14)/2
+ layout()
  resize()
  home()
 }
 fitBoard()
 export function modelTable(on,slots=[]){
- radius=on?Math.max(...slots.map(s=>Math.hypot(s.x,s.z)+Math.max(s.w,s.d)/2+1)):0
+ radius=on?Math.max(...slots.map(s=>Math.hypot(s.x,s.z)))+2:0
+ layout()
  for(const {mesh} of decor)mesh.visible=!on
  controls.minZoom=on?.12:.55
 }
@@ -152,6 +157,7 @@ const warmth=new T.PointLight(0xffc47a,0,32)
 warmth.position.set(-7,8,0)
 scene.add(warmth)
 export function atmosphere(index){
+ style=index
  backdrop.draw(index)
  warmth.intensity=[4,36,95][index]
  const ambient=scene.children.find(x=>x.isHemisphereLight)

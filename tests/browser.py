@@ -44,6 +44,10 @@ with sync_playwright() as pw:
  p.locator('#modelList button').first.click()
  p.wait_for_selector('.puzzle')
  print(p.inner_text('#progress'))
+ for w,h in [(390,844),(844,390)]:
+  p.set_viewport_size({"width":w,"height":h})
+  box=p.locator("#hint").bounding_box()
+  assert box["y"]>h*.65 and box["y"]+box["height"]<=h and box["x"]+box["width"]<=w,box
  assert 'Kakao' in p.inner_text('#detail')
  p.close()
  p=page(1100,740)
