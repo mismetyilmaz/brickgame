@@ -4,7 +4,7 @@ import {sound} from './audio.js'
 import {batch,sparkle,twinkle} from './effects.js'
 import {lobby} from './lobby.js'
 import {share} from './shared.js'
-import {setSize} from './rules.js'
+import {setSize,parts} from './rules.js'
 import {animateTable,fitBoard,petCat} from './scene.js'
 let apiUid,shared,online,networked=false,locked={}
 import {puzzle} from './puzzle.js'
@@ -30,7 +30,32 @@ const placing=()=>(mode==='place'&&(!game.active||game.held!=null))||!!moving
 const prompts={select:'Parça seç',move:'Taşınacak parçayı seç',paint:'Boyanacak parçayı seç',remove:'Sökülecek parçayı seç',copy:'Kopyalanacak parçayı seç',place:'Konum seç'}
 let dirty=true
 addEventListener("resize",()=>{dirty=true})
+// A held piece has no grid coordinates until the pointer reaches a build surface.
+const heldMesh=new T.Mesh(ghost.geometry,paint(choice.color))
+heldMesh.name='Held piece'
+heldMesh.visible=false
+scene.add(heldMesh)
+let cursor
+function carry(e){
+ const p=moving||choice
+ const {w,d,h}=parts[p.type]
+ const pixel=(camera.top-camera.bottom)/(camera.zoom*innerHeight)
+ const touch=e.pointerType==='touch'
+ const scale=Math.max(1,Math.min(20*pixel,80*pixel/Math.max(w,d)))
+ const x=e.clientX+(touch?0:10),y=e.clientY-(touch?54:12)
+ heldMesh.geometry=geometry(p.type)
+ heldMesh.material=paint(p.color)
+ heldMesh.rotation.y=(moving?moveAngle:p.r)*Math.PI/2
+ heldMesh.scale.setScalar(scale)
+ heldMesh.position.set(2*x/innerWidth-1,1-2*y/innerHeight,-.86).unproject(camera)
+ heldMesh.position.y-=h*unit*scale/2
+ heldMesh.visible=true
+ cursor=e
+ dirty=true
+}
 function hide(){
+ cursor=null
+ heldMesh.visible=false
  dirty=true
  ghost.visible=lines.visible=false
  armed=hovered=null
@@ -94,6 +119,8 @@ function guide(){
  lines.material.color.set(ok?0x286654:0xc53529)
 }
 function preview(){
+ cursor=null
+ heldMesh.visible=false
  armed=null
  const board=moving?build.board.filter(p=>p!==moving):build.board
  candidate=snap(moving?{...moving,r:moveAngle}:choice,board,anchor.y,anchor.pointAt)
@@ -120,7 +147,11 @@ function hover(e,drag=false){
   lastTouch=performance.now()
  }
  touched=object
- if(!object||object.userData.slot!=null){hide();return}
+ if(!object||object.userData.slot!=null){
+  hide()
+  if(placing())carry(e)
+  return
+ }
  hovered=object.userData.p
  if(!placing())return
  const projected=ray.ray.clone()
@@ -147,7 +178,8 @@ function rotate(){
  }else if(placing()){
   if(moving)moveAngle=(moveAngle+1)%4
   else choice.r=(choice.r+1)%4
-  preview()
+  if(cursor)carry(cursor)
+  else preview()
  }else report('Önce Seç ile işaretle')
 }
 function act(p){
@@ -205,7 +237,7 @@ function release(e,drag){
  if(!drag){
   const object=hit(e)
   if(!object&&petCat(ray))return
-  if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);return}
+  if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);if(placing())carry(e);return}
  }
  if(!placing()){
   if(!drag)act(hit(e)?.userData.p)
@@ -251,7 +283,7 @@ setup(reason=>{
 },rotate)
 bind({
  hide,rotate,history,hover,release,cancel:()=>cancel(),
- leave(){if(!armed)hide()},
+ leave(e){if(!armed&&!(cursor&&e.pointerType==='touch'))hide()},
  canDrag(e){
   const object=hit(e)
   if(game.active&&!moving)return object?.userData.slot!=null||!!armed||!!object&&(game.held!=null||mode==="move"&&object!==base)

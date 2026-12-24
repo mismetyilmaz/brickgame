@@ -8,11 +8,28 @@ function bus(name,parent){
  g.connect(parent)
  buses[name]=g
 }
+let rainLoading=false
+async function startRain(){
+ rainLoading=true
+ try{
+  const response=await fetch(new URL('../assets/sounds/rain.mp3',import.meta.url))
+  if(!response.ok)throw Error('Yağmur sesi yüklenemedi')
+  const source=ctx.createBufferSource()
+  source.buffer=await ctx.decodeAudioData(await response.arrayBuffer())
+  source.loop=true
+  source.connect(buses.rain)
+  source.start()
+ }catch(error){
+  rainLoading=false
+  console.warn('Yağmur sesi açılamadı',error)
+ }
+}
 export function mix(){
  if(!ctx)return
+ if(prefs.rain&&!rainLoading)startRain()
  for(const k of Object.keys(buses)){
   const value=Number(prefs[k])
-  buses[k].gain.setTargetAtTime(value*(k==='rain'?.19:k==='fire'?.55:1),ctx.currentTime,.045)
+  buses[k].gain.setTargetAtTime(value*(k==='rain'?.84:k==='fire'?.55:1),ctx.currentTime,.045)
  }
 }
 function hiss(parent,filter,frequency,length=0,volume=1,when=ctx.currentTime){
@@ -63,8 +80,6 @@ export function unlock(){
   noise=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate)
   const a=noise.getChannelData(0)
   for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
-  hiss(buses.rain,'lowpass',2350)
-  hiss(buses.rain,'bandpass',6800,0,.25)
   hiss(buses.fire,'lowpass',155)
   mix()
   clock=setInterval(playBeat,410)

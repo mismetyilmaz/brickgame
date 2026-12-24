@@ -46,7 +46,7 @@ export function bind(api){
   start=null
   api.cancel()
  }
- canvas.onpointerleave=()=>{if(!start)api.leave()}
+ canvas.onpointerleave=e=>{if(!start)api.leave(e)}
  canvas.addEventListener('wheel',e=>{
   if(photo())return
   if(e.shiftKey){
