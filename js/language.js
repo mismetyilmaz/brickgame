@@ -135,6 +135,10 @@ Sütun|Column
 Izgara|Grille
 Kazan|Boiler
 Zor|Hard
+Usta|Expert
+Gün doğumu balonu|Sunrise balloon
+Safir saat kulesi|Sapphire clock tower
+Karlı dağ evi|Snowy chalet
 Tüm model|Full model
 Katman tamam|Layer complete
 Tamamlandı ✨|Complete ✨
