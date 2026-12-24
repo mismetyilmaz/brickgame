@@ -1,0 +1,149 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {size} from './rules.js'
+import {paint,cylinder} from './bricks.js'
+export const renderer=new T.WebGLRenderer({antialias:true,canvas:document.querySelector('canvas')})
+const mobile=matchMedia('(pointer:coarse)').matches
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.35:2))
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+export const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,180)
+export const controls=new OrbitControls(camera,renderer.domElement)
+controls.mouseButtons={LEFT:null,RIGHT:T.MOUSE.ROTATE,MIDDLE:T.MOUSE.PAN}
+controls.touches={ONE:null,TWO:T.TOUCH.DOLLY_PAN}
+controls.maxPolarAngle=1.36
+controls.minZoom=.55
+controls.maxZoom=4
+controls.zoomSpeed=.75
+export function home(){
+ controls.target.set(0,0,0)
+ camera.position.set(15,32,27)
+ camera.zoom=1
+ camera.updateProjectionMatrix()
+ controls.update()
+}
+home()
+function resize(){
+ const w=innerWidth,h=innerHeight
+ const span=size/14*Math.max(22*h/w,16*h/Math.max(h-185,h*.5))
+ renderer.setSize(w,h)
+ Object.assign(camera,{left:-span*w/h/2,right:span*w/h/2,top:span*.46,bottom:-span*.54})
+ camera.updateProjectionMatrix()
+}
+resize()
+addEventListener('resize',resize)
+scene.add(new T.HemisphereLight(0xfff6e9,0xffdccb,1.65))
+const sun=new T.DirectionalLight(0xffefd5,2.08)
+sun.position.set(-10,19,6)
+sun.castShadow=true
+sun.shadow.mapSize.setScalar(mobile?1024:2048)
+Object.assign(sun.shadow.camera,{left:-19,right:19,top:19,bottom:-19,far:65})
+sun.shadow.normalBias=.019
+sun.shadow.bias=-.0002
+scene.add(sun)
+function put(g,m,x,y,z){
+ const mesh=new T.Mesh(g,m)
+ mesh.position.set(x,y,z)
+ mesh.receiveShadow=mesh.castShadow=true
+ scene.add(mesh)
+ return mesh
+}
+function wood(){
+ const c=document.createElement('canvas')
+ c.width=c.height=1024
+ const ctx=c.getContext('2d')
+ for(let i=0;i<6;i++){
+  ctx.fillStyle=['#d6a27a','#e0ad84','#dca67d'][i%3]
+  ctx.fillRect(0,i*171,1024,171)
+  ctx.fillStyle='#92644a80'
+  ctx.fillRect(0,i*171,1024,2)
+ }
+ for(let i=0;i<4500;i++){
+  const y=Math.random()*1024,x=Math.random()*1200-300
+  ctx.strokeStyle=Math.random()<.5?'#fff3d514':'#7138190e'
+  ctx.lineWidth=Math.random()*2
+  ctx.beginPath()
+  ctx.moveTo(x,y)
+  ctx.bezierCurveTo(x+100,y+3,x+150,y-6,x+Math.random()*530,y)
+  ctx.stroke()
+ }
+ const map=new T.CanvasTexture(c)
+ map.colorSpace=T.SRGBColorSpace
+ map.wrapS=map.wrapT=T.RepeatWrapping
+ map.repeat.set(14,14)
+ map.anisotropy=4
+ return new T.MeshStandardMaterial({map})
+}
+put(new T.PlaneGeometry(400,400),wood(),0,-.55,0).rotation.x=-Math.PI/2
+const sage=paint('#a0c8ad')
+export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
+const studs=new T.InstancedMesh(cylinder(.285,.15),sage,22*22)
+studs.castShadow=studs.receiveShadow=true
+scene.add(studs)
+function shade(x,z,w,d){
+ const c=document.createElement('canvas')
+ c.width=c.height=128
+ const ctx=c.getContext('2d')
+ ctx.filter='blur(7px)'
+ ctx.fillStyle='#4a241c'
+ ctx.fillRect(14,14,100,100)
+ const mat=new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(c),opacity:.46,depthWrite:false})
+ const s=put(new T.PlaneGeometry(w*1.25,d*1.25),mat,x,-.544,z)
+ s.rotation.x=-Math.PI/2
+ s.castShadow=false
+ return s
+}
+const baseShadow=shade(0,0,14,14)
+const firstDecor=scene.children.length
+const cream=paint('#ffead0')
+function pot(x,z,r,h,m){
+ shade(x,z,2*r,2*r)
+ put(new T.CylinderGeometry(r,r*.8,h,64),m,x,h/2-.54,z)
+ put(new T.TorusGeometry(r-.04,.09,12,64),m,x,h-.54,z).rotation.x=Math.PI/2
+ put(cylinder(r-.12,.06),paint('#593626'),x,h-.59,z)
+}
+pot(9,-6,1.36,2.55,cream)
+put(new T.TorusGeometry(.64,.17,12,40),cream,10.4,.8,-6)
+put(new T.TorusGeometry(1.15,.035,8,64),paint('#b97c4e'),9,2.03,-6).rotation.x=Math.PI/2
+pot(-10,3,1.38,2.2,paint('#ce795a'))
+for(let i=0;i<22;i++){
+ const a=i*2.4, radius=1.28-i*.045
+ const leaf=put(new T.SphereGeometry(1,20,12),paint(['#508669','#7aaa68','#96ba73'][i%3]),-10+Math.sin(a)*radius,2+i*.055,3+Math.cos(a)*radius)
+ leaf.scale.set(.48,.29,radius+.58)
+ leaf.rotation.order='YXZ'
+ leaf.rotation.set(-.25-i*.042,a,0)
+}
+export function draw(){
+ controls.update()
+ renderer.render(scene,camera)
+}
+const decor=scene.children.slice(firstDecor).map(mesh=>({mesh,x:mesh.position.x}))
+export function fitBoard(){
+ base.geometry.dispose()
+ base.geometry=new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21)
+ baseShadow.scale.setScalar(size/14)
+ studs.count=size*size
+ const mid=(size-1)/2
+ for(let i=0;i<studs.count;i++){
+  studs.setMatrixAt(i,new T.Matrix4().makeTranslation(i%size-mid,0,Math.floor(i/size)-mid))
+ }
+ studs.instanceMatrix.needsUpdate=true
+ studs.computeBoundingSphere()
+ for(const {mesh,x} of decor)mesh.position.x=x+Math.sign(x)*(size-14)/2
+ resize()
+ home()
+}
+fitBoard()
+export function modelTable(on){
+ for(const {mesh} of decor)mesh.visible=!on
+ controls.minZoom=on?.12:.55
+}
+export function atmosphere(index){
+ const ambient=scene.children.find(x=>x.isHemisphereLight)
+ const [sky,key,power]=[[0xfff6e9,0xffefd5,2.08],[0xffd7ae,0xff9756,1.7],[0x9cb6ff,0xffcf99,.91]][index]
+ ambient.color.setHex(sky)
+ ambient.intensity=[1.65,1.3,.82][index]
+ sun.color.setHex(key)
+ sun.intensity=power
+}

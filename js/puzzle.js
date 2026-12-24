@@ -1,0 +1,224 @@
+import * as T from 'three'
+import {scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
+import {size,setSize,parts,valid} from './rules.js'
+import {geometry,paint,position} from './bricks.js'
+import {check,matches,same,scatter,library} from './models.js'
+import {mini,celebrate,unlock} from './guide.js'
+const el=id=>document.getElementById(id)
+export function puzzle(build,api){
+ let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,levels=[],showMini,goal,source,completed=false,stop
+ const ghostMaterials=new Map()
+ function ghostPaint(color){
+  if(!ghostMaterials.has(color)){
+   const material=paint(color).clone()
+   material.transparent=true
+   material.opacity=.52
+   material.depthWrite=false
+   ghostMaterials.set(color,material)
+  }
+  return ghostMaterials.get(color)
+ }
+ const highlight=new T.MeshBasicMaterial({color:0xffdf47,transparent:true,opacity:.82,depthTest:false,depthWrite:false})
+ const lit=new T.MeshStandardMaterial({color:0xffed68,emissive:0xffb811,emissiveIntensity:.7})
+ const key=()=> 'pitpit:model:'+model.file
+ const found=p=>build.board.some(q=>matches(q,p))
+ function frame(){
+  stop?.()
+  home()
+  const extent=Math.max(...loose.map(m=>Math.hypot(m.position.x,m.position.z)))+2
+  camera.zoom=Math.min((camera.top-camera.bottom)*.68,(camera.right-camera.left)*.84)/(2*extent)
+  camera.updateProjectionMatrix()
+  api.refresh()
+ }
+ function clear(){
+  stop?.()
+  stop=null
+  for(const m of [...loose,...targets])scene.remove(m)
+  loose=[];targets=[];pieces=[]
+  savedBoard=null
+  completed=false
+  goal=source=null
+  layer=-1
+  game.held=null
+ }
+ function exit(){
+  clear()
+  model=null
+  document.body.classList.remove('puzzle')
+  modelTable(false)
+  setSize(free.size)
+  Object.assign(build,free.build)
+  Object.assign(api.choice,free.choice)
+  fitBoard()
+  try{localStorage.removeItem('pitpit:active')}catch{}
+  api.reset()
+ }
+ function start(data,layout){
+  if(!model)free={size,build:{board:build.board,past:build.past,future:build.future},choice:{...api.choice}}
+  const old=size
+  let slots
+  try{
+   setSize(data.size)
+   check(data)
+   slots=layout||scatter(data.pieces)
+   if(slots.length!==data.pieces.length||!slots.every(s=>s&&Number.isFinite(s.x)&&Number.isFinite(s.z)&&Number.isInteger(s.r)))throw Error('Geçersiz dağılım')
+  }catch(e){setSize(old);throw e}
+  clear()
+  model=data
+  pieces=data.pieces
+  build.board=[];build.past=[];build.future=[]
+  try{
+   const saved=!layout&&JSON.parse(localStorage.getItem(key()))
+   if(saved&&saved.signature===JSON.stringify(pieces)){
+    const ids=new Set()
+    if(saved.board.every(p=>Number.isInteger(p.id)&&pieces[p.id]&&same(p,pieces[p.id])&&!ids.has(p.id)&&ids.add(p.id)))build.board=saved.board
+   }
+  }catch{}
+  document.body.classList.add('puzzle')
+  el('modelMenu').close()
+  el('catalog').hidden=true
+  el('tips').hidden=true
+  el('guideBox').classList.toggle('fold',innerWidth<750)
+  modelTable(true)
+  fitBoard()
+  levels=[...new Set(pieces.map(p=>p.y))].sort((a,b)=>a-b)
+  for(const [id,p] of pieces.entries()){
+   const m=new T.Mesh(geometry(p.type),paint(p.color)),s=slots[id]
+   m.position.set(s.x,-.54,s.z)
+   m.rotation.y=s.r*Math.PI/2
+   m.userData.slot=id
+   m.castShadow=true
+   loose.push(m)
+   const g=new T.Mesh(geometry(p.type),ghostPaint(p.color))
+   position(g,p)
+   targets.push(g)
+   scene.add(g,m)
+  }
+  showMini=mini(pieces)
+  showMini(Infinity)
+  completed=pieces.every(found)
+  frame()
+  api.reset()
+ }
+ function save(){
+  if(savedBoard===build.board)return
+  try{
+   localStorage.setItem(key(),JSON.stringify({signature:JSON.stringify(pieces),board:build.board}))
+   localStorage.setItem('pitpit:active',model.file)
+   savedBoard=build.board
+  }catch{el('instruction').textContent='Model kaydedilemedi.'}
+ }
+ function update(){
+  if(!model)return
+  const used=new Set(build.board.map(p=>p.id))
+  const done=pieces.filter(found).length
+  if(goal&&found(goal))goal=source=null
+  if(goal)source=loose.find(m=>!used.has(m.userData.slot)&&!api.locked(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
+  const complete=done===pieces.length
+  if(complete&&!completed){layer=-1;showMini(Infinity)}
+  el('progress').textContent=model.name+' · %'+Math.floor(done*100/pieces.length)
+  el('meter').max=pieces.length
+  el('meter').value=done
+  const y=levels[layer]
+  const group=layer<0?pieces:pieces.filter(p=>p.y===y)
+  el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
+  el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(found).length+' / '+group.length+' parça'
+  const next=goal?.y===y?goal:group.find(p=>!found(p))
+  el('detail').textContent=next?describe(next)+' · '+(next.r*90)+'°':'Katman tamam'
+  el('detail').style.borderLeftColor=next?.color||'transparent'
+  for(const [id,m] of loose.entries()){
+   const p=pieces[id],g=targets[id]
+   m.visible=!used.has(id)&&id!==game.held&&!api.locked(id)
+   m.material=m===source?lit:paint(p.color)
+   g.visible=!found(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
+   g.material=p===goal?highlight:ghostPaint(p.color)
+   g.renderOrder=p===goal?4:0
+  }
+  el('hint').disabled=complete
+  el('assist').hidden=!goal
+  el('assist').textContent=goal&&game.held!=null&&same(pieces[game.held],goal)?'Hedefe tak':source?'Vurgulananı al':'Yerini düzelt'
+  if(complete&&!completed)stop=celebrate(pieces,api.refresh)
+  if(!complete&&completed)stop?.()
+  completed=complete
+  api.refresh()
+ }
+ function describe(p){
+  const {kind,w,d}=parts[p.type]
+  return kind+' '+d+' × '+w
+ }
+ function pick(m){
+  if(api.busy()){api.tell("Hamle kaydediliyor…");return}
+  if(!m||m.userData.slot==null||!m.visible)return
+  unlock()
+  const id=m.userData.slot
+  api.reset()
+  game.held=id
+  api.take(id)
+  const p=pieces[id]
+  Object.assign(api.choice,{type:p.type,color:p.color,r:Math.round(m.rotation.y/(Math.PI/2))})
+  update()
+  api.tell(describe(p)+' alındı')
+ }
+ function step(i){
+  layer=i
+  showMini(layer<0?Infinity:levels[layer])
+  update()
+ }
+ el('prev').onclick=()=>step(layer===-1?levels.length-1:layer-1)
+ el('next').onclick=()=>step(layer===levels.length-1?-1:layer+1)
+ el('ghostModel').onchange=update
+ el('hint').onclick=()=>{
+  unlock()
+  goal=pieces.find(p=>!found(p)&&valid(p,build.board))||pieces.find(p=>!found(p))
+  if(!goal)return
+  step(levels.indexOf(goal.y))
+  frame()
+  api.tell(source?'Sarı parça ve hedef':'Yanlış parçayı taşı')
+ }
+ el('assist').onclick=()=>{
+  if(game.held==null||!same(pieces[game.held],goal)){
+   if(source)pick(source)
+   else api.tell('Bu türün hepsi tahtada')
+   return
+  }
+  if(!matches({...goal,r:api.choice.r},goal)){api.tell('Parçayı döndür');return}
+  if(build.edit(null,{...goal,id:game.held}))api.reset()
+  else api.tell('Hedefi boşalt')
+ }
+ el('all').onclick=frame
+ el('fold').onclick=()=>el('guideBox').classList.toggle('fold')
+ el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
+ el('closeModels').onclick=()=>el('modelMenu').close()
+ let items
+ async function menu(resume){
+  const list=el('modelList')
+  if(!resume){
+   el('modelMenu').showModal()
+   el('freeMode').hidden=!model
+   list.textContent='Modeller yükleniyor…'
+  }
+  try{
+   items??=await library()
+   if(resume){
+    const item=items.find(m=>m.file===resume)
+    if(item)start(item)
+    return
+   }
+   list.replaceChildren()
+   for(const m of items){
+    const button=document.createElement('button')
+    button.textContent=m.name+' · '+m.level+' · '+m.pieces.length+' parça'
+    button.onclick=()=>{unlock();try{start(m)}catch(e){list.textContent=e.message}}
+    list.append(button)
+   }
+  }catch{if(resume)api.tell('Model açılamadı');else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
+ }
+ el('models').onclick=()=>menu()
+ const game={
+  get active(){return !!model},get complete(){return !!model&&completed},held:null,
+  get loose(){return loose.filter(m=>m.visible)},
+  pick,update,save,frame,start,exit,
+  resume(){try{const name=localStorage.getItem('pitpit:active');if(name)menu(name)}catch{}}
+ }
+ return game
+}

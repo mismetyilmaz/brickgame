@@ -1,0 +1,127 @@
+import {join} from './network.js'
+import {library,scatter} from './models.js'
+import {unlock} from './guide.js'
+import {peers} from './peers.js'
+import {atmosphere} from './scene.js'
+const el=id=>document.getElementById(id)
+export function lobby(api){
+ const modal=el('lobby'),url=new URL(location.href)
+ let room,models=[],playing=false,remote,state,signals={},locks={},incoming=false
+ const settings={file:'free',env:0}
+ const storage='pitpit:room'
+ const error=message=>{
+  el('netStatus').textContent=message
+  if(!modal.open)api.tell(message)
+ }
+ function safe(p){p.catch(()=>error('Değişiklik kaydedilemedi. Bağlantıyı kontrol edin.'))}
+ function roster(people,owner){
+  const host=room.uid===owner
+  el('players').replaceChildren()
+  for(const person of people){
+   const item=document.createElement('div')
+   item.style.borderLeft='12px solid '+person.color
+   item.textContent=person.name+(person.uid===owner?' · Oda sahibi':'')+(person.ready?' ✓':'')
+   el('players').append(item)
+  }
+  el('ready').textContent=people.find(p=>p.uid===room.uid)?.ready?'Hazır değilim':'Hazırım'
+  el('roomModel').disabled=el('sky').disabled=!host
+  el('startGame').hidden=!host
+  el('startGame').disabled=!people.every(p=>p.ready)
+  el('online').textContent=room.code+' · '+people.length+'/4'
+ }
+ function configure(v){
+  if(!v)return
+  Object.assign(settings,v)
+  el('roomModel').value=v.file
+  el('sky').value=v.env
+ }
+ function start(v){
+  if(playing)return
+  const model=models.find(m=>m.file===v.file)
+  if(!model&&v.file!=='free'){error('Odadaki model bu cihazda bulunamadı.');return}
+  try{
+   playing=true
+   document.body.classList.add('connected')
+   atmosphere(v.env)
+   api.play(room,model,JSON.parse(v.layout))
+   api.locks(locks)
+   if(state)api.board(state)
+   remote=peers(room,api.held)
+   remote.signals(signals)
+   el('waiting').hidden=true
+   el('returnGame').hidden=false
+   modal.close()
+  }catch(e){error('Oyun açılamadı. '+e.message)}
+ }
+ async function enter(create){
+  if(incoming||room)return
+  const code=create?'':el('code').value.trim()
+  const name=el('nick').value.trim(),color=el('avatar').value
+  if(!name)return error('Takma adınızı yazın.')
+  if(!create&&!/^\d{6}$/.test(code))return error('Altı rakamlı oda kodunu yazın.')
+  unlock()
+  incoming=true
+  error('Bağlanılıyor…')
+  try{
+   room=await join(code,{name,color},{
+    error,roster,settings:configure,start,
+    board:v=>{state=v;if(playing)api.board(v)},
+    locks:v=>{locks=v;if(playing)api.locks(v)},
+    signals:v=>{signals=v;remote?.signals(v)},
+    reactions:v=>remote?.reactions(v)
+   })
+   sessionStorage.setItem(storage,room.code)
+   localStorage.setItem('pitpit:profile',JSON.stringify({name,color}))
+   el('entry').hidden=true
+   el('room').hidden=false
+   el('roomId').textContent='Oda '+room.code
+   try{models=await library()}catch{error('Model listesi yüklenemedi.')}
+   for(const m of models)el('roomModel').add(new Option(m.name,m.file))
+   room.listen()
+   error('')
+  }catch(e){
+   sessionStorage.removeItem(storage)
+   error(e.message.includes('firebase-config')||e.message.startsWith('Oda')?e.message:'Bağlantı kurulamadı. İnternet ve Firebase ayarlarını kontrol edin.')
+  }finally{incoming=false}
+ }
+ function open(){
+  if(!modal.open)modal.showModal()
+ }
+ el('online').onclick=open
+ el('solo').onclick=()=>{
+  if(incoming)return
+  localStorage.setItem('pitpit:solo','1')
+  modal.close()
+ }
+ el('returnGame').onclick=()=>modal.close()
+ modal.oncancel=e=>{if(incoming||room&&!playing)e.preventDefault()}
+ el('createRoom').onclick=()=>enter(true)
+ el('joinRoom').onclick=()=>enter(false)
+ el('copyLink').onclick=async()=>{
+  url.searchParams.set('room',room.code)
+  try{await navigator.clipboard.writeText(url.href);error('Davet bağlantısı kopyalandı.')}
+  catch{prompt('Davet bağlantısı',url.href)}
+ }
+ el('ready').onclick=()=>safe(room.ready(!room.seats.find(p=>p.uid===room.uid)?.ready))
+ el('roomModel').onchange=el('sky').onchange=()=>safe(room.settings({file:el('roomModel').value,env:Number(el('sky').value)}))
+ el('startGame').onclick=()=>{
+  if(room.owner!==room.uid||!room.seats.every(p=>p.ready))return
+  const model=models.find(m=>m.file===settings.file)
+  safe(room.start({...settings,layout:JSON.stringify(model?scatter(model.pieces):[])}))
+ }
+ el('leave').onclick=async()=>{
+  sessionStorage.removeItem(storage)
+  url.searchParams.delete('room')
+  try{await Promise.race([room.leave(),new Promise(r=>setTimeout(r,2000))])}finally{location.replace(url.href)}
+ }
+ el('react').onclick=()=>el('emotes').hidden=!el('emotes').hidden
+ try{
+  const profile=JSON.parse(localStorage.getItem('pitpit:profile'))
+  if(profile){el('nick').value=profile.name;el('avatar').value=profile.color}
+  const code=sessionStorage.getItem(storage),invite=url.searchParams.get('room')
+  el('code').value=invite||code||''
+  if(invite||code||!profile&&!localStorage.getItem('pitpit:solo'))open()
+  if(code&&(!invite||invite===code))enter(false)
+ }catch{open()}
+ return {push:()=>remote?.push(),get joining(){return incoming}}
+}

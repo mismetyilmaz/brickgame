@@ -1,0 +1,64 @@
+import {parts,bounds,valid,size} from './rules.js'
+export const same=(a,b)=>a.type===b.type&&a.color===b.color
+export function matches(a,b){
+ const p=parts[a.type]
+ return same(a,b)&&a.x===b.x&&a.z===b.z&&a.y===b.y&&
+ (p.kind==='Eğim'?a.r===b.r:p.w===p.d||a.r%2===b.r%2)
+}
+export function check(model){
+ const board=[]
+ if(!model.name||!model.pieces?.length||model.size!==size)throw Error('Model biçimi geçersiz')
+ for(const p of model.pieces){
+  if(!Number.isInteger(p.type)||!/^#[0-9a-f]{6}$/i.test(p.color)||!valid(p,board))
+   throw Error(model.name+' · Geçersiz parça '+(board.length+1))
+  board.push(p)
+ }
+ return board
+}
+export function scatter(pieces){
+ const slots=[],result=[]
+ let seed=12345+pieces.length
+ const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const order=pieces.map((p,id)=>{
+  const r=Math.floor(random()*4),{X,Z}=bounds({...p,r,x:0,z:0})
+  return {id,r,w:X,d:Z,rank:X*Z+random()}
+ }).sort((a,b)=>b.rank-a.rank)
+ for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
+  const x=i*1.34,z=j*1.34
+  if(Math.max(Math.abs(x),Math.abs(z))>size/2)
+   slots.push({x,z,rank:Math.hypot(x,z)+random()*3})
+ }
+ slots.sort((a,b)=>a.rank-b.rank)
+ for(const {id,r,w,d} of order){
+  const slot=slots.find(({x,z})=>
+   (Math.abs(x)>size/2+w/2+.45||Math.abs(z)>size/2+d/2+.45)&&
+   result.every(q=>Math.abs(q.x-x)>(w+q.w)/2+.23||Math.abs(q.z-z)>(d+q.d)/2+.23))
+  if(!slot)throw Error('Masada yer kalmadı')
+  result[id]={x:slot.x,z:slot.z,w,d,r}
+ }
+ return result
+}
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe']
+export async function library(){
+ const files=new Set(defaults.map(n=>n+'.json'))
+ const folder=new URL('../models/',import.meta.url)
+ try{
+  if(location.hostname.endsWith('.github.io')){
+   const owner=location.hostname.split('.')[0],repo=folder.pathname.split('/')[1]==='models'?location.hostname:folder.pathname.split('/')[1]
+   const path=folder.pathname.replace(new RegExp('^/'+repo+'/'),'/')
+   const res=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents'+path)
+   for(const f of await res.json())if(f.name.endsWith('.json'))files.add(f.name)
+  }else{
+   const html=await (await fetch(folder)).text()
+   for(const a of new DOMParser().parseFromString(html,'text/html').links){
+    const name=decodeURIComponent(a.getAttribute('href').split('/').pop())
+    if(name.endsWith('.json'))files.add(name)
+   }
+  }
+ }catch{ /* Dizin listesi kapalıysa başlangıç modelleri kullanılabilir. */ }
+ return Promise.all(Array.from(files,async file=>{
+  const res=await fetch(new URL(encodeURIComponent(file),folder))
+  if(!res.ok)throw Error(file)
+  return {...await res.json(),file}
+ }))
+}

@@ -1,0 +1,82 @@
+import * as T from 'three'
+import {geometry,paint,position,unit} from './bricks.js'
+import {bounds} from './rules.js'
+import {camera,controls,scene} from './scene.js'
+let renderer,angle=.55,redraw
+export function mini(pieces){
+ const canvas=document.getElementById('mini')
+ if(!renderer){
+  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  renderer.setSize(320,260,false)
+  canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+  canvas.onpointermove=e=>{
+   if(canvas.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;redraw()}
+  }
+ }
+ const world=new T.Scene(),light=new T.DirectionalLight(0xfff5df,2)
+ light.position.set(4,8,5)
+ world.add(light,new T.HemisphereLight(0xffffff,0xffd0bd,1.9))
+ const models=pieces.map(p=>{
+  const m=new T.Mesh(geometry(p.type),paint(p.color))
+  position(m,p)
+  world.add(m)
+  return m
+ })
+ const box=new T.Box3().setFromObject(world),center=box.getCenter(new T.Vector3())
+ const h=box.getBoundingSphere(new T.Sphere()).radius*1.03
+ const cam=new T.OrthographicCamera(-h*1.23,h*1.23,h,-h,.1,120)
+ redraw=()=>{
+  cam.position.set(Math.sin(angle)*36,19,Math.cos(angle)*36).add(center)
+  cam.lookAt(center)
+  renderer.render(world,cam)
+ }
+ return layer=>{
+  models.forEach((m,i)=>{m.visible=pieces[i].y<=layer})
+  redraw()
+ }
+}
+let audio
+export function unlock(){
+ try{audio??=new AudioContext();audio.resume()}catch{}
+}
+export function celebrate(pieces,refresh){
+ if(audio){
+  const start=audio.currentTime
+  for(const [i,f] of [392,493.88,587.33,783.99,987.77].entries()){
+   const osc=audio.createOscillator(),gain=audio.createGain(),t=start+i*.23
+   osc.frequency.value=f
+   gain.gain.setValueAtTime(0,t)
+   gain.gain.linearRampToValueAtTime(.055,t+.04)
+   gain.gain.exponentialRampToValueAtTime(.0001,t+1.9)
+   osc.connect(gain).connect(audio.destination)
+   osc.start(t);osc.stop(t+2)
+  }
+ }
+ const height=Math.max(...pieces.map(p=>bounds(p).Y))*unit
+ const glow=new T.PointLight(0xffe2a2,0,45)
+ glow.position.set(3,height+3,4)
+ scene.add(glow)
+ const start=performance.now()
+ let frame
+ function stop(){
+  cancelAnimationFrame(frame)
+  scene.remove(glow)
+  controls.removeEventListener('start',stop)
+  refresh()
+ }
+ function spin(now){
+  const t=Math.min(1,(now-start)/11000),a=t*Math.PI*2+.5
+  glow.intensity=100*Math.sin(Math.PI*t)
+  controls.target.set(0,height*.5,0)
+  camera.position.set(32*Math.sin(a),height*.5+17,32*Math.cos(a))
+  camera.zoom=Math.min(2,(camera.top-camera.bottom)/Math.max(16,height+6),(camera.right-camera.left)/18)
+  camera.updateProjectionMatrix()
+  controls.update()
+  refresh()
+  if(t<1)frame=requestAnimationFrame(spin)
+  else stop()
+ }
+ controls.addEventListener('start',stop)
+ frame=requestAnimationFrame(spin)
+ return stop
+}

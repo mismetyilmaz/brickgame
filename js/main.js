@@ -1,0 +1,275 @@
+import {lobby} from './lobby.js'
+import {share} from './shared.js'
+import {setSize} from './rules.js'
+import {fitBoard} from './scene.js'
+let apiUid,shared,online,networked=false,locked={}
+import {puzzle} from './puzzle.js'
+import {workshop} from './workshop.js'
+import * as T from 'three'
+import {camera,scene,renderer,draw,base} from './scene.js'
+import {snap,valid,bounds,size,removable} from './rules.js'
+import {geometry,paint,position,unit} from './bricks.js'
+import {setup,choice,report,toolbar,matchPart} from './ui.js'
+import {Build} from './tools.js'
+import {bind} from './input.js'
+
+const build=new Build(), meshes=new Map(), ray=new T.Raycaster()
+const ghost=new T.Mesh(geometry(choice.type),new T.MeshStandardMaterial({transparent:true,opacity:.64,depthWrite:false}))
+const outline=new T.BoxHelper(base,0x184a42)
+outline.material.depthTest=false
+outline.renderOrder=3
+const lines=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x286654}))
+scene.add(ghost,outline,lines)
+let mode='place',selected,moving,hovered,candidate,ok,armed,guides=true
+let anchor={y:0,pointAt:()=>({x:0,z:0})}
+const placing=()=>(mode==='place'&&(!game.active||game.held!=null))||!!moving
+const prompts={select:'Parça seç',move:'Taşınacak parçayı seç',paint:'Boyanacak parçayı seç',remove:'Sökülecek parçayı seç',copy:'Kopyalanacak parçayı seç',place:'Konum seç'}
+let dirty=true
+addEventListener("resize",()=>{dirty=true})
+function hide(){
+ dirty=true
+ ghost.visible=lines.visible=false
+ armed=hovered=null
+}
+function sync(message){
+ if(game.active){game.update();if(!networked)game.save()}else if(!networked)studio.persist()
+ online?.push()
+ hide()
+ for(const [p,m] of meshes){
+  if(!build.board.includes(p)){
+   scene.remove(m)
+   meshes.delete(p)
+  }
+ }
+ for(const p of build.board){
+  if(!meshes.has(p)){
+   const m=new T.Mesh(geometry(p.type),paint(p.color))
+   m.userData.p=p
+   m.castShadow=m.receiveShadow=true
+   position(m,p)
+   m.userData.start=performance.now()
+   scene.add(m)
+   meshes.set(p,m)
+  }
+  meshes.get(p).visible=p!==moving
+ }
+ outline.visible=!!selected
+ if(selected)outline.setFromObject(meshes.get(selected))
+ for(const b of document.querySelectorAll('#tools button')){
+  if(b.id==='undo'||b.id==='redo')b.disabled=!(b.id==='undo'?build.past:build.future).length
+  else b.setAttribute('aria-pressed',b.id==='guide'?guides:b.id===mode)
+ }
+ report(game.complete?'Model tamamlandı ✨':message||(game.active&&mode==='place'?'Masadan parça al':prompts[mode]))
+}
+function guide(){
+ dirty=true
+ lines.visible=ghost.visible&&guides
+ if(!lines.visible)return
+ const {x,z,X,Z}=bounds(candidate),h=size/2,y=candidate.y*unit+.018
+ const points=[]
+ for(const edge of [x,X])points.push(new T.Vector3(edge-h,y,-h),new T.Vector3(edge-h,y,h))
+ for(const edge of [z,Z])points.push(new T.Vector3(-h,y,edge-h),new T.Vector3(h,y,edge-h))
+ lines.geometry.setFromPoints(points)
+ lines.geometry.computeBoundingSphere()
+ lines.material.color.set(ok?0x286654:0xc53529)
+}
+function preview(){
+ armed=null
+ const board=moving?build.board.filter(p=>p!==moving):build.board
+ candidate=snap(moving?{...moving,r:moveAngle}:choice,board,anchor.y,anchor.pointAt)
+ if(game.active&&!moving)candidate.id=game.held
+ ghost.geometry=geometry(candidate.type)
+ position(ghost,candidate)
+ ok=valid(candidate,board)
+ ghost.material.color.set(ok?0x53e592:0xff3434)
+ ghost.visible=true
+ guide()
+ report(ok?'Yerleştirmeye hazır':'Buraya yerleşmez')
+}
+let moveAngle
+function hit(e,drag=false){
+ const offset=drag&&e.pointerType==='touch'?54:0
+ ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-(e.clientY-offset)/innerHeight*2},camera)
+ return ray.intersectObjects([base,...game.loose,...Array.from(meshes.values()).filter(m=>m.visible)],false)[0]?.object
+}
+function hover(e,drag=false){
+ const object=hit(e,drag&&placing())
+ if(!object||object.userData.slot!=null){hide();return}
+ hovered=object.userData.p
+ if(!placing())return
+ const projected=ray.ray.clone()
+ anchor={y:hovered?bounds(hovered).Y:0,pointAt:y=>projected.at((y*unit-projected.origin.y)/projected.direction.y,new T.Vector3())}
+ preview()
+}
+function cancel(next='select',message){
+ shared?.release()
+ game.held=null
+ moving=selected=null
+ mode=next
+ sync(message)
+}
+function history(redo){
+ if(build.travel(redo))cancel(mode,redo?'Yinelendi':'Geri alındı')
+}
+function rotate(){
+ online?.push()
+ if(selected){
+  const next=build.rotate(selected)
+  if(next)selected=next
+  sync(next?'Döndürüldü':'Dönüş için yer yok')
+ }else if(placing()){
+  if(moving)moveAngle=(moveAngle+1)%4
+  else choice.r=(choice.r+1)%4
+  preview()
+ }else report('Önce Seç ile işaretle')
+}
+function act(p){
+ if(shared?.busy){report("Hamle kaydediliyor…");return}
+ if(p&&locked['p'+p.id]){report('Parça başka bir oyuncuda');return}
+ if(!p){cancel(mode);return}
+ switch(mode){
+  case 'select':
+   selected=p
+   sync('Parça seçildi')
+   break
+  case 'move':
+   if(!removable(p,build.board)){report('Bu parça destek sağlıyor');return}
+   shared?.hold(p.id)
+   moving=p
+   moveAngle=p.r
+   selected=null
+   anchor={y:p.y,pointAt:()=>meshCenter(p)}
+   sync('Yeni konumu seç')
+   preview()
+   break
+  case 'copy':
+   matchPart(p)
+   cancel('place','Kopya hazır')
+   break
+  case 'paint':
+   if(p.color!==choice.color)build.edit(p,{...p,color:choice.color})
+   cancel('paint','Boyandı')
+   break
+  case 'remove':
+   if(build.edit(p,null))cancel('remove','Söküldü')
+   else report('Bu parça destek sağlıyor')
+ }
+}
+function meshCenter(p){
+ const a=bounds(p)
+ return {x:(a.x+a.X-size)/2,z:(a.z+a.Z-size)/2}
+}
+function run(id){
+ if(game.active&&['paint','copy'].includes(id))return
+ if(id==='undo'||id==='redo')return history(id==='redo')
+ if(id==='guide'){
+  guides=!guides
+  document.getElementById(id).setAttribute('aria-pressed',guides)
+  guide()
+  return
+ }
+ const p=selected
+ cancel(id)
+ if(p&&['move','copy','remove','paint'].includes(id))act(p)
+}
+function release(e,drag){
+ if(shared?.busy){report('Hamle kaydediliyor…');return}
+ if(game.active&&!moving&&!drag){
+  const object=hit(e)
+  if(object?.userData.slot!=null){game.pick(object);return}
+ }
+ if(!placing()){
+  if(!drag)act(hit(e)?.userData.p)
+  return
+ }
+ const previous=armed
+ hover(e,drag)
+ if(!ghost.visible||!ok)return
+ if(!drag&&e.pointerType==='touch'&&(!previous||['x','z','y'].some(k=>previous[k]!==candidate[k]))){
+  armed=candidate
+  report('Tekrar dokun ve tak')
+  return
+ }
+ if(build.edit(moving,candidate)){
+  if(!game.active&&!networked)studio.remember(candidate)
+  cancel(mode,moving?'Taşındı':'Parça takıldı')
+ }
+ else report('Bu konum uygun değil')
+}
+const studio=workshop(build,()=>{
+ anchor={y:0,pointAt:()=>({x:0,z:0})}
+ cancel('place')
+},p=>{
+ matchPart(p)
+ cancel('place')
+ preview()
+})
+const game=puzzle(build,{
+ choice,busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true},tell:report,reset:()=>{
+  anchor={y:0,pointAt:()=>({x:0,z:0})}
+  cancel('place')
+ }
+})
+toolbar(run)
+setup(reason=>{
+ if(game.active){if(reason==='home')game.frame();return}
+ if(reason==='home'){hide();return}
+ if(reason==='color'&&mode==='paint'){report(prompts.paint);return}
+ cancel('place')
+ preview()
+},rotate)
+bind({
+ hide,rotate,history,hover,release,cancel:()=>cancel(),
+ leave(){if(!armed)hide()},
+ canDrag(e){
+  const object=hit(e)
+  if(game.active&&!moving)return object?.userData.slot!=null||!!armed||!!object&&(game.held!=null||mode==="move"&&object!==base)
+  return moving||armed||object&&(mode==='place'||mode==='move'&&object!==base)
+ },
+ begin(e){const obj=hit(e);if(obj?.userData.slot!=null&&!moving){game.pick(obj);return}if(mode==='move'&&!moving)act(hit(e)?.userData.p)},
+ remove(){
+  const p=selected||hovered
+  if(p&&!moving){cancel('remove');act(p)}
+ }
+})
+studio.resume()
+sync()
+if(!build.board.length)preview()
+online=lobby({
+ tell:report,
+ held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
+ play(room,model,layout){
+  networked=true
+  if(game.active)game.exit()
+  build.board=[];build.past=[];build.future=[]
+  if(model)game.start(model,layout)
+  else{setSize(14);fitBoard();cancel('place')}
+  shared=share(build,room,model?.pieces,{
+   tell:report,cancel:message=>cancel('place',message),
+   refresh(){
+    if(moving&&!build.board.includes(moving)||selected&&!build.board.includes(selected)||game.held!=null&&build.board.some(p=>p.id===game.held))cancel('place')
+    else sync()
+   }
+  })
+  apiUid=room.uid
+ },
+ board:v=>shared.receive(v),
+ locks:v=>{
+  locked=Object.fromEntries(Object.entries(v).filter(([,uid])=>uid!==apiUid))
+  game.update()
+ }
+})
+if(!online.joining)game.resume()
+renderer.setAnimationLoop(()=>{
+ if(!dirty)return
+ dirty=false
+ for(const [p,m] of meshes){
+  if(m.userData.start===undefined)continue
+  const t=Math.min(1,(performance.now()-m.userData.start)/240)
+  m.position.y=p.y*unit+.36*(1-t)**4
+  m.scale.y=1-.06*Math.sin(Math.PI*t)**4
+  if(t===1)delete m.userData.start
+  else dirty=true
+ }
+ draw()
+})

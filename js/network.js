@@ -1,0 +1,131 @@
+import {firebaseConfig} from '../firebase-config.js'
+let sdk
+async function connect(){
+ const config=firebaseConfig
+ if(!config.apiKey||!config.databaseURL||!config.projectId)
+  throw Error('Çevrimiçi oyun için firebase-config.js ayarlarını doldurun. Tek başına oynayabilirsiniz.')
+ const cdn='https://www.gstatic.com/firebasejs/10.14.1/'
+ const [app,auth,d]=await Promise.all(['app','auth','database'].map(n=>import(cdn+'firebase-'+n+'.js')))
+ const client=app.initializeApp(config),a=auth.getAuth(client),db=d.getDatabase(client)
+ if(config.emulator&&['localhost','127.0.0.1'].includes(location.hostname)){
+  auth.connectAuthEmulator(a,'http://127.0.0.1:9099',{disableWarnings:true})
+  d.connectDatabaseEmulator(db,'127.0.0.1',9000)
+ }
+ await a.authStateReady()
+ const uid=(a.currentUser||(await auth.signInAnonymously(a)).user).uid
+ return {uid,d,db}
+}
+export async function join(code,profile,events){
+ sdk??=connect().catch(e=>{sdk=null;throw e})
+ const {uid,d,db}=await sdk
+ const create=!code
+ if(create)code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
+ const root=d.ref(db,'rooms/'+code)
+ const path=k=>d.child(root,k)
+ const get=async k=>(await d.get(path(k))).val()
+ const set=(k,v)=>d.set(path(k),v)
+ const cleanups=[]
+ const watch=(k,fn)=>cleanups.push(d.onValue(path(k),s=>fn(s.val()),()=>{}))
+ let seat='a',closed=false,disconnected=false,alone=false,owner,seats={},locks={},queue=Promise.resolve()
+ const self={...profile,uid,ready:false}
+ if(create){
+  await d.set(root,{owner:uid,seats:{a:self},settings:{file:'free',env:0},board:{rev:0}})
+ }else{
+  const all=await get('seats')
+  if(!all)throw Error('Oda bulunamadı veya kapandı.')
+  seat=Object.keys(all).find(k=>all[k].uid===uid)
+  if(!seat){
+   for(const id of 'abcd'){
+    if(all[id])continue
+    try{await set('seats/'+id,self);seat=id;break}catch{}
+   }
+   if(!seat)throw Error('Oda dolu veya kapandı.')
+  }
+ }
+ const mySeat='seats/'+seat
+ const cursor='signals/'+uid,react='reactions/'+uid
+ function schedule(){
+  queue=queue.catch(()=>{}).then(async()=>{
+   if(closed)return
+   await d.onDisconnect(root).cancel()
+   if(alone)await d.onDisconnect(root).remove()
+   else{
+    const remove={[mySeat]:null,[cursor]:null,[react]:null}
+    for(const [id,who] of Object.entries(locks))if(who===uid)remove['locks/'+id]=null
+    await d.onDisconnect(root).update(remove)
+   }
+  })
+  queue.catch(()=>{if(!closed)events.error('Bağlantı koruması kurulamadı.')})
+ }
+ function roster(){
+  if(closed||!seats[seat]||!owner)return
+  const people=Object.values(seats)
+  if(!people.some(p=>p.uid===owner)&&people[0].uid===uid)
+   set('owner',uid).catch(()=>{})
+  events.roster(people,owner)
+ }
+ const room={
+  uid,code,get seats(){return Object.values(seats)},get owner(){return owner},
+  get connected(){return !closed&&!disconnected},
+  ready:value=>set(mySeat+'/ready',value),
+  settings:value=>set('settings',value),
+  start:value=>set('start',value),
+  signal:value=>set(cursor,value),
+  react:value=>set(react,{...value,time:d.serverTimestamp()}),
+  board:()=>get('board'),
+  async take(id){
+   if(!room.connected)return false
+   const ref=path('locks/'+id)
+   const tx=await d.runTransaction(ref,v=>!v||v===uid?uid:undefined,{applyLocally:false})
+   if(!tx.committed)return false
+   if(!alone)await d.onDisconnect(ref).remove()
+   return true
+  },
+  async drop(id){
+   if(!room.connected)return
+   const ref=path('locks/'+id)
+   await d.remove(ref)
+   if(!alone)await d.onDisconnect(ref).cancel()
+  },
+  commit(rev,id,piece){
+   return d.update(path('board'),{rev:rev+1,['pieces/'+id]:piece})
+  },
+  listen(){
+   watch('seats',s=>{
+    seats=s||{}
+    const single=Object.keys(seats).length===1
+    if(single!==alone){alone=single;schedule()}
+    roster()
+   })
+   watch('owner',o=>{owner=o;roster()})
+   watch('settings',events.settings)
+   watch('locks',value=>{locks=value||{};events.locks(locks)})
+   watch('board',v=>{if(v)events.board(v)})
+   watch('start',v=>{if(v)events.start(v)})
+   watch('signals',v=>events.signals(v||{}))
+   watch('reactions',v=>events.reactions(v||{}))
+   cleanups.push(d.onValue(d.ref(db,'.info/connected'),s=>{
+    if(closed)return
+    if(s.val()&&disconnected)location.reload()
+    if(!s.val()){disconnected=true;events.error('Bağlantı kesildi. Yeniden bağlanılıyor…')}
+   }))
+   schedule()
+  },
+  async leave(){
+   closed=true
+   cleanups.forEach(fn=>fn())
+   await queue.catch(()=>{})
+   if(!disconnected){
+    let removed=false
+    if(alone)try{await d.remove(root);removed=true}catch{}
+    if(!removed){
+     const remove={[mySeat]:null,[cursor]:null,[react]:null}
+     for(const [id,who] of Object.entries(locks))if(who===uid)remove['locks/'+id]=null
+     await d.update(root,remove)
+    }
+    await d.onDisconnect(root).cancel()
+   }
+  }
+ }
+ return room
+}
