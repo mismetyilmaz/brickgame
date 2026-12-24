@@ -1,3 +1,4 @@
+import {partName} from './bricks.js'
 import {thumbnail} from './catalog.js'
 import * as T from 'three'
 import {camera,renderer} from './scene.js'
@@ -74,7 +75,7 @@ export function peers(room,held){
    if(p){
     const span=document.createElement('span')
     span.innerHTML=thumbnail(s)
-    span.append(p.kind+' '+(s.r%2?p.w:p.d)+'×'+(s.r%2?p.d:p.w))
+    span.append(partName(s.type)+' '+(s.r%2?p.w:p.d)+'×'+(s.r%2?p.d:p.w))
     t.node.append(span)
    }
   }

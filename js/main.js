@@ -5,7 +5,7 @@ import {batch,sparkle,twinkle} from './effects.js'
 import {lobby} from './lobby.js'
 import {share} from './shared.js'
 import {setSize} from './rules.js'
-import {animateTable,fitBoard} from './scene.js'
+import {animateTable,fitBoard,petCat} from './scene.js'
 let apiUid,shared,online,networked=false,locked={}
 import {puzzle} from './puzzle.js'
 import {workshop} from './workshop.js'
@@ -202,9 +202,10 @@ function run(id){
 }
 function release(e,drag){
  if(shared?.busy){report('Hamle kaydediliyor…');return}
- if(game.active&&!moving&&!drag){
+ if(!drag){
   const object=hit(e)
-  if(object?.userData.slot!=null){game.pick(object);return}
+  if(!object&&petCat(ray))return
+  if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);return}
  }
  if(!placing()){
   if(!drag)act(hit(e)?.userData.p)

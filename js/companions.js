@@ -1,3 +1,4 @@
+import {purr} from './audio.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {prefs} from './preferences.js'
@@ -127,17 +128,17 @@ function kitten(root){
  for(const x of [.3,.81,1.28])oval(tip,stripe,x,.019,.046,.176,.318,.32)
  oval(tip,cream,1.65,.09,-.05,.414,.3,.31)
  combine(tip);combine(root)
- return t=>{
+ return (t,nuzzle)=>{
   const breath=Math.sin(t*1.86+.22*Math.sin(t*.69))
   chest.scale.y=1+.043*breath
   chest.scale.z=1+.018*breath
-  head.position.y=1.14+.022*breath
-  head.rotation.z=-.12+.013*breath
+  head.position.y=1.14+.022*breath+.19*nuzzle
+  head.rotation.z=-.12+.013*breath+.18*nuzzle
   for(const [i,e] of ears.entries()){
    const u=(t+i*4.1)%(i?12.8:9.6)
-   e.rotation.z=(i?-1:1)*(.32+.23*Math.sin(u*20)*Math.exp(-5*u))
+   e.rotation.z=(i?-1:1)*(.32+.13*nuzzle+.23*Math.sin(u*20)*Math.exp(-5*u))
   }
-  tip.rotation.y=-.045+.14*Math.sin(t*1.9)*Math.pow(.5+.5*Math.cos(.78*t),3)
+  tip.rotation.y=-.045+.22*nuzzle+.14*Math.sin(t*1.9)*Math.pow(.5+.5*Math.cos(.78*t),3)
   tip.rotation.z=.025+.07*Math.pow(.5+.5*Math.sin(t*1.54),5)
  }
 }
@@ -203,7 +204,10 @@ export function companions(scene,camera){
    g.position.set(x*scale,0,z*scale).applyAxisAngle(new T.Vector3(0,1,0),angle)
    g.position.y=-.544
   }
-  if(portrait){
+  if(portrait&&innerWidth/innerHeight>.78){
+   set(cat,-7.7,10.55,1.02)
+   set(cup,7.65,10.5,1.04)
+  }else if(portrait){
    set(cat,-5.6,12.55,1.14)
    set(cup,6.6,11.95,1.16)
   }else{
@@ -217,16 +221,27 @@ export function companions(scene,camera){
   const margin=9*g.scale.x*camera.zoom
   return Math.abs(point.x)<1+margin/(camera.right-camera.left)&&Math.abs(point.y)<1+margin/(camera.top-camera.bottom)
  }
- let last=-Infinity
+ let last=-Infinity,petTime=-Infinity
+ function pet(ray){
+  if(!ray.intersectObject(cat,true).some(hit=>hit.object.material===matte))return false
+  const now=performance.now()
+  if(now-petTime>=1950){
+   petTime=now
+   purr()
+  }
+  return true
+ }
  function animate(now,force=false){
   const off=prefs.reduced||document.hidden
   if(!force&&(off||now-last<1000/(prefs.quality==='low'?12:22)))return false
   if(!force&&(document.querySelector("dialog[open]")||(!inView(cat)&&!inView(cup))))return false
   last=now
   const t=off?2:now/1000
-  breathe(t);steam(t)
+  const u=(now-petTime)/1550
+  const nuzzle=!off&&u>0&&u<1?Math.sin(Math.PI*u)**2*(.85+.15*Math.sin(13*u)):0
+  breathe(t,nuzzle);steam(t)
   return true
  }
  animate(0,true)
- return {place,animate}
+ return {place,animate,pet}
 }

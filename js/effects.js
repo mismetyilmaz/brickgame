@@ -87,7 +87,7 @@ export function batch(meshes){
  }
  for(const [type,list] of groups){
   let pool=pools.get(type)
-  if(!pool||pool.instanceMatrix.count<list.length){
+  if(!pool||pool.geometry!==list[0].geometry||pool.instanceMatrix.count<list.length){
    if(pool){pool.removeFromParent();pool.dispose()}
    pool=new T.InstancedMesh(list[0].geometry,plastic,2**Math.ceil(Math.log2(list.length)))
    pool.castShadow=pool.receiveShadow=true

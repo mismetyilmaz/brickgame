@@ -94,6 +94,7 @@ renderer.shadowMap.autoUpdate=false
 const backdrop=room(table)
 let radius=0,style=0
 const friends=companions(scene,camera)
+export const petCat=friends.pet
 export const animateTable=friends.animate
 function layout(){
  friends.place(radius||size*.71,innerWidth/innerHeight<1.14)

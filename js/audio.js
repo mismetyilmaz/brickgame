@@ -95,3 +95,30 @@ export function sound(event,piece){
 export function melody(){
  if(ctx)[392,493.88,587.33,783.99,987.77].forEach((f,i)=>note(buses.music,f,.12,2,i*.23,f,.035))
 }
+
+// A gently changing pulse train excites two soft resonances with a breathy noise floor.
+let purrBuffer
+export function purr(){
+ if(!prefs.effects)return
+ unlock()
+ if(!ctx)return
+ if(!purrBuffer){
+  const rate=ctx.sampleRate
+  purrBuffer=ctx.createBuffer(1,Math.floor(rate*1.85),rate)
+  const samples=purrBuffer.getChannelData(0)
+  let phase=0,air=0
+  for(let i=0;i<samples.length;i++){
+   const t=i/rate,breath=Math.sin(Math.PI*t/1.85)
+   phase+=2*Math.PI*(25+1.6*Math.sin(3.5*t)+.4*Math.sin(14*t))/rate
+   air+=.045*(Math.random()*2-1-air)
+   const pulse=(.5+.5*Math.cos(phase))**3
+   const voice=.08*Math.sin(4*phase)+.046*Math.sin(7*phase+.5)+.035*Math.sin(9*phase)
+   samples[i]=Math.sqrt(breath)*(.65+.35*Math.sin(6*t))*(.26+pulse)*(voice+.5*air)
+  }
+ }
+ const src=ctx.createBufferSource()
+ src.buffer=purrBuffer
+ src.playbackRate.value=.96+.08*Math.random()
+ src.connect(buses.effects)
+ src.start()
+}

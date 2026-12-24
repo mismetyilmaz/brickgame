@@ -4,7 +4,7 @@ import {prefs} from './preferences.js'
 import * as T from 'three'
 import {scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid} from './rules.js'
-import {geometry,paint,position} from './bricks.js'
+import {geometry,paint,position,modelParts,partName} from './bricks.js'
 import {check,matches,same,scatter,library} from './models.js'
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
@@ -73,6 +73,7 @@ export function puzzle(build,api){
  }
  function exit(){
   clear()
+  modelParts()
   model=null
   layoutGuide()
   document.body.classList.remove('puzzle')
@@ -95,6 +96,7 @@ export function puzzle(build,api){
    if(slots.length!==data.pieces.length||!slots.every(s=>s&&Number.isFinite(s.x)&&Number.isFinite(s.z)&&Number.isInteger(s.r)))throw Error('Geçersiz dağılım')
   }catch(e){setSize(old);throw e}
   clear()
+  modelParts(data.styles)
   model=data
   pieces=data.pieces
   build.board=[];build.past=[];build.future=[]
@@ -177,7 +179,7 @@ export function puzzle(build,api){
   api.refresh()
  }
  function describe(p){
-  const {kind,w,d}=parts[p.type]
+  const {w,d}=parts[p.type],kind=partName(p.type)
   const name=p.color==="#ed5643"?"Kırmızı":Object.keys(palette).find(k=>palette[k]===p.color)||p.color
   return (prefs.symbols?mark(p.color)+' ':'')+name+' · '+kind+' '+d+' × '+w
  }

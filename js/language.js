@@ -126,6 +126,14 @@ Yelkenli|Sailboat
 Deniz feneri|Lighthouse
 Sıcacık kafe|Cozy café
 Kolay|Easy
+Ayışığı kalesi|Moonlight castle
+Kiraz pagodası|Cherry blossom pagoda
+Buharlı lokomotif|Steam locomotive
+Tekerlek çifti|Wheel pair
+Çiçek|Flower
+Sütun|Column
+Izgara|Grille
+Kazan|Boiler
 Zor|Hard
 Tüm model|Full model
 Katman tamam|Layer complete
@@ -207,7 +215,7 @@ export function tr(value){
  if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
  if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')
  if(value.includes('(auth/'))return 'Sign-in failed. Check Firebase Authentication. '+value.slice(value.indexOf('(auth/'))
- return value.replace(/^Oda (\d+)/,'Room $1').replace(/^Kat (\d+)/,'Layer $1').replace(/^(\d+(?: \/ \d+)?) parça$/,'$1 pieces').replace(/^(Küçük|Orta|Büyük|Tuğla|Plaka|Karo|Eğim|Yuvarlak)(?= \d)/,k=>words.get(k)).replace(/ alındı$/,' picked up').replace(/ kaydedildi\.$/,' saved.').replace(/^%(\d+)$/,'$1%').replace(/^(\S )(.+)$/,(_,symbol,name)=>symbol+(words.get(name)||name))
+ return value.replace(/^Oda (\d+)/,'Room $1').replace(/^Kat (\d+)/,'Layer $1').replace(/^(\d+(?: \/ \d+)?) parça$/,'$1 pieces').replace(/^(Küçük|Orta|Büyük|Tuğla|Plaka|Karo|Eğim|Yuvarlak|Tekerlek çifti|Çiçek|Sütun|Izgara|Kazan)(?= \d)/,k=>words.get(k)).replace(/ alındı$/,' picked up').replace(/ kaydedildi\.$/,' saved.').replace(/^%(\d+)$/,'$1%').replace(/^(\S )(.+)$/,(_,symbol,name)=>symbol+(words.get(name)||name))
 }
 const originals=new WeakMap()
 function localize(node){
