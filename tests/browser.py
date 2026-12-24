@@ -46,7 +46,14 @@ with sync_playwright() as pw:
  print(p.inner_text('#progress'))
  for w,h in [(390,844),(844,390)]:
   p.set_viewport_size({"width":w,"height":h})
-  box=p.locator("#hint").bounding_box()
+  assert not p.is_visible('#hint') and not p.is_visible('#all')
+  box=p.locator("footer").bounding_box()
+  for selector in ['#fold','#progress','#info','#rotate']:
+   rect=p.locator(selector).bounding_box()
+   assert box['y']<=rect['y'] and rect['y']+rect['height']<=box['y']+box['height']
+  p.click('#fold')
+  assert p.is_visible('#hint') and p.is_visible('#all')
+  p.click('#all')
   assert box["y"]>h*.65 and box["y"]+box["height"]<=h and box["x"]+box["width"]<=w,box
  assert 'Kakao' in p.inner_text('#detail')
  p.close()

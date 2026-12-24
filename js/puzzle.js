@@ -26,7 +26,19 @@ export function puzzle(build,api){
  const key=()=> 'pitpit:model:'+model.file
  const found=p=>build.board.some(q=>matches(q,p))
  const compact=matchMedia('(max-width:900px),(max-height:660px),(pointer:coarse)')
- compact.addEventListener('change',()=>{if(model)el('guideBox').classList.toggle('fold',compact.matches)})
+ const guide=el('guideBox'),bar=el('fold').parentElement
+ function fold(closed){
+  guide.classList.toggle('fold',closed)
+  el('fold').setAttribute('aria-expanded',String(!closed))
+  guide.scrollTop=0
+ }
+ function layoutGuide(){
+  const mobile=model&&compact.matches
+  const parent=mobile?document.querySelector('footer'):guide
+  parent.prepend(bar)
+  fold(!!mobile)
+ }
+ compact.addEventListener('change',layoutGuide)
  let lastFit=0
  function fitZoom(){
   const extent=Math.max(...loose.map(m=>Math.hypot(m.position.x,m.position.z)))+2
@@ -62,6 +74,7 @@ export function puzzle(build,api){
  function exit(){
   clear()
   model=null
+  layoutGuide()
   document.body.classList.remove('puzzle')
   modelTable(false)
   setSize(free.size)
@@ -96,7 +109,7 @@ export function puzzle(build,api){
   el('modelMenu').close()
   el('catalog').hidden=true
   el('tips').hidden=true
-  el('guideBox').classList.toggle('fold',compact.matches)
+  layoutGuide()
   modelTable(true,slots)
   fitBoard()
   levels=[...new Set(pieces.map(p=>p.y))].sort((a,b)=>a-b)
@@ -209,8 +222,8 @@ export function puzzle(build,api){
   if(build.edit(null,placed)){api.landed(placed);api.reset()}
   else api.tell('Hedefi boşalt')
  }
- el('all').onclick=frame
- el('fold').onclick=()=>el('guideBox').classList.toggle('fold')
+ el('all').onclick=()=>{frame();if(compact.matches)fold(true)}
+ el('fold').onclick=()=>fold(!guide.classList.contains('fold'))
  el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
  el('closeModels').onclick=()=>el('modelMenu').close()
  let items

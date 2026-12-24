@@ -43,20 +43,6 @@ export function room(table){
    ctx.fillRect(j*side*.24,-h,side*.18,h*2)
   }
   ctx.restore()
-  ctx.filter='blur(5px)'
-  ctx.fillStyle='#34273559'
-  for(const [x,y,angle] of [[0,h*.45,-1.14],[w,h*.35,-2.25],[w,h*.77,2.18]]){
-   ctx.save()
-   ctx.translate(x,y);ctx.rotate(angle)
-   for(let i=0;i<7;i++){
-    const f=i/7
-    ctx.beginPath()
-    ctx.ellipse(f*side*.45,Math.sin(i*1.4)*side*.065,side*(.105-f*.04),side*.03,(i%2?1:-1)*.64,0,Math.PI*2)
-    ctx.fill()
-   }
-   ctx.restore()
-  }
-  ctx.filter='none'
   pattern.needsUpdate=true
  }
  return {draw,align(renderer){renderer.getDrawingBufferSize(viewport)}}

@@ -121,24 +121,9 @@ body.puzzle footer{display:flex;align-items:center}
 body.puzzle #info{font-size:13px}
 @media(max-width:490px){.brand{font-size:0;padding:4px}.brand svg{width:30px}header{left:6px;right:6px}#files,#models{font-size:12px;padding:0 4px}}
 @media(max-width:365px){.brand{display:none}header{justify-content:flex-end}}
-@media(max-width:900px),(max-height:660px){
- body.puzzle #guideBox{top:calc(max(18px,env(safe-area-inset-top)) + 126px);max-height:calc(100dvh - 225px)}
- body.puzzle #guideBox.fold{width:188px;padding:4px 9px}
- body.puzzle #guideBox.fold #instruction{display:none}
- body.puzzle #guideBox.fold #meter{margin:0 0 3px}
-}
 @media(max-height:520px){
  #tools{max-width:calc(100vw - 310px - env(safe-area-inset-left) - env(safe-area-inset-right))}
  body.puzzle #tools{max-width:calc(100vw - 196px)}
- body.puzzle #guideBox{top:70px;max-height:calc(100dvh - 84px)}
- body.puzzle footer{left:15px;transform:none}
- body.puzzle #info{position:static}
-}
-@media(max-width:600px) and (min-height:521px){
- body.puzzle #guideBox.fold{left:3%;right:3%;width:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px}
- body.puzzle #guideBox.fold #meter{display:none}
- body.puzzle #guideBox.fold #assist{grid-column:1/-1;margin:0}
- body.puzzle #guideBox.fold #progress{font-size:12px;margin-right:6px}
 }
 #online{font-size:13px;color:#38715f}
 #chatToggle,.connected :is(#files,#models,#photo){display:none}
@@ -196,19 +181,33 @@ dialog[open]{animation:rise .2s ease-out}
 #chatError{color:#9d391b;font-size:13px}
 #chatError:empty{display:none}
 @media(max-height:520px){#chatPanel .row{height:36px}#chatPanel:not([hidden]){gap:2px}#chatPanel strong{font-size:16px}}
+
+#tools{scrollbar-width:none}
+#tools::-webkit-scrollbar{display:none}
 @media(max-width:900px),(max-height:660px),(pointer:coarse){
- body.puzzle #guideBox{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);left:50%;transform:translateX(-50%);right:auto;width:min(94vw,340px);max-height:calc(100dvh - 164px - env(safe-area-inset-bottom));z-index:3}
- body.puzzle #guideBox.fold{left:50%;right:auto;width:min(95vw,414px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:5px 8px;gap:4px}
- body.puzzle #guideBox.fold :is(#meter,#instruction){display:none}
- body.puzzle #guideBox.fold #assist{grid-column:1/-1;margin:0}
- body.puzzle #guideBox.fold #progress{font-size:12px;margin-right:4px;overflow-wrap:anywhere}
- body.puzzle #guideBox.fold .row{gap:2px}
- body.puzzle #guideBox.fold :is(#all,#hint){padding:0 8px}
- body.puzzle #guideBox:not(.fold) #mini{max-height:25dvh;object-fit:contain}
- body.puzzle #guideBox:not(.fold)>.row:first-child{position:sticky;top:0;background:#fff9ed}
+ body.puzzle footer{
+  --safe:max(8px,env(safe-area-inset-bottom));
+  bottom:var(--safe);left:50%;transform:translateX(-50%);z-index:4;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:1px 5px;
+  width:min(94vw,410px);padding:5px 7px;background:#fff9ed;border-radius:22px;
+  box-shadow:0 5px 16px #5c311d29,0 2px 1px #8e583331;pointer-events:auto
+ }
+ body.puzzle footer>.row{display:contents}
+ body.puzzle #fold,body.puzzle footer section{grid-row:1/3;background:#f3e8d7;border-radius:16px}
+ body.puzzle #fold{grid-column:1}
+ body.puzzle #fold[aria-expanded=true]{color:white;background:#38715f}
+ body.puzzle footer section{grid-column:3;padding:0;box-shadow:none}
+ body.puzzle #progress,body.puzzle #info{grid-column:2;text-align:center;overflow-wrap:anywhere;line-height:1.2}
+ body.puzzle #progress{grid-row:1;align-self:end;font-size:13px}
+ body.puzzle #info{grid-row:2;align-self:start;position:static;background:none;box-shadow:none;white-space:normal;font-size:12px;padding:0;color:#38715f}
+ body.puzzle #guideBox.fold{display:none}
+ body.puzzle #guideBox{
+  top:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px);left:50%;transform:translateX(-50%);right:auto;
+  width:min(94vw,340px);max-height:calc(100dvh - 98px - env(safe-area-inset-bottom));z-index:3
+ }
+ body.puzzle #mini{max-height:24dvh;object-fit:contain}
 }
-@media(orientation:landscape) and (max-height:520px){
- body.puzzle #guideBox,body.puzzle #guideBox.fold{left:auto;right:max(10px,env(safe-area-inset-right));transform:none;bottom:max(8px,env(safe-area-inset-bottom));width:min(55vw,380px);max-height:calc(100dvh - 84px)}
- body.puzzle footer{left:max(8px,env(safe-area-inset-left));max-width:39vw}
- body.puzzle #info{white-space:normal}
+/* Keep mobile WebGL in the compositor pass to avoid a blank strip above the controls. */
+@media(max-width:900px),(max-height:660px),(pointer:coarse){
+ body>canvas{filter:brightness(1.001)}
 }
