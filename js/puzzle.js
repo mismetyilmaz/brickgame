@@ -1,3 +1,6 @@
+import {label,mark} from './effects.js'
+import {palette} from './ui.js'
+import {prefs} from './preferences.js'
 import * as T from 'three'
 import {scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid} from './rules.js'
@@ -79,7 +82,7 @@ export function puzzle(build,api){
   el('catalog').hidden=true
   el('tips').hidden=true
   el('guideBox').classList.toggle('fold',innerWidth<750)
-  modelTable(true)
+  modelTable(true,slots)
   fitBoard()
   levels=[...new Set(pieces.map(p=>p.y))].sort((a,b)=>a-b)
   for(const [id,p] of pieces.entries()){
@@ -87,6 +90,7 @@ export function puzzle(build,api){
    m.position.set(s.x,-.54,s.z)
    m.rotation.y=s.r*Math.PI/2
    m.userData.slot=id
+   m.userData.piece=p
    m.castShadow=true
    loose.push(m)
    const g=new T.Mesh(geometry(p.type),ghostPaint(p.color))
@@ -128,6 +132,7 @@ export function puzzle(build,api){
   el('detail').style.borderLeftColor=next?.color||'transparent'
   for(const [id,m] of loose.entries()){
    const p=pieces[id],g=targets[id]
+   label(m,p)
    m.visible=!used.has(id)&&id!==game.held&&!api.locked(id)
    m.material=m===source?lit:paint(p.color)
    g.visible=!found(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
@@ -144,7 +149,8 @@ export function puzzle(build,api){
  }
  function describe(p){
   const {kind,w,d}=parts[p.type]
-  return kind+' '+d+' × '+w
+  const name=Object.keys(palette).find(k=>palette[k]===p.color)||p.color
+  return (prefs.symbols?mark(p.color)+' ':'')+name+' · '+kind+' '+d+' × '+w
  }
  function pick(m){
   if(api.busy()){api.tell("Hamle kaydediliyor…");return}
@@ -155,6 +161,7 @@ export function puzzle(build,api){
   game.held=id
   api.take(id)
   const p=pieces[id]
+  api.lift(p)
   Object.assign(api.choice,{type:p.type,color:p.color,r:Math.round(m.rotation.y/(Math.PI/2))})
   update()
   api.tell(describe(p)+' alındı')
@@ -182,7 +189,8 @@ export function puzzle(build,api){
    return
   }
   if(!matches({...goal,r:api.choice.r},goal)){api.tell('Parçayı döndür');return}
-  if(build.edit(null,{...goal,id:game.held}))api.reset()
+  const placed={...goal,id:game.held}
+  if(build.edit(null,placed)){api.landed(placed);api.reset()}
   else api.tell('Hedefi boşalt')
  }
  el('all').onclick=frame

@@ -1,0 +1,234 @@
+import {prefs} from './preferences.js'
+const words=new Map(`Ayarlar|Settings
+Dil|Language
+Işık|Lighting
+Ses|Sound
+Efektler|Effects
+Müzik|Music
+Ortam|Ambience
+Yağmur|Rain
+Şömine|Fireplace
+Görüntü kalitesi|Graphics
+Otomatik|Auto
+Düşük|Low
+Yüksek|High
+Kamera hızı|Camera speed
+Titreşim|Vibration
+Renk sembolleri|Color symbols
+Hareketi azalt|Reduce motion
+Öğreticiyi göster|Show tutorial
+İlk parçanı tak|Place your first brick
+Atla|Skip
+Başlayalım|Start building
+Bir parça ve renk seç. Yeşil önizleme gördüğünde tıkla. Telefonda aynı yere iki kez dokun veya sürükleyip bırak.|Choose a brick and a color. Click when the preview turns green. On a phone, tap the same spot twice or drag and drop.
+R ile döndür. Sağ tuşla veya boş masada tek parmakla kamerayı çevir. Yaklaşmak için tekerleği ya da iki parmağını kullan.|Press R to rotate. Orbit with the right mouse button or one finger on the empty table. Scroll or pinch to zoom.
+Modeller bölümünde parçaları masadan al. İpucu sana sıradaki parçayı ve yerini gösterir.|In Models, pick up pieces from the table. Hint highlights the next piece and its destination.
+Pıt Pıt · Atölye|Pıt Pıt · Workshop
+Tek başına veya en fazla dört kişiyle oyna.|Build solo or with up to four players.
+Takma ad|Nickname
+Oyuncu rengi|Player color
+Tek başına oyna|Play solo
+Oda kur|Create room
+6 haneli kod|6-digit code
+Oda kodu|Room code
+Katıl|Join
+Davet linki|Invite link
+Oyun|Game
+Serbest mod|Free build
+Gündüz|Day
+Gün batımı|Sunset
+Gece|Night
+Herkes hazır olduğunda oda sahibi oyunu başlatabilir.|The host can start when everyone is ready.
+Hazırım|Ready
+Hazır değilim|Not ready
+Başlat|Start
+Oyuna dön|Resume
+Odadan ayrıl|Leave room
+Oda sahibi|Host
+Birlikte|Co-op
+Modeller|Models
+Yapılarım|My builds
+Tepkiler|Reactions
+Kamerayı sıfırla|Reset camera
+Kontroller|Controls
+Yapı araçları|Building tools
+Tuğla tahtası|Building board
+Parça kutusu|Brick box
+Son kullanılanlar|Recently used
+Kapat|Close
+Tahta boyutu|Board size
+Küçük|Small
+Orta|Medium
+Büyük|Large
+Bu tarayıcıda otomatik kaydedilir. Boyut değiştirirken veya kayıt açarken işlem geçmişi sıfırlanır.|Saved automatically in this browser. Resizing or opening a save resets undo history.
+Yapının adı|Build name
+Kaydet|Save
+Yükle|Load
+JSON indir|Export JSON
+Yeni yapı|New build
+Fotoğraf modu|Photo mode
+PNG indir|Save PNG
+Atölyeye dön|Back to workshop
+Model seç|Choose a model
+Serbest moda dön|Return to free build
+Masadan bir parça seç ve tahtaya tak. İpucu, sıradaki parçayı ve hedefini sarıyla gösterir. Önizlemeyi sürükleyerek çevirebilirsin. Her model ayrı kaydedilir.|Take a brick from the table and place it on the board. Hint highlights the next brick and its target in yellow. Drag the preview to turn it. Each model saves separately.
+Rehberi aç veya kapat|Toggle guide
+Döndürülebilir hedef model|Rotatable model preview
+Önceki kat|Previous layer
+Sonraki kat|Next layer
+Hayalet model|Ghost model
+İpucu|Hint
+Tüm masa|Full table
+Parçalar|Bricks
+Parça türü|Brick type
+Ölçü|Size
+Döndür (R)|Rotate (R)
+Döndür|Rotate
+Tak|Place
+Seç|Select
+Taşı|Move
+Boya|Paint
+Kopyala|Copy
+Sök|Remove
+Hizala|Guides
+Geri al|Undo
+Yinele|Redo
+Tuğla|Brick
+Plaka|Plate
+Karo|Tile
+Eğim|Slope
+Yuvarlak|Round
+Mercan|Coral
+Bal|Honey
+Vanilya|Vanilla
+Fıstık|Pistachio
+Çam|Pine
+Deniz|Teal
+Gökyüzü|Sky
+Yaban mersini|Blueberry
+Leylak|Lilac
+Gül|Rose
+Kakao|Cocoa
+Kömür|Charcoal
+Elma ağacı|Apple tree
+Benekli mantar|Spotted mushroom
+Küçük ev|Cottage
+Yelkenli|Sailboat
+Deniz feneri|Lighthouse
+Sıcacık kafe|Cozy café
+Kolay|Easy
+Zor|Hard
+Tüm model|Full model
+Katman tamam|Layer complete
+Tamamlandı ✨|Complete ✨
+Model tamamlandı ✨|Model complete ✨
+Masadan parça al|Pick up a piece
+Vurgulananı al|Pick highlighted piece
+Hedefe tak|Snap to target
+Yerini düzelt|Reposition
+Sarı parça ve hedef|Yellow piece and target
+Yanlış parçayı taşı|Move the misplaced piece
+Bu türün hepsi tahtada|All matching pieces are on the board
+Parçayı döndür|Rotate the piece
+Hedefi boşalt|Clear the target
+Yerleştirmeye hazır|Ready to place
+Buraya yerleşmez|Cannot place here
+Tekrar dokun ve tak|Tap again to place
+Parça takıldı|Piece placed
+Parça seç|Select a piece
+Taşınacak parçayı seç|Choose a piece to move
+Boyanacak parçayı seç|Choose a piece to paint
+Sökülecek parçayı seç|Choose a piece to remove
+Kopyalanacak parçayı seç|Choose a piece to copy
+Konum seç|Choose a spot
+Yinelendi|Redone
+Geri alındı|Undone
+Döndürüldü|Rotated
+Dönüş için yer yok|No room to rotate
+Önce Seç ile işaretle|Select a piece first
+Parça seçildi|Piece selected
+Bu parça destek sağlıyor|This brick supports other pieces
+Yeni konumu seç|Choose a new spot
+Kopya hazır|Copy ready
+Boyandı|Painted
+Söküldü|Removed
+Taşındı|Moved
+Bu konum uygun değil|Invalid position
+Hamle kaydediliyor…|Saving move…
+Parça başka bir oyuncuda|Another player holds this piece
+Modeller yükleniyor…|Loading models…
+Modeller açılamadı. Bağlantıyı kontrol edin.|Could not load models. Check your connection.
+Bağlanılıyor…|Connecting…
+Takma adınızı yazın.|Enter a nickname.
+Altı rakamlı oda kodunu yazın.|Enter the six-digit room code.
+Oda bulunamadı veya kapandı.|Room not found or closed.
+Oda dolu veya kapandı.|Room full or closed.
+Davet bağlantısı kopyalandı.|Invite link copied.
+Bağlantı kesildi. Yeniden bağlanılıyor…|Disconnected. Reconnecting…
+Bağlantı kurulamadı. İnternet ve Firebase ayarlarını kontrol edin.|Could not connect. Check your internet and Firebase settings.
+Buraya bak|Look here
+Tepki gönder|Send reaction
+Mevcut çalışmanın yerine bu kayıt açılsın mı? Kaydedilmemiş değişiklikler silinir.|Open this save? Unsaved changes will be lost.
+Aynı adlı kaydın üzerine yazılsın mı?|Replace the existing save?
+Tahta temizlensin mi? Önce saklamak istediğiniz yapıyı kaydedin.|Clear the board? Save your work first.
+Bazı parçalar dışarı taşıyor. Önce merkeze yaklaştırın.|Some pieces would fall outside the board. Move them closer to the center first.
+Bir ad yazın.|Enter a name.
+Kaydedilemedi. JSON dosyası indirin.|Could not save. Download a JSON copy.
+Kayıt açılamadı.|Could not open save.
+Değişiklik kaydedilemedi. Bağlantıyı kontrol edin.|Could not save changes. Check your connection.
+Odadaki model bu cihazda bulunamadı.|This model is unavailable on this device.
+Model listesi yüklenemedi.|Could not load the model list.
+Model kaydedilemedi.|Could not save this model.
+Model açılamadı|Could not open model
+Bağlantı koruması kurulamadı.|Could not register disconnect cleanup.
+Tarayıcı kayıtlarına erişilemedi.|Browser saves are unavailable.
+Otomatik kayıt açılamadı. Tarayıcı depolamasını kontrol edin.|Could not open the autosave. Check browser storage.
+Fotoğraf oluşturulamadı.|Could not create the picture.
+Tahta değişti. Hamle uygulanamadı.|The board changed. Try your move again.
+Hamle kaydedilemedi. Tekrar deneyin.|Unable to save the move. Try again.
+Bu hamle başka bir değişikliğe bağlı|Another change depends on this move
+Çevrimiçi oyun için firebase-config.js ayarlarını doldurun. Tek başına oynayabilirsiniz.|Set up firebase-config.js for online play. Solo mode is available.
+Davet bağlantısı|Invite link
+Otomatik kayıt yapılamadı. JSON dosyası indirin.|Autosave failed. Download a JSON copy.`.split('\n').map(line=>line.split('|')))
+export function tr(value){
+ if(prefs.lang!=='en')return value
+ if(words.has(value))return words.get(value)
+ if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or drag. Select a brick, then use R or Shift + scroll to rotate and Delete to remove. Esc cancels.'
+ if(value.startsWith('Kamera için'))return 'Right-drag or swipe the empty table to orbit. Pan with the middle button, WASD or two fingers. Scroll or pinch to zoom. Ctrl+Z undoes, Ctrl+Y redoes.'
+ if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
+ if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')
+ if(value.includes('(auth/'))return 'Sign-in failed. Check Firebase Authentication. '+value.slice(value.indexOf('(auth/'))
+ return value.replace(/^Oda (\d+)/,'Room $1').replace(/^Kat (\d+)/,'Layer $1').replace(/^(\d+(?: \/ \d+)?) parça$/,'$1 pieces').replace(/^(Küçük|Orta|Büyük|Tuğla|Plaka|Karo|Eğim|Yuvarlak)(?= \d)/,k=>words.get(k)).replace(/ alındı$/,' picked up').replace(/ kaydedildi\.$/,' saved.').replace(/^%(\d+)$/,'$1%').replace(/^(\S )(.+)$/,(_,symbol,name)=>symbol+(words.get(name)||name))
+}
+const originals=new WeakMap()
+function localize(node){
+ const parent=node.parentElement
+ if(!parent||parent.closest('script,style,#saved span,#quickLang,svg'))return
+ const old=originals.get(node)
+ const source=old?.result===node.data?old.source:node.data
+ const result=source.replace(source.trim(),()=>tr(source.trim()))
+ if(result!==node.data)node.data=result
+ originals.set(node,{source,result})
+}
+function scan(root){
+ if(root.nodeType===3)return localize(root)
+ if(root.nodeType!==1)return
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode())localize(walker.currentNode)
+ for(const el of [root,...root.querySelectorAll('[title],[aria-label],[placeholder]')]){
+  for(const key of ['title','aria-label','placeholder']){
+   if(!el.hasAttribute(key))continue
+   const name='data-original-'+key
+   if(!el.hasAttribute(name))el.setAttribute(name,el.getAttribute(key))
+   el.setAttribute(key,tr(el.getAttribute(name)))
+  }
+ }
+}
+const observer=new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes)scan(node)
+})
+export function language(){
+ document.documentElement.lang=prefs.lang
+ scan(document.body)
+ observer.observe(document.body,{childList:true,subtree:true})
+}

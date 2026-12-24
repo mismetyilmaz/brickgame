@@ -1,3 +1,4 @@
+import {tr} from './language.js'
 import {size,setSize} from './rules.js'
 import {fitBoard,renderer,draw,controls} from './scene.js'
 import {read,save,list,recenter,download} from './storage.js'
@@ -45,7 +46,7 @@ export function workshop(build,reset,choose){
     label.textContent=name
     open.textContent='Yükle'
     open.onclick=()=>{
-     if(!confirm('Mevcut çalışmanın yerine bu kayıt açılsın mı? Kaydedilmemiş değişiklikler silinir.'))return
+     if(!confirm(tr('Mevcut çalışmanın yerine bu kayıt açılsın mı? Kaydedilmemiş değişiklikler silinir.')))return
      try{restore(read('slot:'+name))}catch{notice.textContent='Kayıt açılamadı.'}
     }
     row.append(label,open)
@@ -66,7 +67,7 @@ export function workshop(build,reset,choose){
   const name=el('slot').value.trim()
   if(!name){notice.textContent='Bir ad yazın.';return}
   try{
-   if(list().includes(name)&&!confirm('Aynı adlı kaydın üzerine yazılsın mı?'))return
+   if(list().includes(name)&&!confirm(tr('Aynı adlı kaydın üzerine yazılsın mı?')))return
    save('slot:'+name,snapshot())
    renderList()
    notice.textContent=name+' kaydedildi.'
@@ -82,7 +83,7 @@ export function workshop(build,reset,choose){
   restore({size:n,board,recent})
  }
  el('fresh').onclick=()=>{
-  if(!build.board.length||confirm('Tahta temizlensin mi? Önce saklamak istediğiniz yapıyı kaydedin.'))restore({size,board:[],recent})
+  if(!build.board.length||confirm(tr('Tahta temizlensin mi? Önce saklamak istediğiniz yapıyı kaydedin.')))restore({size,board:[],recent})
  }
  el('export').onclick=()=>download(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),'pitpit.json')
  el('photo').onclick=()=>{

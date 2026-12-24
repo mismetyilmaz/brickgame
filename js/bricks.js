@@ -10,7 +10,7 @@ export function paint(color){
 }
 export function cylinder(radius,height){
  const points=[[0,0],[radius,0],[radius,height-.025],[radius-.008,height-.008],[radius-.025,height],[0,height]]
- return new T.LatheGeometry(points.map(v=>new T.Vector2(...v)),32).toNonIndexed()
+ return new T.LatheGeometry(points.map(v=>new T.Vector2(...v)),20).toNonIndexed()
 }
 export function geometry(type){
  if(cache.has(type))return cache.get(type)

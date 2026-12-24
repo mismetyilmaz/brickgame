@@ -1,0 +1,122 @@
+# Pıt Pıt
+
+[Tarayıcıda oyna](https://mismetyilmaz.github.io/brickgame/) · [Model dosyaları](models/)
+
+Pıt Pıt, ahşap bir masada tek başına veya dört kişiye kadar birlikte oynanan bir 3D yapı oyunudur. Puan, süre sınırı ve kaybetme yoktur. Masaüstünde veya telefonda WebGL 2 destekli güncel bir tarayıcı kullanın. Three.js 0.170.0 ve Firebase Web SDK 10.14.1 sabit sürümlü CDN bağlantılarından gelir. Derleme gerekmez.
+
+## Hızlı başlangıç
+
+Yayımlanmış sürüm için bağlantıya tıklamanız yeterli. Yerelde çalıştırmak için ZIP'i çıkarın, index.html bulunan klasörde terminal açın ve şu komutu çalıştırın.
+
+```sh
+python -m http.server 8080
+```
+
+[localhost:8080](http://localhost:8080/) adresini açın. Dosyaya çift tıklamak ES modüllerini ve JSON yüklemelerini engelleyebilir. İlk yüklemede ve CDN dosyaları önbellekte yoksa internet gerekir. Tek oyunculu mod Firebase oturumu açmaz.
+
+- **Tek başına oyna** ile serbest yapı kurun. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
+- **Modeller** ile altı modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
+- **Ayarlar** menüsünde dili, ışığı, kamerayı, grafikleri, titreşimi, sembolleri ve hareketi değiştirin. Odada ışığı oda sahibi belirler. Ses için önce sayfaya dokunun. Yağmur, şömine ve lo-fi başlangıçta kapalıdır. Sesler Web Audio API ile üretilir. Titreşim cihaz ve tarayıcı desteğine bağlıdır.
+- **Yapılarım** ile tek oyunculu serbest yapıyı adlandırarak kaydedin, yükleyin veya JSON olarak indirin. PNG için kamera simgesini kullanın. Otomatik kayıtlar, adlandırılmış kayıtlar ve ayarlar tarayıcıdaki localStorage içinde tutulur. Site verilerini silmek kayıtları da siler. Oda tahtası kişisel kaydınızdan ayrıdır. Son oyuncu ayrıldığında oda kalıcı olarak saklanmaz.
+
+| İşlem | Bilgisayar | Telefon |
+|---|---|---|
+| Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya sürükleme |
+| Döndürme | R veya Shift + tekerlek | Döndür düğmesi |
+| Sökme | Delete veya Sök | Sök |
+| Kamera | Sağ tuşla sürükleme | Boş masada tek parmak |
+| Kaydırma | WASD veya orta tuş | İki parmak |
+| Yakınlaştırma | Tekerlek | Kıstırma |
+| Geçmiş | Ctrl+Z / Ctrl+Y | Geri al / Yinele |
+
+Dar ekranlarda araç çubuğunu ve renkleri yana kaydırabilirsiniz. Co-op geçmişi oyuncuya özeldir. Bir hamleyi geri almak başka bir oyuncunun değişikliğini bozacaksa işlem reddedilir.
+
+## 1. Kendi Firebase projenizi kurun
+
+Bu deponun çalışan kopyasında mevcut oyunun web uygulaması ayarları bulunur. Ayrı bir yayın yapıyorsanız kendi projenizi kullanın.
+
+1. [Firebase Console](https://console.firebase.google.com/) üzerinden bir proje oluşturun.
+2. Proje genel görünümünden Web uygulaması ekleyin. Firebase Hosting zorunlu değildir.
+3. Build → Realtime Database → Create Database ile bölge seçin. Kilitli modda başlayın. Data ekranındaki tam HTTPS adresini kopyalayın.
+4. Project settings → General → Your apps → SDK setup and configuration → Config bölümündeki bilgileri [firebase-config.js](firebase-config.js) içine aktarın. Dışa aktarılan değişkenin adı firebaseConfig olarak kalmalı. databaseURL alanına üçüncü adımda kopyaladığınız adresi yazın.
+
+```js
+export const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  measurementId: ""
+}
+```
+
+Bu alanlar istemci yapılandırmasıdır. Yönetici parolası, hizmet hesabı JSON'u veya özel anahtar eklemeyin.
+
+## 2. Anonim girişi açın
+
+Authentication → Get started → Sign-in method → Add new provider → Anonymous → Enable → Save yolunu izleyin. CONFIGURATION_NOT_FOUND hatasında Authentication kurulumunu ve projenin doğru seçildiğini kontrol edin. OPERATION_NOT_ALLOWED için Anonymous sağlayıcısını kontrol edin.
+
+## 3. Realtime Database kurallarını yayımlayın
+
+Realtime Database → Rules ekranına [database.rules.json](database.rules.json) içeriğinin tamamını yapıştırıp Publish seçin. Bu işlem o veritabanının mevcut kurallarını değiştirir. Başka uygulamalarla ortak veritabanı kullanıyorsanız önce kuralları birleştirin. Herkese açık okuma ve yazma vermeyin.
+
+Veri rooms/{kod} altında tutulur. seats dört üyeyi ve hazır durumunu, owner oda sahibini, settings ve start model, ortam ve dağılımı saklar. locks parça kilitlerini, board/rev tahta sürümünü, board/pieces yerleşen parçaları, signals ve reactions geçici etkileşimleri tutar. Oda kodunu bilen kimliği doğrulanmış kullanıcılar katılım için oyuncu listesini okuyabilir. Takma ad olarak kişisel bilgi kullanmayın.
+
+Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parçayı birlikte yazar. İstemci çakışma, destek ve model eşleşmesini denetler. Veritabanı kuralları üyelik, sahiplik, kilit, sürüm ve veri biçimi sınırlarını uygular. Sunucu tarafında tüm 3D kuralları tekrar hesaplayan bir hakem bulunmaz. Ücretsiz kota kullanımınızı Firebase Usage ekranından izleyin.
+
+## 4. GitHub Pages yayını
+
+1. GitHub'da herkese açık bir depo oluşturun veya mevcut depoyu kullanın.
+2. ZIP'i açın. index.html, style.css, firebase-config.js, js ve models aynı kök dizinde kalacak şekilde dosyaları main dalına yükleyin. ZIP'in kendisini yüklemeyin.
+3. Settings → Pages → Build and deployment → Deploy from a branch seçin. main dalını ve / (root) klasörünü seçip Save düğmesine basın.
+4. Actions bölümünde Pages dağıtımının tamamlanmasını bekleyin. https://KULLANICI.github.io/DEPO/ adresini açın. Güncellemelerde aynı dala gönderilen dosyalar otomatik yayımlanır.
+5. Bir cihazda oda açın. Başka bir cihazda davet bağlantısını açıp katılın. Her iki tarafta Hazırım seçin. Bir parçayı takınca diğer tarafta da göründüğünü kontrol edin.
+
+## 5. Yeni model ekleme
+
+[Elma ağacı](models/agac.json) gibi bir örneği kopyalayın. models klasörüne benzersiz, küçük harfli bir JSON dosyası ekleyin. Başlangıç tahta ölçüsü 14'tür. Aşağıdaki kısa örnek veri biçimini gösterir. Katalog testine girmek için modeli seçtiğiniz zorluk aralığına tamamlayın.
+
+```json
+{
+  "name": "Bahçe",
+  "level": "Kolay",
+  "size": 14,
+  "pieces": [
+    {"type": 5, "color": "#935844", "x": 6, "z": 6, "y": 0, "r": 0},
+    {"type": 6, "color": "#35836a", "x": 5, "z": 6, "y": 3, "r": 0}
+  ]
+}
+```
+
+- x ve z parçanın döndürüldükten sonraki en küçük ızgara koordinatlarıdır. İlk hücre 0, son hücre 13'tür. y yüksekliği ince plaka birimidir. Tuğla üç, plaka ve karo bir birimdir. r değeri 0, 1, 2 veya 3 çeyrek turdur.
+- color altı haneli onaltılık renktir. Renk adları ve semboller için js/ui.js içindeki palette renklerini kullanın.
+- Tuğla 0–8, plaka 9–17, karo 18–26 aralığındadır. Her gruptaki sıra 1×1, 1×2, 1×3, 1×4, 1×6, 2×2, 2×3, 2×4 ve 2×6 şeklindedir. Eğimler 27–34 arasında aynı sırayı 1×1 olmadan kullanır. Yuvarlak 1×1 ve 2×2 parçalar 35 ve 36'dır.
+- Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250 parça içerir.
+- Node.js 22.12 veya üzeriyle proje kökünde `node tests/models.mjs` çalıştırın. Doğrulama her parçayı sırayla takar ve masa dağılımındaki çakışmaları kontrol eder.
+- Python yerel sunucusunda klasör listesi, github.io adresinde GitHub Contents API yeni dosyaları bulur. Dizin listelemesi kapalıysa veya GitHub API kotası dolduysa yalnızca altı yerleşik model bulunabilir.
+
+## Testler
+
+Oyun için bu araçları yüklemek gerekmez. Geliştirme kontrolleri için Node.js, Python, Playwright ve Chromium kullanılabilir.
+
+```sh
+node tests/rules.mjs
+node tests/tools.mjs
+node tests/storage.mjs
+node tests/models.mjs
+node tests/shared.mjs
+```
+
+Yerel sunucu 8080 portundayken Chromium ve Python Playwright ile `python tests/browser.py` çalıştırın. Bu test dil geçişini, dokunmatik girişi, model listesini ve 500 parçalı sahnede sökme ile geri almayı denetler. Kare hızı ölçümü için gerçek cihazda tarayıcı Performance paneli kullanın.
+
+Firebase CLI ve Java ile ayrı bir terminalde emülatörleri başlatın.
+
+```sh
+firebase emulators:start --only auth,database --project demo-pitpit
+```
+
+Ardından `node tests/rooms.mjs` ve `python tests/coop.py` çalıştırın. Bu testler yerel demo projesini kullanır. İkinci test iki bağımsız oturumda aynı modeli tamamlar.

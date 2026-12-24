@@ -1,3 +1,4 @@
+import {tr} from './language.js'
 import {join} from './network.js'
 import {library,scatter} from './models.js'
 import {unlock} from './guide.js'
@@ -81,6 +82,18 @@ export function lobby(api){
    error('')
   }catch(e){
    sessionStorage.removeItem(storage)
+   if(e.code?.startsWith('auth/')){
+    const messages={
+     'auth/configuration-not-found':'Firebase Authentication ayarları bulunamadı. Authentication bölümünde kurulumu başlatıp Anonymous girişini açın.',
+     'auth/operation-not-allowed':'Firebase Authentication → Sign-in method bölümünde Anonymous girişini açın.',
+     'auth/admin-restricted-operation':'Anonim hesap oluşturma engellendi. Firebase Anonymous giriş ayarlarını kontrol edin.',
+     'auth/invalid-api-key':'firebase-config.js içindeki API anahtarını kontrol edin.',
+     'auth/too-many-requests':'Çok fazla giriş denemesi yapıldı. Biraz bekleyip tekrar deneyin.',
+     'auth/network-request-failed':'Firebase erişilemedi. İnternet bağlantınızı kontrol edin.'
+    }
+    error((messages[e.code]||'Firebase girişi başarısız oldu.')+' ('+e.code+')')
+    return
+   }
    error(e.message.includes('firebase-config')||e.message.startsWith('Oda')?e.message:'Bağlantı kurulamadı. İnternet ve Firebase ayarlarını kontrol edin.')
   }finally{incoming=false}
  }
@@ -100,7 +113,7 @@ export function lobby(api){
  el('copyLink').onclick=async()=>{
   url.searchParams.set('room',room.code)
   try{await navigator.clipboard.writeText(url.href);error('Davet bağlantısı kopyalandı.')}
-  catch{prompt('Davet bağlantısı',url.href)}
+  catch{prompt(tr('Davet bağlantısı'),url.href)}
  }
  el('ready').onclick=()=>safe(room.ready(!room.seats.find(p=>p.uid===room.uid)?.ready))
  el('roomModel').onchange=el('sky').onchange=()=>safe(room.settings({file:el('roomModel').value,env:Number(el('sky').value)}))

@@ -35,23 +35,12 @@ export function mini(pieces){
   redraw()
  }
 }
-let audio
-export function unlock(){
- try{audio??=new AudioContext();audio.resume()}catch{}
-}
+import {prefs} from './preferences.js'
+import {melody} from './audio.js'
+export {unlock} from './audio.js'
 export function celebrate(pieces,refresh){
- if(audio){
-  const start=audio.currentTime
-  for(const [i,f] of [392,493.88,587.33,783.99,987.77].entries()){
-   const osc=audio.createOscillator(),gain=audio.createGain(),t=start+i*.23
-   osc.frequency.value=f
-   gain.gain.setValueAtTime(0,t)
-   gain.gain.linearRampToValueAtTime(.055,t+.04)
-   gain.gain.exponentialRampToValueAtTime(.0001,t+1.9)
-   osc.connect(gain).connect(audio.destination)
-   osc.start(t);osc.stop(t+2)
-  }
- }
+ melody()
+ if(prefs.reduced)return
  const height=Math.max(...pieces.map(p=>bounds(p).Y))*unit
  const glow=new T.PointLight(0xffe2a2,0,45)
  glow.position.set(3,height+3,4)
@@ -65,6 +54,7 @@ export function celebrate(pieces,refresh){
   refresh()
  }
  function spin(now){
+  if(prefs.reduced)return stop()
   const t=Math.min(1,(now-start)/11000),a=t*Math.PI*2+.5
   glow.intensity=100*Math.sin(Math.PI*t)
   controls.target.set(0,height*.5,0)

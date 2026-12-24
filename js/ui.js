@@ -1,11 +1,11 @@
 import {parts} from './rules.js'
 import {home} from './scene.js'
 export const choice={type:6,r:0,color:'#ef775d'}
-const palette={'Mercan':choice.color,'Bal':'#ffbd42','Vanilya':'#fff3d7','Fıstık':'#9dcc65','Çam':'#35836a','Deniz':'#47bcb8','Gökyüzü':'#78bce7','Yaban mersini':'#5265a3','Leylak':'#b298de','Gül':'#f598ae','Kakao':'#935844','Kömür':'#43424a'}
+export const palette={'Mercan':choice.color,'Bal':'#ffbd42','Vanilya':'#fff3d7','Fıstık':'#9dcc65','Çam':'#35836a','Deniz':'#47bcb8','Gökyüzü':'#78bce7','Yaban mersini':'#5265a3','Leylak':'#b298de','Gül':'#f598ae','Kakao':'#935844','Kömür':'#43424a'}
 const el=id=>document.getElementById(id)
 export function setup(refresh,rotate){
  const kind=el('kind'),dims=el('dims')
- for(const name of new Set(parts.map(p=>p.kind)))kind.add(new Option(name))
+ for(const name of new Set(parts.map(p=>p.kind)))kind.add(new Option(name,name))
  function options(){
   dims.replaceChildren()
   parts.forEach(({kind:name,w,d},index)=>{
@@ -19,7 +19,7 @@ export function setup(refresh,rotate){
  for(const [name,color] of Object.entries(palette)){
   const button=document.createElement('button')
   button.style.setProperty('--color',color)
-  button.title=name
+  button.dataset.color=color;button.title=name
   button.setAttribute('aria-label',name)
   button.onclick=()=>{choice.color=color;refresh("color")}
   el('colors').append(button)
@@ -31,7 +31,7 @@ export function setup(refresh,rotate){
 }
 export function report(message){
  const name=Object.keys(palette).find(key=>palette[key]===choice.color)
- for(const b of el('colors').children)b.setAttribute('aria-pressed',b.title===name)
+ for(const b of el('colors').children)b.setAttribute('aria-pressed',b.dataset.color===choice.color)
  el('info').style.setProperty('--color',choice.color)
  document.querySelector('#info span').textContent=document.body.classList.contains("puzzle")?message:name+" · "+message
 }

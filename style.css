@@ -159,3 +159,22 @@ body.puzzle #info{font-size:13px}
 @media(max-height:520px){#tools{max-width:calc(100vw - 390px)}.puzzle #tools,body.puzzle #tools{max-width:calc(100vw - 290px)}header{justify-content:flex-end}}
 .peer span{display:flex;align-items:center;gap:4px;font-size:11px;padding:0}
 .peer svg{width:34px;height:26px}
+#settings label{display:flex;min-height:46px;align-items:center;justify-content:space-between;font-size:14px;gap:5px}
+#settings fieldset{border:1px solid #dfcdb6;padding:7px 12px;border-radius:18px;margin:14px 0}
+#settings legend{padding:0 6px;color:#36735f}
+#settings .row{flex-wrap:wrap}
+#settings input{padding:0;accent-color:#397760;cursor:pointer}
+#settings input[type=range]{width:47%;height:44px}
+#settings input[type=checkbox]{width:20px;height:20px}
+#settings #replay,#begin{width:100%;background:#38715f;color:white}
+.connected #settings #lightChoice{display:none}
+#colors button{position:relative}
+#colors button span{position:absolute;font:700 16px system-ui;color:#312224;text-shadow:0 0 3px white,0 0 3px white}
+#gear{font:24px system-ui}
+dialog button:hover,#tools button:hover{filter:brightness(.96)}
+dialog[open]{animation:rise .2s ease-out}
+@keyframes rise{from{transform:translateY(9px);opacity:.4}}
+.reduced *, .reduced *::before{animation:none!important;transition:none!important}
+@media(max-width:440px){#help{display:none}.actions{max-width:97vw;overflow-x:auto;touch-action:pan-x}}
+@media(max-width:380px){#files,#models,#online{padding:0 3px;font-size:11px}}
+@media(max-height:520px){#tools{max-width:calc(100vw - 442px)}body.puzzle #tools{max-width:calc(100vw - 334px)}}

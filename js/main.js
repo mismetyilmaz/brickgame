@@ -1,3 +1,7 @@
+import {settings} from './settings.js'
+import {prefs} from './preferences.js'
+import {sound} from './audio.js'
+import {batch,sparkle,twinkle} from './effects.js'
 import {lobby} from './lobby.js'
 import {share} from './shared.js'
 import {setSize} from './rules.js'
@@ -31,12 +35,23 @@ function hide(){
  ghost.visible=lines.visible=false
  armed=hovered=null
 }
+let justPlaced=null,lifted=0
+function landed(p){
+ justPlaced=p
+ sound('snap',p)
+}
+function lift(p){
+ sound('lift',p)
+ lifted=performance.now()
+ dirty=true
+}
 function sync(message){
  if(game.active){game.update();if(!networked)game.save()}else if(!networked)studio.persist()
  online?.push()
  hide()
+ const live=new Set(build.board)
  for(const [p,m] of meshes){
-  if(!build.board.includes(p)){
+  if(!live.has(p)){
    scene.remove(m)
    meshes.delete(p)
   }
@@ -47,12 +62,17 @@ function sync(message){
    m.userData.p=p
    m.castShadow=m.receiveShadow=true
    position(m,p)
-   m.userData.start=performance.now()
+   if(!prefs.reduced&&p===justPlaced){
+    m.userData.start=performance.now()
+    sparkle(p,m)
+   }
    scene.add(m)
    meshes.set(p,m)
   }
   meshes.get(p).visible=p!==moving
  }
+ justPlaced=null
+ batch(meshes)
  outline.visible=!!selected
  if(selected)outline.setFromObject(meshes.get(selected))
  for(const b of document.querySelectorAll('#tools button')){
@@ -92,8 +112,14 @@ function hit(e,drag=false){
  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-(e.clientY-offset)/innerHeight*2},camera)
  return ray.intersectObjects([base,...game.loose,...Array.from(meshes.values()).filter(m=>m.visible)],false)[0]?.object
 }
+let touched,lastTouch=0
 function hover(e,drag=false){
  const object=hit(e,drag&&placing())
+ if(object?.userData.slot!=null&&object!==touched&&performance.now()-lastTouch>130){
+  sound('touch',object.userData.piece)
+  lastTouch=performance.now()
+ }
+ touched=object
  if(!object||object.userData.slot!=null){hide();return}
  hovered=object.userData.p
  if(!placing())return
@@ -112,6 +138,7 @@ function history(redo){
  if(build.travel(redo))cancel(mode,redo?'Yinelendi':'Geri alındı')
 }
 function rotate(){
+ if(selected||placing())sound("turn",selected||moving||choice)
  online?.push()
  if(selected){
   const next=build.rotate(selected)
@@ -135,6 +162,7 @@ function act(p){
   case 'move':
    if(!removable(p,build.board)){report('Bu parça destek sağlıyor');return}
    shared?.hold(p.id)
+   lift(p)
    moving=p
    moveAngle=p.r
    selected=null
@@ -151,7 +179,7 @@ function act(p){
    cancel('paint','Boyandı')
    break
   case 'remove':
-   if(build.edit(p,null))cancel('remove','Söküldü')
+   if(build.edit(p,null)){sound('remove',p);cancel('remove','Söküldü')}
    else report('Bu parça destek sağlıyor')
  }
 }
@@ -191,6 +219,7 @@ function release(e,drag){
   return
  }
  if(build.edit(moving,candidate)){
+  landed(candidate)
   if(!game.active&&!networked)studio.remember(candidate)
   cancel(mode,moving?'Taşındı':'Parça takıldı')
  }
@@ -205,13 +234,14 @@ const studio=workshop(build,()=>{
  preview()
 })
 const game=puzzle(build,{
- choice,busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true},tell:report,reset:()=>{
+ choice,landed,lift,busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
  }
 })
 toolbar(run)
 setup(reason=>{
+ if(reason==='part')lift(choice)
  if(game.active){if(reason==='home')game.frame();return}
  if(reason==='home'){hide();return}
  if(reason==='color'&&mode==='paint'){report(prompts.paint);return}
@@ -231,6 +261,11 @@ bind({
   const p=selected||hovered
   if(p&&!moving){cancel('remove');act(p)}
  }
+})
+settings(()=>{
+ batch(meshes)
+ game.update()
+ dirty=true
 })
 studio.resume()
 sync()
@@ -262,14 +297,21 @@ online=lobby({
 if(!online.joining)game.resume()
 renderer.setAnimationLoop(()=>{
  if(!dirty)return
- dirty=false
+ dirty=twinkle()
+ if(ghost.visible&&candidate){
+  position(ghost,candidate)
+  const t=(performance.now()-lifted)/240
+  if(t<1&&!prefs.reduced){ghost.position.y+=Math.sin(Math.PI*t)*.26;dirty=true}
+ }
+ let settled=false
  for(const [p,m] of meshes){
   if(m.userData.start===undefined)continue
-  const t=Math.min(1,(performance.now()-m.userData.start)/240)
+  const t=prefs.reduced?1:Math.min(1,(performance.now()-m.userData.start)/240)
   m.position.y=p.y*unit+.36*(1-t)**4
   m.scale.y=1-.06*Math.sin(Math.PI*t)**4
-  if(t===1)delete m.userData.start
+  if(t===1){delete m.userData.start;settled=true}
   else dirty=true
  }
+ if(settled)batch(meshes)
  draw()
 })

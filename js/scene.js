@@ -1,3 +1,5 @@
+import {prefs} from './preferences.js'
+import {room} from './room.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -26,9 +28,9 @@ export function home(){
 home()
 function resize(){
  const w=innerWidth,h=innerHeight
- const span=size/14*Math.max(22*h/w,16*h/Math.max(h-185,h*.5))
+ const span=size/14*Math.max(23*h/w,18*h/Math.max(h-190,h*.5))
  renderer.setSize(w,h)
- Object.assign(camera,{left:-span*w/h/2,right:span*w/h/2,top:span*.46,bottom:-span*.54})
+ Object.assign(camera,{left:-span*w/h/2,right:span*w/h/2,top:span*.51,bottom:-span*.49})
  camera.updateProjectionMatrix()
 }
 resize()
@@ -75,7 +77,12 @@ function wood(){
  map.anisotropy=4
  return new T.MeshStandardMaterial({map})
 }
-put(new T.PlaneGeometry(400,400),wood(),0,-.55,0).rotation.x=-Math.PI/2
+const table=put(new T.PlaneGeometry(400,400),wood(),0,-.55,0)
+table.rotation.x=-Math.PI/2
+renderer.localClippingEnabled=true
+renderer.shadowMap.autoUpdate=false
+const backdrop=room(scene,table,camera)
+let radius=0
 const sage=paint('#a0c8ad')
 export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
 const studs=new T.InstancedMesh(cylinder(.285,.15),sage,22*22)
@@ -116,6 +123,7 @@ for(let i=0;i<22;i++){
 }
 export function draw(){
  controls.update()
+ backdrop.align(radius||size*.80)
  renderer.render(scene,camera)
 }
 const decor=scene.children.slice(firstDecor).map(mesh=>({mesh,x:mesh.position.x}))
@@ -135,11 +143,17 @@ export function fitBoard(){
  home()
 }
 fitBoard()
-export function modelTable(on){
+export function modelTable(on,slots=[]){
+ radius=on?Math.max(...slots.map(s=>Math.hypot(s.x,s.z)+Math.max(s.w,s.d)/2+1)):0
  for(const {mesh} of decor)mesh.visible=!on
  controls.minZoom=on?.12:.55
 }
+const warmth=new T.PointLight(0xffc47a,0,32)
+warmth.position.set(-7,8,0)
+scene.add(warmth)
 export function atmosphere(index){
+ backdrop.draw(index)
+ warmth.intensity=[4,36,95][index]
  const ambient=scene.children.find(x=>x.isHemisphereLight)
  const [sky,key,power]=[[0xfff6e9,0xffefd5,2.08],[0xffd7ae,0xff9756,1.7],[0x9cb6ff,0xffcf99,.91]][index]
  ambient.color.setHex(sky)
@@ -147,3 +161,21 @@ export function atmosphere(index){
  sun.color.setHex(key)
  sun.intensity=power
 }
+
+export function graphics(){
+ const low=prefs.quality==='low'||prefs.quality==='auto'&&mobile
+ controls.rotateSpeed=prefs.speed
+ controls.zoomSpeed=.75*prefs.speed
+ controls.panSpeed=prefs.speed
+ renderer.setPixelRatio(Math.min(devicePixelRatio,low?1.1:1.8))
+ const pixels=low?768:2048
+ if(sun.shadow.mapSize.x!==pixels){
+  sun.shadow.map?.dispose()
+  sun.shadow.map=null
+  sun.shadow.mapSize.setScalar(pixels)
+ }
+ renderer.shadowMap.type=low?T.PCFShadowMap:T.PCFSoftShadowMap
+ renderer.shadowMap.needsUpdate=true
+}
+graphics()
+atmosphere(prefs.env)

@@ -1,0 +1,70 @@
+"""Run with Playwright and Chromium against a local static server."""
+from playwright.sync_api import sync_playwright
+import os, shutil
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
+ url=os.getenv('PITPIT_URL','http://localhost:8080/')
+ errors=[]
+ def page(width,height):
+  p=browser.new_page(ignore_https_errors=True,viewport={'width':width,'height':height},has_touch=width<600)
+  p.set_default_timeout(75000)
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.on('console',lambda e:errors.append(e.text) if e.type=='error' else None)
+  return p
+ p=page(390,844)
+ p.goto(url)
+ p.click('#quickLang')
+ assert p.inner_text('#solo')=='Play solo'
+ p.click('#solo')
+ assert p.inner_text('#begin')=='Start building'
+ p.click('#skip')
+ p.click('#gear')
+ p.check('[data-opt=rain]')
+ p.check('[data-opt=fire]')
+ p.check('[data-opt=lofi]')
+ p.check('[data-opt=symbols]')
+ p.select_option('[data-opt=quality]','low')
+ p.check('[data-opt=reduced]')
+ p.click('#done')
+ p.select_option('#kind','Plaka')
+ for i in range(2):p.touchscreen.tap(190,428)
+ print(p.inner_text('#info'))
+ assert 'Piece placed' in p.inner_text('#info')
+ p.reload()
+ p.wait_for_function("document.documentElement.lang==='en'")
+ assert p.inner_text('#models')=='Models'
+ assert p.locator('#colors span').count()==12
+ p.click('#gear')
+ p.select_option('[data-opt=lang]','tr')
+ p.click('#done')
+ assert p.inner_text('#models')=='Modeller'
+ p.click('#models')
+ p.wait_for_selector('#modelList button')
+ assert p.locator('#modelList button').count()>=6
+ p.locator('#modelList button').first.click()
+ p.wait_for_selector('.puzzle')
+ print(p.inner_text('#progress'))
+ p.close()
+ p=page(1100,740)
+ p.add_init_script("""(()=>{
+ const board=Array.from({length:500},(_,i)=>({x:i%14,z:Math.floor(i/14)%14,y:3*Math.floor(i/196),r:0,type:0,color:['#ef775d','#35836a','#ffbd42'][i%3]}))
+ localStorage.setItem('pitpit:v1:auto',JSON.stringify({board,version:1,size:14,recent:[]}))
+ localStorage.setItem('pitpit:solo','1')
+ })()""")
+ p.goto(url)
+ p.wait_for_selector('#loading',state='hidden')
+ metrics=p.evaluate("""async()=>{
+ const {scene,renderer,draw}=await import('./js/scene.js')
+ draw()
+ return {count:scene.children.filter(m=>m.isInstancedMesh&&m.instanceColor).reduce((n,m)=>n+m.count,0),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+ }""")
+ print(metrics)
+ assert metrics['count']==500
+ p.click('#remove')
+ p.mouse.click(550,370)
+ p.wait_for_function("JSON.parse(localStorage['pitpit:v1:auto']).board.length===499")
+ p.click('#undo')
+ p.wait_for_function("JSON.parse(localStorage['pitpit:v1:auto']).board.length===500")
+ print('500 pieces, picking and undo OK')
+ browser.close()
+ assert not errors,errors
