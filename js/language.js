@@ -99,6 +99,7 @@ Karo|Tile
 Eğim|Slope
 Yuvarlak|Round
 Mercan|Coral
+Kırmızı|Red
 Bal|Honey
 Vanilya|Vanilla
 Fıstık|Pistachio

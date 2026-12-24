@@ -127,12 +127,13 @@ export function puzzle(build,api){
   const group=layer<0?pieces:pieces.filter(p=>p.y===y)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
   el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(found).length+' / '+group.length+' parça'
-  const next=goal?.y===y?goal:group.find(p=>!found(p))
+  const next=goal&&goal.y===y?goal:group.find(p=>!found(p))
   el('detail').textContent=next?describe(next)+' · '+(next.r*90)+'°':'Katman tamam'
   el('detail').style.borderLeftColor=next?.color||'transparent'
   for(const [id,m] of loose.entries()){
    const p=pieces[id],g=targets[id]
    label(m,p)
+   label(g,p)
    m.visible=!used.has(id)&&id!==game.held&&!api.locked(id)
    m.material=m===source?lit:paint(p.color)
    g.visible=!found(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
@@ -149,7 +150,7 @@ export function puzzle(build,api){
  }
  function describe(p){
   const {kind,w,d}=parts[p.type]
-  const name=Object.keys(palette).find(k=>palette[k]===p.color)||p.color
+  const name=p.color==="#ed5643"?"Kırmızı":Object.keys(palette).find(k=>palette[k]===p.color)||p.color
   return (prefs.symbols?mark(p.color)+' ':'')+name+' · '+kind+' '+d+' × '+w
  }
  function pick(m){

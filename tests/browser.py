@@ -44,6 +44,7 @@ with sync_playwright() as pw:
  p.locator('#modelList button').first.click()
  p.wait_for_selector('.puzzle')
  print(p.inner_text('#progress'))
+ assert 'Kakao' in p.inner_text('#detail')
  p.close()
  p=page(1100,740)
  p.add_init_script("""(()=>{
