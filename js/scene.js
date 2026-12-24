@@ -8,7 +8,14 @@ import {size} from './rules.js'
 import {paint,cylinder} from './bricks.js'
 export const renderer=new T.WebGLRenderer({antialias:true,canvas:document.querySelector('canvas')})
 const mobile=matchMedia('(pointer:coarse)').matches
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.35:2))
+// Budget the full frame separately from shadow quality on high-density phones.
+function resolution(w,h){
+ if(prefs.quality==='low')return Math.min(devicePixelRatio,1.1)
+ if(!mobile)return Math.min(devicePixelRatio,1.8)
+ const high=prefs.quality==='high'
+ const budget=high?4200000:2100000
+ return Math.min(devicePixelRatio,high?3:2.5,Math.max(1,Math.sqrt(budget/(w*h))))
+}
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 export const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,180)
@@ -30,7 +37,9 @@ home()
 function resize(){
  const w=innerWidth,h=innerHeight
  const span=size/14*Math.max(23*h/w,18*h/Math.max(h-190,h*.5))
- renderer.setSize(w,h)
+ renderer.setDrawingBufferSize(w,h,resolution(w,h))
+ renderer.domElement.style.width=w+'px'
+ renderer.domElement.style.height=h+'px'
  Object.assign(camera,{left:-span*w/h/2,right:span*w/h/2,top:span*.51,bottom:-span*.49})
  camera.updateProjectionMatrix()
 }
@@ -173,7 +182,7 @@ export function graphics(){
  controls.rotateSpeed=prefs.speed
  controls.zoomSpeed=.75*prefs.speed
  controls.panSpeed=prefs.speed
- renderer.setPixelRatio(Math.min(devicePixelRatio,low?1.1:1.8))
+ if(renderer.getPixelRatio()!==resolution(innerWidth,innerHeight))resize()
  const pixels=low?768:2048
  if(sun.shadow.mapSize.x!==pixels){
   sun.shadow.map?.dispose()

@@ -7,7 +7,8 @@ export function mini(pieces){
  const canvas=document.getElementById('mini')
  if(!renderer){
   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
-  renderer.setSize(320,260,false)
+  // Keep the small guide sharp even when it starts inside a collapsed panel.
+  renderer.setDrawingBufferSize(320,260,Math.min(devicePixelRatio,3))
   canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
   canvas.onpointermove=e=>{
    if(canvas.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;redraw()}
