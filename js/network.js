@@ -71,6 +71,20 @@ export async function join(code,profile,events){
   settings:value=>set('settings',value),
   start:value=>set('start',value),
   signal:value=>set(cursor,value),
+  messages(callback,failed){
+   const recent=d.query(path('messages'),d.orderByChild('time'),d.limitToLast(50))
+   cleanups.push(d.onValue(recent,snapshot=>{
+    const list=[]
+    snapshot.forEach(child=>{list.push({...child.val(),key:child.key})})
+    callback(list)
+   },failed))
+  },
+  async sendMessage(text){
+   const sender=seats[seat]
+   if(!room.connected||!sender)throw Error('offline')
+   const ref=d.push(path('messages'))
+   await d.set(ref,{uid,seat,name:sender.name,color:sender.color,text,time:d.serverTimestamp()})
+  },
   react:value=>set(react,{...value,time:d.serverTimestamp()}),
   board:()=>get('board'),
   async take(id){

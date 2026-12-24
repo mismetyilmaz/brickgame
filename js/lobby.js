@@ -1,3 +1,4 @@
+import {chat} from './chat.js'
 import {tr} from './language.js'
 import {join} from './network.js'
 import {library,scatter} from './models.js'
@@ -49,6 +50,7 @@ export function lobby(api){
    if(state)api.board(state)
    remote=peers(room,api.held)
    remote.signals(signals)
+   chat(room,remote.pin)
    el('waiting').hidden=true
    el('returnGame').hidden=false
    modal.close()
@@ -127,7 +129,6 @@ export function lobby(api){
   url.searchParams.delete('room')
   try{await Promise.race([room.leave(),new Promise(r=>setTimeout(r,2000))])}finally{location.replace(url.href)}
  }
- el('react').onclick=()=>el('emotes').hidden=!el('emotes').hidden
  try{
   const profile=JSON.parse(localStorage.getItem('pitpit:profile'))
   if(profile){el('nick').value=profile.name;el('avatar').value=profile.color}

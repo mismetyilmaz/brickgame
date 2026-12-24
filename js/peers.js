@@ -30,23 +30,14 @@ export function peers(room,held){
   e.stopImmediatePropagation()
   placing=false
   document.body.classList.remove('marking')
-  react(0)
+  room.react({...latest,icon:0}).catch(()=>{})
  },true)
- const icons=['📍','❤️','👏','🌱','✨','👍']
- const bar=document.getElementById('emotes')
- function react(icon){
-  room.react({...latest||{x:0,z:0},icon}).catch(()=>{})
-  bar.hidden=true
+ function pin(){
+  placing=true
+  document.body.classList.add('marking')
  }
- icons.forEach((icon,i)=>{
-  const button=document.createElement('button')
-  button.textContent=icon
-  button.title=i?'Tepki gönder':'Buraya bak'
-  button.onclick=()=>{
-   if(i)react(i)
-   else{placing=true;document.body.classList.add('marking');bar.hidden=true}
-  }
-  bar.append(button)
+ addEventListener('keydown',e=>{
+  if(e.key==='Escape'){placing=false;document.body.classList.remove('marking')}
  })
  function tag(uid){
   const el=document.createElement('div')
@@ -72,7 +63,7 @@ export function peers(room,held){
   requestAnimationFrame(animate)
  }
  animate()
- return {push,signals(data){
+ return {push,pin,signals(data){
   for(const [id,t] of tags)if(!data[id]){t.node.remove();tags.delete(id)}
   for(const [uid,s] of Object.entries(data)){
    if(uid===room.uid)continue
@@ -92,7 +83,7 @@ export function peers(room,held){
    if(Date.now()-p.time>5000||pings.get(uid)?.time===p.time)continue
    pings.get(uid)?.node.remove()
    const node=tag(uid)
-   node.textContent+=' '+icons[p.icon]
+   node.textContent+=' 📍'
    node.classList.add('ping')
    pings.set(uid,{...p,node})
    setTimeout(()=>node.remove(),3500)

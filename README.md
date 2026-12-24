@@ -17,6 +17,7 @@ python -m http.server 8080
 - **Tek başına oyna** ile serbest yapı kurun. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
 - **Modeller** ile altı modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
+- **Oda sohbeti** için oyun başladıktan sonra üstteki konuşma balonunu açın. Enter veya gönder düğmesiyle en fazla 240 karakterlik mesaj gönderin. Pencere kapalıyken diğer oyuncuların yeni mesajları simgede sayılır. Konum iğnesine basıp masada bir noktayı seçerek orayı işaretleyin. Esc sohbeti kapatır.
 - **Ayarlar** menüsünde dili, ışığı, kamerayı, grafikleri, titreşimi, sembolleri ve hareketi değiştirin. Odada ışığı oda sahibi belirler. Ses için önce sayfaya dokunun. Yağmur, şömine ve lo-fi başlangıçta kapalıdır. Sesler Web Audio API ile üretilir. Titreşim cihaz ve tarayıcı desteğine bağlıdır.
 - **Yapılarım** ile tek oyunculu serbest yapıyı adlandırarak kaydedin, yükleyin veya JSON olarak indirin. PNG için kamera simgesini kullanın. Otomatik kayıtlar, adlandırılmış kayıtlar ve ayarlar tarayıcıdaki localStorage içinde tutulur. Site verilerini silmek kayıtları da siler. Oda tahtası kişisel kaydınızdan ayrıdır. Son oyuncu ayrıldığında oda kalıcı olarak saklanmaz.
 
@@ -64,7 +65,9 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 Realtime Database → Rules ekranına [database.rules.json](database.rules.json) içeriğinin tamamını yapıştırıp Publish seçin. Bu işlem o veritabanının mevcut kurallarını değiştirir. Başka uygulamalarla ortak veritabanı kullanıyorsanız önce kuralları birleştirin. Herkese açık okuma ve yazma vermeyin.
 
-Veri rooms/{kod} altında tutulur. seats dört üyeyi ve hazır durumunu, owner oda sahibini, settings ve start model, ortam ve dağılımı saklar. locks parça kilitlerini, board/rev tahta sürümünü, board/pieces yerleşen parçaları, signals ve reactions geçici etkileşimleri tutar. Oda kodunu bilen kimliği doğrulanmış kullanıcılar katılım için oyuncu listesini okuyabilir. Takma ad olarak kişisel bilgi kullanmayın.
+**Sohbet güncellemesi** için daha önce yüklediğiniz kuralları da güncelleyin. GitHub Pages yayını Firebase kurallarını değiştirmez. Oda üyeleri, sonradan katılanlar dahil, oda açıkken mesaj geçmişine erişebilir. Arayüz son 50 mesajı gösterir. Daha eski mesajlar oda silinene kadar veritabanında kalır. Özel bilgi paylaşmayın.
+
+Veri rooms/{kod} altında tutulur. seats dört üyeyi ve hazır durumunu, owner oda sahibini, settings ve start model, ortam ve dağılımı saklar. locks parça kilitlerini, board/rev tahta sürümünü, board/pieces yerleşen parçaları, signals imleçleri, reactions konum işaretlerini, messages sohbeti tutar. Oda kodunu bilen kimliği doğrulanmış kullanıcılar katılım için oyuncu listesini okuyabilir. Takma ad olarak kişisel bilgi kullanmayın.
 
 Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parçayı birlikte yazar. İstemci çakışma, destek ve model eşleşmesini denetler. Veritabanı kuralları üyelik, sahiplik, kilit, sürüm ve veri biçimi sınırlarını uygular. Sunucu tarafında tüm 3D kuralları tekrar hesaplayan bir hakem bulunmaz. Ücretsiz kota kullanımınızı Firebase Usage ekranından izleyin.
 
@@ -120,3 +123,5 @@ firebase emulators:start --only auth,database --project demo-pitpit
 ```
 
 Ardından `node tests/rooms.mjs` ve `python tests/coop.py` çalıştırın. Bu testler yerel demo projesini kullanır. İkinci test iki bağımsız oturumda aynı modeli tamamlar.
+
+Sohbeti sınamak için emülatörler ve yerel sunucu açıkken `python tests/chat.py` çalıştırın. İki tarayıcı oturumu ile mesaj iletimini, sayaçları ve mesajların düz metin olarak gösterilmesini kontrol eder.

@@ -141,15 +141,14 @@ body.puzzle #info{font-size:13px}
  body.puzzle #guideBox.fold #progress{font-size:12px;margin-right:6px}
 }
 #online{font-size:13px;color:#38715f}
-#react,.connected :is(#files,#models,#photo){display:none}
-.connected #react{display:grid}
+#chatToggle,.connected :is(#files,#models,#photo){display:none}
+.connected #chatToggle{display:grid}
 #lobby input[type=color]{width:54px;height:48px;padding:3px;flex:none}
 #lobby button{margin:4px 0}
 #lobby :is(#solo,#createRoom,#leave,#returnGame){width:100%}
 #solo,#ready,#returnGame,#startGame{background:#38715f;color:white}
 #players div{margin:9px 0;padding:8px;background:#f5e9d8;border-radius:10px}
 #lobby label{display:flex;justify-content:space-between;align-items:center;margin:7px 0}
-#emotes:not([hidden]){display:flex;position:fixed;top:76px;right:12px;background:#fff9ed;padding:4px;border-radius:16px;z-index:10}
 .peer{position:fixed;top:0;left:0;pointer-events:none;z-index:4;background:#fff9ed;padding:6px;border:3px solid var(--peer);border-radius:0 14px 14px;font-size:12px}
 .peer span{display:block;padding-left:5px}
 .ping{font-size:18px;margin-top:-56px}
@@ -178,3 +177,22 @@ dialog[open]{animation:rise .2s ease-out}
 @media(max-width:440px){#help{display:none}.actions{max-width:97vw;overflow-x:auto;touch-action:pan-x}}
 @media(max-width:380px){#files,#models,#online{padding:0 3px;font-size:11px}}
 @media(max-height:520px){#tools{max-width:calc(100vw - 442px)}body.puzzle #tools{max-width:calc(100vw - 334px)}}
+#chatToggle{position:relative}
+#chatToggle[aria-expanded=true]{color:#fff9ed;background:#38715f}
+#unread{position:absolute;right:-2px;top:-2px;min-width:21px;padding:1px 4px;border-radius:20px;color:white;background:#bb462b;border:2px solid #fff9ed;font:700 12px/16px system-ui;animation:rise .18s ease-out}
+#chatPanel:not([hidden]){display:flex;flex-direction:column;position:fixed;z-index:12;top:var(--chat-top,78px);right:max(14px,env(safe-area-inset-right));width:min(338px,calc(100vw - 28px));height:min(420px,var(--chat-height,70dvh));background:#fff9ed;box-shadow:0 8px 36px #43291544;border-radius:22px;padding:8px 12px 12px;gap:6px;touch-action:pan-y}
+#chatPanel>.row{padding-left:6px}
+#chatLog{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;scrollbar-width:thin}
+#chatEmpty{position:absolute;top:42%;left:12%;width:76%;text-align:center;color:#825d4e;font-weight:500}
+#chatLog article{width:fit-content;max-width:88%;margin:6px 2px 12px;padding:9px 12px;background:#f4e8d7;border-radius:5px 16px 16px;overflow-wrap:anywhere}
+#chatLog article.mine{margin-left:auto;background:#d5ece1;border-radius:16px 5px 16px 16px}
+#chatLog b{font-size:12px;display:block;border-left:9px solid var(--who);padding-left:6px}
+#chatLog time{font-size:11px;font-weight:500;opacity:.72;padding-left:10px}
+#chatLog p{margin:4px 0 0;font:400 15px/1.36 system-ui;white-space:pre-wrap}
+#chatForm{display:flex;gap:4px;align-items:center}
+#chatText{flex:1;min-width:0;border:1px solid #d8c4ad;background:white;padding:0 10px;height:44px;border-radius:16px;color:inherit;font:16px system-ui;user-select:text;touch-action:manipulation}
+#sendChat,#newMessages{background:#38715f;color:white}
+#newMessages{font-size:13px;position:absolute;bottom:68px;align-self:center;padding:0 14px}
+#chatError{color:#9d391b;font-size:13px}
+#chatError:empty{display:none}
+@media(max-height:520px){#chatPanel .row{height:36px}#chatPanel:not([hidden]){gap:2px}#chatPanel strong{font-size:16px}}

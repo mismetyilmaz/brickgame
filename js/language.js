@@ -48,7 +48,15 @@ Oda sahibi|Host
 Birlikte|Co-op
 Modeller|Models
 Yapılarım|My builds
-Tepkiler|Reactions
+Oda sohbeti|Room chat
+Yeni mesajlar ↓|New messages ↓
+Henüz mesaj yok. İlk selamı sen ver!|No messages yet. Say hello!
+Mesaj|Message
+Mesaj yaz…|Write a message…
+Gönder|Send
+Mesaj gönderilemedi. Bağlantıyı kontrol et.|Message not sent. Check your connection.
+Sohbet izni yok. Firebase kurallarını güncelleyin.|Chat permission denied. Update the Firebase rules.
+Sohbet yüklenemedi.|Chat could not load.
 Kamerayı sıfırla|Reset camera
 Kontroller|Controls
 Yapı araçları|Building tools
@@ -204,7 +212,7 @@ export function tr(value){
 const originals=new WeakMap()
 function localize(node){
  const parent=node.parentElement
- if(!parent||parent.closest('script,style,#saved span,#quickLang,svg'))return
+ if(!parent||parent.closest('script,style,#saved span,#chatLog,#quickLang,svg'))return
  const old=originals.get(node)
  const source=old?.result===node.data?old.source:node.data
  const result=source.replace(source.trim(),()=>tr(source.trim()))

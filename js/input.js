@@ -58,7 +58,7 @@ export function bind(api){
  canvas.oncontextmenu=e=>e.preventDefault()
  controls.addEventListener('change',api.hide)
  addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]'))return
+  if(e.target.closest?.('#chatPanel')||document.querySelector('dialog[open]'))return
   if(photo()){
    if(e.key==='Escape')document.getElementById('back').click()
    return
