@@ -15,7 +15,7 @@ python -m http.server 8080
 [localhost:8080](http://localhost:8080/) adresini açın. Dosyaya çift tıklamak ES modüllerini ve JSON yüklemelerini engelleyebilir. İlk yüklemede ve CDN dosyaları önbellekte yoksa internet gerekir. Tek oyunculu mod Firebase oturumu açmaz.
 
 - **Tek başına oyna** ile serbest yapı kurun. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
-- Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
+- Kedi ara sıra uyanıp kendi turkuaz tuğlasını patisiyle dürter. Sevilince yeniden uyur. Bu tuğla model envanterine dahil değildir. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
 - **Modeller** ile 15 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
 - **Oda sohbeti** için oyun başladıktan sonra üstteki konuşma balonunu açın. Enter veya gönder düğmesiyle en fazla 240 karakterlik mesaj gönderin. Pencere kapalıyken diğer oyuncuların yeni mesajları simgede sayılır. Konum iğnesine basıp masada bir noktayı seçerek orayı işaretleyin. Esc sohbeti kapatır.
