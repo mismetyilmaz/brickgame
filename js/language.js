@@ -20,7 +20,7 @@ Hareketi azalt|Reduce motion
 İlk parçanı tak|Place your first brick
 Atla|Skip
 Başlayalım|Start building
-Bir parça ve renk seç. Yeşil önizleme gördüğünde tıkla. Telefonda aynı yere iki kez dokun veya sürükleyip bırak.|Choose a brick and a color. Click when the preview turns green. On a phone, tap the same spot twice or drag and drop.
+Bir parça ve renk seç. Yeşil önizleme gördüğünde tıkla. Telefonda aynı yere iki kez dokun veya basılı tutup sürükle.|Choose a brick and a color. Click when the preview turns green. On a phone, tap the same spot twice or hold and drag.
 R ile döndür. Sağ tuşla veya boş masada tek parmakla kamerayı çevir. Yaklaşmak için tekerleği ya da iki parmağını kullan.|Press R to rotate. Orbit with the right mouse button or one finger on the empty table. Scroll or pinch to zoom.
 Modeller bölümünde parçaları masadan al. İpucu sana sıradaki parçayı ve yerini gösterir.|In Models, pick up pieces from the table. Hint highlights the next piece and its destination.
 Pıt Pıt · Atölye|Pıt Pıt · Workshop
@@ -158,6 +158,7 @@ Parçayı döndür|Rotate the piece
 Hedefi boşalt|Clear the target
 Yerleştirmeye hazır|Ready to place
 Buraya yerleşmez|Cannot place here
+Parçayı geri bırak|Return piece
 Tekrar dokun ve tak|Tap again to place
 Parça takıldı|Piece placed
 Parça seç|Select a piece
@@ -218,8 +219,8 @@ Otomatik kayıt yapılamadı. JSON dosyası indirin.|Autosave failed. Download a
 export function tr(value){
  if(prefs.lang!=='en')return value
  if(words.has(value))return words.get(value)
- if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or drag. Select a brick, then use R or Shift + scroll to rotate and Delete to remove. Esc cancels.'
- if(value.startsWith('Kamera için'))return 'Right-drag or swipe the empty table to orbit. Pan with the middle button, WASD or two fingers. Scroll or pinch to zoom. Ctrl+Z undoes, Ctrl+Y redoes.'
+ if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or hold and drag. Select a brick, then use R or Shift + scroll to rotate and Delete to remove. Esc cancels.'
+ if(value.startsWith('Kamera için'))return 'Right-drag or swipe anywhere to orbit. Pan with the middle button, WASD or two fingers. Scroll or pinch to zoom. Ctrl+Z undoes, Ctrl+Y redoes.'
  if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
  if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')
  if(value.includes('(auth/'))return 'Sign-in failed. Check Firebase Authentication. '+value.slice(value.indexOf('(auth/'))

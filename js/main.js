@@ -1,3 +1,4 @@
+import {thumbnail} from './catalog.js'
 import {settings} from './settings.js'
 import {prefs} from './preferences.js'
 import {sound} from './audio.js'
@@ -19,6 +20,7 @@ import {bind} from './input.js'
 
 const build=new Build(), meshes=new Map(), ray=new T.Raycaster()
 const ghost=new T.Mesh(geometry(choice.type),new T.MeshStandardMaterial({transparent:true,opacity:.64,depthWrite:false}))
+ghost.name="Placement preview"
 const outline=new T.BoxHelper(base,0x184a42)
 outline.material.depthTest=false
 outline.renderOrder=3
@@ -35,6 +37,23 @@ const heldMesh=new T.Mesh(ghost.geometry,paint(choice.color))
 heldMesh.name='Held piece'
 heldMesh.visible=false
 scene.add(heldMesh)
+const putBack=document.getElementById('putBack')
+const touchScreen=matchMedia('(any-pointer:coarse)')
+let lastIcon='',freePick=false
+function showSelection(){
+ const active=!!moving||game.held!=null||freePick&&!game.active&&mode==='place'
+ if(putBack.hidden===active)putBack.hidden=!active
+ if(!active)return
+ const p=moving||choice,r=moving?moveAngle:p.r
+ const key=[p.type,p.color,r].join('/')
+ if(lastIcon===key)return
+ lastIcon=key
+ putBack.firstElementChild.innerHTML=thumbnail({...p,r})
+}
+putBack.onclick=()=>{
+ if(shared?.busy)return
+ cancel(game.active?'place':'select')
+}
 let cursor
 function carry(e){
  const p=moving||choice
@@ -159,6 +178,7 @@ function hover(e,drag=false){
  preview()
 }
 function cancel(next='select',message){
+ freePick=false
  shared?.release()
  game.held=null
  moving=selected=null
@@ -209,6 +229,7 @@ function act(p){
   case 'copy':
    matchPart(p)
    cancel('place','Kopya hazır')
+   freePick=true
    break
   case 'paint':
    if(p.color!==choice.color)build.edit(p,{...p,color:choice.color})
@@ -248,6 +269,7 @@ function release(e,drag){
   if(!drag)act(hit(e)?.userData.p)
   return
  }
+ if(e.pointerType==='touch'&&!game.active&&mode==='place')freePick=true
  const previous=armed
  hover(e,drag)
  if(!ghost.visible||!ok)return
@@ -269,6 +291,7 @@ const studio=workshop(build,()=>{
 },p=>{
  matchPart(p)
  cancel('place')
+ freePick=true
  preview()
 })
 const game=puzzle(build,{
@@ -284,17 +307,24 @@ setup(reason=>{
  if(reason==='home'){hide();return}
  if(reason==='color'&&mode==='paint'){report(prompts.paint);return}
  cancel('place')
+ freePick=true
  preview()
 },rotate)
 bind({
  hide,rotate,history,hover,release,cancel:()=>cancel(),
- leave(e){if(!armed&&!(cursor&&e.pointerType==='touch'))hide()},
+ cameraMoved(){
+  if(!placing()){hide();return}
+  dirty=true
+  armed=null
+  if(cursor)carry(cursor)
+ },
+ leave(e){if(e.pointerType!=='touch'&&!armed)hide()},
  canDrag(e){
   const object=hit(e)
-  if(game.active&&!moving)return object?.userData.slot!=null||!!armed||!!object&&(game.held!=null||mode==="move"&&object!==base)
+  if(game.active&&!moving)return object?.userData.slot!=null&&!game.guarded(object.userData.slot)||game.held!=null||mode==='move'&&object&&object!==base
   return moving||armed||object&&(mode==='place'||mode==='move'&&object!==base)
  },
- begin(e){const obj=hit(e);if(obj?.userData.slot!=null&&!moving){game.pick(obj);return}if(mode==='move'&&!moving)act(hit(e)?.userData.p)},
+ begin(e){const obj=hit(e);if(obj?.userData.slot!=null&&!moving&&(e.pointerType!=='touch'||game.held==null)){game.pick(obj);return}if(mode==='move'&&!moving)act(hit(e)?.userData.p)},
  remove(){
   const p=selected||hovered
   if(p&&!moving){cancel('remove');act(p)}
@@ -336,6 +366,7 @@ online=lobby({
 if(!online.joining)game.resume()
 renderer.setAnimationLoop(now=>{
  if(!animateTable(now,dirty)&&!dirty)return
+ if(touchScreen.matches||navigator.maxTouchPoints)showSelection()
  dirty=twinkle()
  if(ghost.visible&&candidate){
   position(ghost,candidate)

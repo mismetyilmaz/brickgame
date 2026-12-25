@@ -4,22 +4,40 @@ import {controls,camera,renderer} from './scene.js'
 export function bind(api){
  const photo=()=>document.body.classList.contains('photo')
  const canvas=renderer.domElement, fingers=new Set()
- let start,drag=false,orbit=false
+ let start,drag=false,orbit=false,touch=false
+ const holdMs=340
  canvas.addEventListener('pointerdown',e=>{
   if(document.body.classList.contains('marking'))return
   if(photo())return
   fingers.add(e.pointerId)
-  const touch=e.pointerType==='touch'
+  touch=e.pointerType==='touch'
   if(fingers.size>1||e.button!==0){
    start=null
-   api.hide()
+   if(!touch)api.hide()
    return
   }
   canvas.setPointerCapture(e.pointerId)
   start=e
   drag=false
-  orbit=touch&&!api.canDrag(e)
+  orbit=touch
   controls.touches.ONE=orbit?T.TOUCH.ROTATE:null
+ },true)
+ // Decide before OrbitControls sees any movement. Small finger jitter is a tap.
+ canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='touch'||!start||start.pointerId!==e.pointerId||photo())return
+  if(!drag){
+   if(Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<9){
+    e.stopImmediatePropagation()
+    return
+   }
+   drag=true
+   orbit=e.timeStamp-start.timeStamp<holdMs||!api.canDrag(start)
+   if(!orbit)api.begin(start)
+  }
+  if(!orbit){
+   e.stopImmediatePropagation()
+   api.hover(e,true)
+  }
  },true)
  canvas.onpointermove=e=>{
   if(photo())return
@@ -37,14 +55,18 @@ export function bind(api){
  canvas.onpointerup=e=>{
   if(photo())return
   fingers.delete(e.pointerId)
-  if(start&&!(drag&&orbit))api.release(e,drag)
+  if(start&&start.pointerId===e.pointerId&&!(drag&&orbit)){
+   const swipe=e.pointerType==='touch'&&!drag&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>=9
+   if(!swipe)api.release(e,drag)
+  }
   start=null
  }
  canvas.onpointercancel=e=>{
   if(photo())return
   fingers.delete(e.pointerId)
   start=null
-  api.cancel()
+  if(e.pointerType==='touch')api.hide()
+  else api.cancel()
  }
  canvas.onpointerleave=e=>{if(!start)api.leave(e)}
  canvas.addEventListener('wheel',e=>{
@@ -56,7 +78,7 @@ export function bind(api){
   }else api.hide()
  },{capture:true,passive:false})
  canvas.oncontextmenu=e=>e.preventDefault()
- controls.addEventListener('change',api.hide)
+ controls.addEventListener('change',()=>touch?api.cameraMoved():api.hide())
  addEventListener('keydown',e=>{
   if(e.target.closest?.('#chatPanel')||document.querySelector('dialog[open]'))return
   if(photo()){

@@ -24,10 +24,11 @@ python -m http.server 8080
 
 | İşlem | Bilgisayar | Telefon |
 |---|---|---|
-| Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya sürükleme |
+| Parçayı bırakma | Esc | Alt çubuğun üstündeki × |
+| Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya basılı tutup sürükleme |
 | Döndürme | R veya Shift + tekerlek | Döndür düğmesi |
 | Sökme | Delete veya Sök | Sök |
-| Kamera | Sağ tuşla sürükleme | Boş masada tek parmak |
+| Kamera | Sağ tuşla sürükleme | Parçalar dahil her yerde tek parmakla sürükleme |
 | Kaydırma | WASD veya orta tuş | İki parmak |
 | Yakınlaştırma | Tekerlek | Kıstırma |
 | Geçmiş | Ctrl+Z / Ctrl+Y | Geri al / Yinele |

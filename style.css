@@ -211,3 +211,16 @@ dialog[open]{animation:rise .2s ease-out}
 @media(max-width:900px),(max-height:660px),(pointer:coarse){
  body>canvas{filter:brightness(1.001)}
 }
+#putBack:not([hidden]){
+ position:absolute;right:0;bottom:calc(100% + 8px);pointer-events:auto;
+ display:flex;align-items:center;justify-content:center;gap:5px;
+ height:46px;min-width:84px;padding:0 10px;border-radius:19px;
+ color:#764636;background:#fff9ed;box-shadow:0 3px 12px #67342333;
+}
+#putBack>*{pointer-events:none}
+#putBack span{display:grid;place-items:center;width:40px;height:40px}
+#putBack span svg{width:40px;height:36px;stroke:none}
+#putBack>svg{width:20px;stroke-width:2.4}
+#putBack:active{background:#f8d9c7}
+body.puzzle:has(#putBack:not([hidden])) #guideBox:not(.fold){bottom:calc(max(8px,env(safe-area-inset-bottom)) + 116px);max-height:calc(100dvh - 145px - env(safe-area-inset-bottom))}
+.photo #putBack{display:none}
