@@ -150,6 +150,9 @@ Efsane|Legendary
 Başyapıt|Masterpiece
 Lale değirmeni|Tulip windmill
 Nehir vapuru|River steamer
+Ay taşı sarayı|Moonstone palace
+Pastel rıhtım|Pastel waterfront
+Gece baykuşu|Night owl
 Sakura tapınağı|Cherry blossom shrine
 İkiz kuleli köprü|Twin tower bridge
 Gizli kütüphane|Hidden library
