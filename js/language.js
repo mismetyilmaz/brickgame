@@ -240,7 +240,7 @@ Otomatik kayıt yapılamadı. JSON dosyası indirin.|Autosave failed. Download a
 export function tr(value){
  if(prefs.lang!=='en')return value
  if(words.has(value))return words.get(value)
- if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or drag the selected brick on the board. Right-click, press R or use Shift + scroll to rotate a held brick. In model mode, right-click with empty hands to turn the camera 90°. Esc cancels.'
+ if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or drag the selected brick on the board. Right-click, press R or use Shift + scroll to rotate a held brick. Esc cancels.'
  if(value.startsWith('Kamera için'))return 'Right-drag or swipe outside the board to orbit. Pan with the middle button, WASD or two fingers. Scroll or pinch to zoom. Ctrl+Z undoes, Ctrl+Y redoes.'
  if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
  if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')

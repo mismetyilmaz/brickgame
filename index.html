@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./style.css?v=83">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=82","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=83","./js/models.js":"./js/models.js?v=79","./js/lobby.js":"./js/lobby.js?v=82","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=82","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=84","./js/models.js":"./js/models.js?v=79","./js/lobby.js":"./js/lobby.js?v=82","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -93,7 +93,7 @@
 <nav id="tools" aria-label="Yapı araçları">
 <div id="heldCard" hidden><canvas width="160" height="130" aria-hidden="true"></canvas><span></span><b></b></div>
 </nav>
-<div id="tips" hidden>Tak aracında tıkla veya sürükle. Telefonda konuma iki kez dokun ya da seçtiğin parçayı tahtada sürükle. Taşı ile önce parçayı, sonra hedefi seç. Elindeki parçayı sağ tık, R veya ⇧ + tekerlek ile döndür. Model modunda elin boşken sağ tık kamerayı 90° döndürür. Esc ile iptal et.<br><br>Kamera için sağ tuşla veya tahta dışında tek parmakla sürükle. Orta tuş, WASD veya iki parmakla kaydır. Tekerlekle ya da kıstırarak yakınlaştır. Ctrl+Z geri alır, Ctrl+Y yineler.</div>
+<div id="tips" hidden>Tak aracında tıkla veya sürükle. Telefonda konuma iki kez dokun ya da seçtiğin parçayı tahtada sürükle. Taşı ile önce parçayı, sonra hedefi seç. Elindeki parçayı sağ tık, R veya ⇧ + tekerlek ile döndür. Esc ile iptal et.<br><br>Kamera için sağ tuşla veya tahta dışında tek parmakla sürükle. Orta tuş, WASD veya iki parmakla kaydır. Tekerlekle ya da kıstırarak yakınlaştır. Ctrl+Z geri alır, Ctrl+Y yineler.</div>
 <div id="loading">Atölye hazırlanıyor…</div>
 <aside id="catalog" hidden><div class="row"><strong>Parça kutusu</strong><button id="closeCatalog" aria-label="Kapat">×</button></div><div id="recent"></div><div id="groups"></div><div id="cards"></div></aside>
 <dialog id="library"><div class="row"><strong>Yapılarım</strong><button id="closeFiles" aria-label="Kapat">×</button></div>
@@ -129,7 +129,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=83').catch(error=>{
+import('./js/main.js?v=84').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

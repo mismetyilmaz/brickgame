@@ -30,7 +30,7 @@ python -m http.server 8080
 | Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya seçilen parçayı tahtada sürükleme |
 | Döndürme | Sağ tık, R veya Shift + tekerlek | Modelde parça seçince sağdaki Döndür düğmesi |
 | Sökme | Delete veya Sök | Sök |
-| Kamera | Sağ tuşla sürükleme veya modelde el boşken sağ tıkla 90° dönme | Parça seçiliyken tahta dışında, elin boşken her yerde sürükleme |
+| Kamera | Sağ tuşla sürükleme | Parça seçiliyken tahta dışında, elin boşken her yerde sürükleme |
 | Kaydırma | WASD veya orta tuş | İki parmak |
 | Yakınlaştırma | Tekerlek | Kıstırma |
 | Geçmiş | Ctrl+Z / Ctrl+Y | Geri al / Yinele |

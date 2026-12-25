@@ -24,8 +24,11 @@ with sync_playwright() as pw:
     }""")
     view=p.evaluate('view()')
     p.mouse.click(512,360,button='right')
-    x,y,z=p.evaluate('view()')
-    assert abs(x-view[2])<.001 and abs(z+view[0])<.001
+    assert p.evaluate('view()')==view
+    p.mouse.down(button='right')
+    p.mouse.move(565,360,steps=3)
+    p.mouse.up(button='right')
+    assert p.evaluate('view()')!=view
     p.click('#hint')
     p.click('#assist')
     p.wait_for_selector('#putBack')
