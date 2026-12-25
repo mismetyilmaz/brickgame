@@ -105,7 +105,7 @@ output{display:block;margin-top:10px;color:#82512a}
 #modelList{display:grid;gap:6px}
 #modelList button{width:100%;justify-content:start}
 #freeMode,#assist{background:#38715f;color:white;width:100%;margin-top:8px}
-#guideBox,button[hidden],body.puzzle :is(#files,#photo,#catalogOpen,#kind,#dims,#colors,#paint,#copy,#catalog,#info i){display:none}
+#guideBox,button[hidden],body.puzzle :is(#select,#guide,#files,#photo,#catalogOpen,#kind,#dims,#colors,#paint,#copy,#catalog,#info i){display:none}
 body.puzzle #guideBox{display:block;position:fixed;top:84px;right:max(14px,env(safe-area-inset-right));width:204px;max-height:calc(100dvh - 182px);overflow:auto;touch-action:pan-y;border-radius:22px;background:#fff9ed;padding:9px 12px;box-shadow:0 5px 16px #5c311d29;font-size:13px;text-align:center}
 #guideBox.fold #guideContent{display:none}
 #mini{width:100%;height:auto;aspect-ratio:320/260;cursor:grab;background:#f4e8d6;border-radius:15px}

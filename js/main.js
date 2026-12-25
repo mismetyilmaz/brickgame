@@ -12,7 +12,7 @@ let apiUid,shared,online,networked=false,locked={}
 import {puzzle} from './puzzle.js'
 import {workshop} from './workshop.js'
 import * as T from 'three'
-import {camera,scene,renderer,draw,base} from './scene.js'
+import {camera,scene,renderer,draw,base,controls} from './scene.js'
 import {snap,valid,bounds,size,removable} from './rules.js'
 import {geometry,paint,position,unit} from './bricks.js'
 import {setup,choice,report,toolbar,matchPart} from './ui.js'
@@ -135,7 +135,7 @@ function sync(message){
 }
 function guide(){
  dirty=true
- lines.visible=ghost.visible&&(guides||document.body.classList.contains('modelTools'))
+ lines.visible=ghost.visible&&(guides||game.active)
  if(!lines.visible)return
  const {x,z,X,Z}=bounds(candidate),h=size/2,y=candidate.y*unit+.018
  const points=[]
@@ -319,7 +319,16 @@ setup(reason=>{
  preview()
 },rotate)
 bind({
- hide,rotate,history,hover,release,cancel:()=>cancel(document.body.classList.contains('modelTools')?'place':'select'),
+ hide,rotate,history,hover,release,cancel:()=>cancel(game.active?'place':'select'),
+ rightClick(e){
+  if(placing()||selected){
+   rotate()
+   if(placing())hover(e)
+  }else if(game.active){
+   camera.position.sub(controls.target).applyAxisAngle(camera.up,Math.PI/2).add(controls.target)
+   controls.update()
+  }
+ },
  cameraMoved(){
   if(!placing()){hide();return}
   dirty=true
