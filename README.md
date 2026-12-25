@@ -16,7 +16,7 @@ python -m http.server 8080
 
 - **Tek başına oyna** ile serbest yapı kurun. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
 - Model modunda kedi yakındaki boş bir parçayı, yakınında yoksa uzaktaki bir parçayı yanına alır. Herhangi bir oyuncu kediyi sevince kedi uyur ve parça masadaki eski yerine döner. Serbest modda kedi yapınıza dokunmaz. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
-- **Modeller** ile 15 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Modeller** ile 18 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
 - **Oda sohbeti** için oyun başladıktan sonra üstteki konuşma balonunu açın. Enter veya gönder düğmesiyle en fazla 240 karakterlik mesaj gönderin. Pencere kapalıyken diğer oyuncuların yeni mesajları simgede sayılır. Konum iğnesine basıp masada bir noktayı seçerek orayı işaretleyin. Esc sohbeti kapatır.
 - **Ayarlar** menüsünde dili, ışığı, kamerayı, grafikleri, titreşimi, sembolleri ve hareketi değiştirin. Odada ışığı oda sahibi belirler. Ses için önce sayfaya dokunun. Yağmur, şömine ve lo-fi başlangıçta kapalıdır. Yağmur açıldığında `assets/sounds/rain.mp3` yüklenir. Diğer sesler Web Audio API ile üretilir. Titreşim cihaz ve tarayıcı desteğine bağlıdır.
@@ -24,7 +24,7 @@ python -m http.server 8080
 
 | İşlem | Bilgisayar | Telefon |
 |---|---|---|
-| Parçayı bırakma | Esc | Alt çubuğun üstündeki × |
+| Parçayı bırakma | Esc veya × | Alt çubuğun üstündeki × |
 | Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya seçilen parçayı tahtada sürükleme |
 | Döndürme | R veya Shift + tekerlek | Döndür düğmesi |
 | Sökme | Delete veya Sök | Sök |
@@ -101,7 +101,7 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 - color altı haneli onaltılık renktir. Renk adları ve semboller için js/ui.js içindeki palette renklerini kullanın.
 - Tuğla 0–8, plaka 9–17, karo 18–26 aralığındadır. Her gruptaki sıra 1×1, 1×2, 1×3, 1×4, 1×6, 2×2, 2×3, 2×4 ve 2×6 şeklindedir. Eğimler 27–34 arasında aynı sırayı 1×1 olmadan kullanır. Yuvarlak 1×1 ve 2×2 parçalar 35 ve 36'dır.
 - Modelin köküne eklenen isteğe bağlı `"styles": {"1":"wheels","18":"flower","19":"grille","35":"column","36":"drum"}` alanı sırasıyla tekerlek çifti, çiçek, ızgara, sütun ve kazan geometrilerini seçer. Yalnızca kullanacağınız eşlemeleri ekleyin. Bir eşleme modelde o türdeki bütün parçalar için geçerlidir. Ölçüler, bağlantılar ve dönüş simetrileri korunur. Serbest mod ve diğer modeller etkilenmez.
-- Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250 ve Usta 300–500 parça içerir.
+- Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250 ve Usta 300–600 parça içerir.
 - Node.js 22.12 veya üzeriyle proje kökünde `node tests/models.mjs` çalıştırın. Doğrulama her parçayı sırayla takar ve masa dağılımındaki çakışmaları kontrol eder.
 - Python yerel sunucusunda klasör listesi, github.io adresinde GitHub Contents API yeni dosyaları bulur. Dizin listelemesi kapalıysa veya GitHub API kotası dolduysa yalnızca 15 yerleşik model bulunabilir.
 

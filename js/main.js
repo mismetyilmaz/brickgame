@@ -38,7 +38,6 @@ heldMesh.name='Held piece'
 heldMesh.visible=false
 scene.add(heldMesh)
 const putBack=document.getElementById('putBack')
-const touchScreen=matchMedia('(any-pointer:coarse)')
 let lastIcon='',freePick=false
 function showSelection(){
  const active=!!moving||game.held!=null||freePick&&!game.active&&mode==='place'
@@ -376,7 +375,7 @@ online=lobby({
 if(!online.joining)game.resume()
 renderer.setAnimationLoop(now=>{
  if(!animateTable(now,dirty)&&!dirty)return
- if(touchScreen.matches||navigator.maxTouchPoints)showSelection()
+ showSelection()
  dirty=twinkle()
  if(ghost.visible&&candidate){
   position(ghost,candidate)

@@ -8,7 +8,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const model=JSON.parse(readFileSync(new URL(file,dir)))
  const pieces=check(model),slots=scatter(pieces),build=new Build()
  assert(JSON.stringify(slots).length<=32000)
- const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,500]})[model.level]
+ const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600]})[model.level]
  assert(pieces.length>=min&&pieces.length<=max)
  for(const [id,p] of pieces.entries()){
   const a=slots[id]

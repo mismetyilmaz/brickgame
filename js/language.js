@@ -139,6 +139,9 @@ Usta|Expert
 Şeker atlıkarınca|Candy carousel
 Minderde tekir|Tabby on a cushion
 Lale kanalı|Tulip canal
+Atkılı penguen|Penguin in a scarf
+Çilekli pasta|Strawberry cake
+Çiçek serası|Flower greenhouse
 Gün doğumu balonu|Sunrise balloon
 Safir saat kulesi|Sapphire clock tower
 Karlı dağ evi|Snowy chalet
