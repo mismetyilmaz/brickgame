@@ -26,9 +26,12 @@ controls.maxPolarAngle=1.36
 controls.minZoom=.55
 controls.maxZoom=4
 controls.zoomSpeed=.75
+let radius=0,style=0
 export function home(){
  controls.target.set(0,0,0)
  camera.position.set(15,32,27)
+ if(radius>40)camera.position.setLength(radius+20)
+ camera.far=Math.max(180,3*radius+40)
  camera.zoom=1
  camera.updateProjectionMatrix()
  controls.update()
@@ -92,7 +95,6 @@ table.rotation.x=-Math.PI/2
 
 renderer.shadowMap.autoUpdate=false
 const backdrop=room(table)
-let radius=0,style=0
 export const friends=companions(scene,camera)
 export const petCat=friends.pet
 export const animateTable=friends.animate

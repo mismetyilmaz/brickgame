@@ -49,7 +49,9 @@ export function scatter(pieces,boardSize=size,mask=''){
   const r=Math.floor(random()*4),{X,Z}=bounds({...p,r,x:0,z:0})
   return {id,r,w:X,d:Z,rank:X*Z+random()+((parseInt(mask[id>>2],16)&(1<<(id%4)))?32:0)}
  }).sort((a,b)=>b.rank-a.rank)
- for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
+ const area=order.reduce((sum,p)=>sum+(p.w+.5)*(p.d+.5),boardSize**2)
+ const radius=Math.max(32,Math.ceil(Math.sqrt(area)*.57))
+ for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){
   const x=i*1.34,z=j*1.34
   if(Math.max(Math.abs(x),Math.abs(z))>boardSize/2)
    slots.push({x,z,rank:mask?Math.max(Math.abs(x),Math.abs(z))+random()*.65:Math.hypot(x,z)+random()*3})
@@ -80,7 +82,7 @@ export function roomLayout(slots){
 export function readLayout(json){
  return JSON.parse(json).map(s=>Array.isArray(s)?{x:s[0]/100,z:s[1]/100,r:s[2]}:s)
 }
-const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus']
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus','otel','kurabiye','jeton']
 export async function library(){
  const files=new Set(defaults.map(n=>n+'.json'))
  const folder=new URL('../models/',import.meta.url)

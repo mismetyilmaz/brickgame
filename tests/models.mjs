@@ -11,6 +11,10 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(["otel.json","kurabiye.json","jeton.json"].includes(file)){
+  assert(pieces.filter(p=>[6,7,8].includes(p.type)).length>=pieces.length/2)
+  assert(pieces.every(p=>p.x<=21&&p.z<=21))
+ }
  assert.deepEqual(savedPieces(model,{signature:JSON.stringify(raw.pieces),board:raw.pieces}),pieces)
  assert.deepEqual(savedPieces(model,{signature:JSON.stringify(pieces),board:pieces}),pieces)
  const layout=roomLayout(slots)

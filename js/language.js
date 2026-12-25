@@ -178,6 +178,9 @@ Nehir vapuru|River steamer
 Ay taşı sarayı|Moonstone palace
 Pastel rıhtım|Pastel waterfront
 Gece baykuşu|Night owl
+Zümrüt otel|Emerald hotel
+Zencefilli ev|Gingerbread house
+Retro oyun makinesi|Retro arcade cabinet
 Sakura tapınağı|Cherry blossom shrine
 İkiz kuleli köprü|Twin tower bridge
 Gizli kütüphane|Hidden library
