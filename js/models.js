@@ -15,7 +15,27 @@ export function check(model){
  }
  return board
 }
-export function scatter(pieces){
+// Expand symmetrically so the model keeps its original world coordinates.
+export function fitModel(model){
+ let margin=2
+ for(const p of model.pieces){
+  const {x,z,X,Z}=bounds(p)
+  margin=Math.min(margin,x,z,model.size-X,model.size-Z)
+ }
+ if(margin<0)throw Error('Model tahta sınırını aşıyor')
+ if(margin===2)return model
+ const offset=2-margin
+ return {...model,size:model.size+2*offset,offset,original:JSON.stringify(model.pieces),
+  pieces:model.pieces.map(p=>({...p,x:p.x+offset,z:p.z+offset}))}
+}
+export function savedPieces(model,saved){
+ if(!saved)return []
+ if(saved.signature===JSON.stringify(model.pieces))return saved.board
+ if(model.offset&&saved.signature===model.original)
+  return saved.board.map(p=>({...p,x:p.x+model.offset,z:p.z+model.offset}))
+ return []
+}
+export function scatter(pieces,boardSize=size){
  const slots=[],result=[]
  let seed=12345+pieces.length
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
@@ -25,13 +45,13 @@ export function scatter(pieces){
  }).sort((a,b)=>b.rank-a.rank)
  for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
   const x=i*1.34,z=j*1.34
-  if(Math.max(Math.abs(x),Math.abs(z))>size/2)
+  if(Math.max(Math.abs(x),Math.abs(z))>boardSize/2)
    slots.push({x,z,rank:Math.hypot(x,z)+random()*3})
  }
  slots.sort((a,b)=>a.rank-b.rank)
  for(const {id,r,w,d} of order){
   const slot=slots.find(({x,z})=>
-   (Math.abs(x)>size/2+w/2+.45||Math.abs(z)>size/2+d/2+.45)&&
+   (Math.abs(x)>boardSize/2+w/2+.45||Math.abs(z)>boardSize/2+d/2+.45)&&
    result.every(q=>Math.abs(q.x-x)>(w+q.w)/2+.23||Math.abs(q.z-z)>(d+q.d)/2+.23))
   if(!slot)throw Error('Masada yer kalmadı')
   result[id]={x:slot.x,z:slot.z,w,d,r}
@@ -62,6 +82,6 @@ export async function library(){
  return Promise.all(Array.from(files,async file=>{
   const res=await fetch(new URL(encodeURIComponent(file),folder))
   if(!res.ok)throw Error(file)
-  return {...await res.json(),file}
+  return fitModel({...await res.json(),file})
  }))
 }

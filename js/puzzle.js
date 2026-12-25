@@ -6,7 +6,7 @@ import * as T from 'three'
 import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid} from './rules.js'
 import {geometry,paint,position,modelParts,partName} from './bricks.js'
-import {check,matches,same,scatter,library} from './models.js'
+import {check,matches,same,scatter,library,savedPieces} from './models.js'
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
@@ -136,9 +136,10 @@ export function puzzle(build,api){
   build.board=[];build.past=[];build.future=[]
   try{
    const saved=!layout&&JSON.parse(localStorage.getItem(key()))
-   if(saved&&saved.signature===JSON.stringify(pieces)){
+   if(saved){
+    const board=savedPieces(data,saved)
     const ids=new Set()
-    if(saved.board.every(p=>Number.isInteger(p.id)&&pieces[p.id]&&same(p,pieces[p.id])&&!ids.has(p.id)&&ids.add(p.id)))build.board=saved.board
+    if(board.every(p=>Number.isInteger(p.id)&&pieces[p.id]&&same(p,pieces[p.id])&&!ids.has(p.id)&&ids.add(p.id)))build.board=board
    }
   }catch{}
   document.body.classList.add('puzzle')

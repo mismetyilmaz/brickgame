@@ -1,6 +1,6 @@
 export let size=14
 export const sizes=[10,14,22]
-export function setSize(n){if(!sizes.includes(n))throw Error("Geçersiz boyut"); size=n}
+export function setSize(n){if(!Number.isInteger(n)||n<10||n>26)throw Error("Geçersiz boyut"); size=n}
 export const parts=[]
 for(const kind of ['Tuğla','Plaka','Karo','Eğim','Yuvarlak']){
  for(const code of ['11','12','13','14','16','22','23','24','26']){

@@ -101,7 +101,7 @@ function layout(){
 }
 const sage=paint('#a0c8ad')
 export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
-const studs=new T.InstancedMesh(cylinder(.285,.15),sage,22*22)
+const studs=new T.InstancedMesh(cylinder(.285,.15),sage,26*26)
 studs.castShadow=studs.receiveShadow=true
 scene.add(studs)
 function shade(x,z,w,d){

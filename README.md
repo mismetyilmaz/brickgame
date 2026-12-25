@@ -84,7 +84,7 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 
 ## 5. Yeni model ekleme
 
-[Elma ağacı](models/agac.json) gibi bir örneği kopyalayın. models klasörüne benzersiz, küçük harfli bir JSON dosyası ekleyin. Başlangıç tahta ölçüsü 14'tür. Aşağıdaki kısa örnek veri biçimini gösterir. Katalog testine girmek için modeli seçtiğiniz zorluk aralığına tamamlayın.
+[Elma ağacı](models/agac.json) gibi bir örneği kopyalayın. models klasörüne benzersiz, küçük harfli bir JSON dosyası ekleyin. Başlangıç tahta ölçüsü 14'tür. Oyun tüm katmanlardaki parçaların dönüşlerini ve kapladıkları alanı ölçer. Dört kenarda en az iki sıra boş çıkıntı kalması için gerektiğinde tahtayı simetrik olarak büyütür. JSON dosyasına ayrıca boşluk eklemeniz gerekmez. Aşağıdaki kısa örnek veri biçimini gösterir. Katalog testine girmek için modeli seçtiğiniz zorluk aralığına tamamlayın.
 
 ```json
 {

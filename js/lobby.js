@@ -145,7 +145,7 @@ export function lobby(api){
  el('startGame').onclick=()=>{
   if(room.owner!==room.uid||!room.seats.every(p=>p.ready))return
   const model=models.find(m=>m.file===settings.file)
-  safe(room.start({...settings,layout:roomLayout(model?scatter(model.pieces):[])}))
+  safe(room.start({...settings,layout:roomLayout(model?scatter(model.pieces,model.size):[])}))
  }
  el('leave').onclick=async()=>{
   sessionStorage.removeItem(storage)
