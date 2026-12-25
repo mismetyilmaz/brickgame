@@ -150,6 +150,7 @@ body.puzzle #info{font-size:13px}
 #settings input{padding:0;accent-color:#397760;cursor:pointer}
 #settings input[type=range]{width:47%;height:44px}
 #settings input[type=checkbox]{width:20px;height:20px}
+#settings #home{width:100%;margin:0 0 10px}
 #settings #replay,#begin{width:100%;background:#38715f;color:white}
 .connected #settings #lightChoice{display:none}
 #colors button{position:relative}

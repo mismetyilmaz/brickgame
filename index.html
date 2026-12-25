@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=75">
+<link rel="stylesheet" href="./style.css?v=76">
 <link rel="icon" href="data:,">
 <script type="importmap">
 {"imports":{"./js/language.js":"./js/language.js?v=75","./js/models.js":"./js/models.js?v=75","./js/lobby.js":"./js/lobby.js?v=75","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -25,6 +25,7 @@
 <label>Titreşim <input data-opt="haptics" type="checkbox"></label>
 <label>Renk sembolleri <input data-opt="symbols" type="checkbox"></label>
 <label>Hareketi azalt <input data-opt="reduced" type="checkbox"></label>
+<form method="dialog"><button id="home">Kamerayı sıfırla</button></form>
 <button id="replay">Öğreticiyi göster</button>
 </dialog>
 <dialog id="tutorial">
@@ -83,7 +84,7 @@
 </aside>
 
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect x="3" y="12" width="30" height="21" rx="5" fill="#b65034"/><path d="M8 13V6h7v7m6 0V6h7v7" stroke="#eb7954" stroke-width="3" fill="#eb7954"/><rect x="3" y="10" width="30" height="19" rx="5" fill="#f08056"/><path d="M12 18v2m12-2v2m-9 2q3 4 6 0" stroke="#673927" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Pıt Pıt</div>
-<div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 9M3 3v6h6"/><circle cx="12" cy="12" r="3"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button></div></header>
+<div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button></div></header>
 <nav id="tools" aria-label="Yapı araçları"></nav>
 <div id="tips" hidden>Tak aracında tıkla veya sürükle. Telefonda konuma iki kez dokun ya da seçtiğin parçayı tahtada sürükle. Taşı ile önce parçayı, sonra hedefi seç. Seç ile işaretlediğin parçayı R veya ⇧ + tekerlek ile döndür, Delete ile sök. Esc veya Seç ile iptal et.<br><br>Kamera için sağ tuşla veya tahta dışında tek parmakla sürükle. Orta tuş, WASD veya iki parmakla kaydır. Tekerlekle ya da kıstırarak yakınlaştır. Ctrl+Z geri alır, Ctrl+Y yineler.</div>
 <div id="loading">Atölye hazırlanıyor…</div>
