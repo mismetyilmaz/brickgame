@@ -40,6 +40,12 @@ with sync_playwright() as pw:
  assert p.is_visible('#tools #putBack') and p.is_visible('#tools #rotate')
  assert not any(p.is_visible('#'+id) for id in ['select','guide','place','redo'])
  assert p.is_visible('#heldCard canvas')
+ release=p.locator('#putBack').bounding_box()
+ turn=p.locator('#rotate').bounding_box()
+ card=p.locator('#heldCard').bounding_box()
+ assert release['x']==turn['x'] and turn['x']>310
+ assert release['y']+release['height']<turn['y']
+ assert card['x']+card['width']<release['x']
  angle=int(p.inner_text('#heldCard b').rstrip('°'))
  p.tap('#rotate')
  p.wait_for_function("r=>document.querySelector('#heldCard b').textContent===r+'°'",arg=(angle+90)%360)
