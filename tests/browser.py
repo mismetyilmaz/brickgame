@@ -48,7 +48,8 @@ with sync_playwright() as pw:
   p.set_viewport_size({"width":w,"height":h})
   assert not p.is_visible('#hint') and not p.is_visible('#all')
   box=p.locator("footer").bounding_box()
-  for selector in ['#fold','#progress','#info','#rotate']:
+  assert not any(p.is_visible(s) for s in ['#select','#guide','#rotate','#putBack'])
+  for selector in ['#fold','#progress']:
    rect=p.locator(selector).bounding_box()
    assert box['y']<=rect['y'] and rect['y']+rect['height']<=box['y']+box['height']
   p.click('#fold')

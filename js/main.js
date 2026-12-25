@@ -1,3 +1,4 @@
+import {drawHeld} from './guide.js'
 import {thumbnail} from './catalog.js'
 import {settings} from './settings.js'
 import {prefs} from './preferences.js'
@@ -38,16 +39,23 @@ heldMesh.name='Held piece'
 heldMesh.visible=false
 scene.add(heldMesh)
 const putBack=document.getElementById('putBack')
+const heldCard=document.getElementById('heldCard')
 let lastIcon='',freePick=false
 function showSelection(){
  const active=!!moving||game.held!=null||freePick&&!game.active&&mode==='place'
  if(putBack.hidden===active)putBack.hidden=!active
- if(!active)return
+ const compact=document.body.classList.contains('modelTools')
+ if(heldCard.hidden===(compact&&active))heldCard.hidden=!(compact&&active)
+ if(!active){lastIcon='';return}
  const p=moving||choice,r=moving?moveAngle:p.r
- const key=[p.type,p.color,r].join('/')
+ const key=[compact,p.type,p.color,r,prefs.symbols].join('/')
  if(lastIcon===key)return
  lastIcon=key
- putBack.firstElementChild.innerHTML=thumbnail({...p,r})
+ if(compact){
+  drawHeld(heldCard.querySelector('canvas'),p,r)
+  heldCard.querySelector('span').textContent=game.describe(p)
+  heldCard.querySelector('b').textContent=r*90+'°'
+ }else putBack.firstElementChild.innerHTML=thumbnail({...p,r})
 }
 putBack.onclick=()=>{
  if(shared?.busy)return
@@ -119,6 +127,7 @@ function sync(message){
  outline.visible=!!selected
  if(selected)outline.setFromObject(meshes.get(selected))
  for(const b of document.querySelectorAll('#tools button')){
+  if(b===putBack||b.id==='rotate')continue
   if(b.id==='undo'||b.id==='redo')b.disabled=!(b.id==='undo'?build.past:build.future).length
   else b.setAttribute('aria-pressed',b.id==='guide'?guides:b.id===mode)
  }
@@ -126,7 +135,7 @@ function sync(message){
 }
 function guide(){
  dirty=true
- lines.visible=ghost.visible&&guides
+ lines.visible=ghost.visible&&(guides||document.body.classList.contains('modelTools'))
  if(!lines.visible)return
  const {x,z,X,Z}=bounds(candidate),h=size/2,y=candidate.y*unit+.018
  const points=[]
@@ -310,7 +319,7 @@ setup(reason=>{
  preview()
 },rotate)
 bind({
- hide,rotate,history,hover,release,cancel:()=>cancel(),
+ hide,rotate,history,hover,release,cancel:()=>cancel(document.body.classList.contains('modelTools')?'place':'select'),
  cameraMoved(){
   if(!placing()){hide();return}
   dirty=true

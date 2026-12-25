@@ -29,7 +29,13 @@ export function setup(refresh,rotate){
  el('help').onclick=()=>el('tips').hidden=!el('tips').hidden
  el('loading').hidden=true
 }
+let noticeTimer
 export function report(message){
+ const info=el('info')
+ clearTimeout(noticeTimer)
+ const notice=document.body.classList.contains('modelTools')&&!message?.endsWith(' alındı')&&!['Masadan parça al','Yerleştirmeye hazır','Yeni konumu seç','Konum seç','Parça takıldı'].includes(message)
+ info.classList.toggle('notice',notice)
+ if(notice)noticeTimer=setTimeout(()=>info.classList.remove('notice'),1800)
  const name=Object.keys(palette).find(key=>palette[key]===choice.color)
  for(const b of el('colors').children)b.setAttribute('aria-pressed',b.dataset.color===choice.color)
  el('info').style.setProperty('--color',choice.color)

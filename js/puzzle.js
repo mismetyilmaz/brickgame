@@ -66,6 +66,14 @@ export function puzzle(build,api){
   const mobile=model&&compact.matches
   const parent=mobile?document.querySelector('footer'):guide
   parent.prepend(bar)
+  document.body.classList.toggle('modelTools',!!mobile)
+  if(mobile){
+   el('tools').prepend(el('putBack'),el('rotate'))
+  }else{
+   el('info').before(el('putBack'))
+   el('colors').before(el('rotate'))
+  }
+  api.refresh()
   fold(!!mobile)
  }
  compact.addEventListener('change',layoutGuide)
@@ -306,7 +314,7 @@ export function puzzle(build,api){
  el('models').onclick=()=>menu()
  const game={
   get active(){return !!model},get complete(){return !!model&&completed},held:null,
-  guarded,warn,locks:data=>visit?.locks(data),
+  describe,guarded,warn,locks:data=>visit?.locks(data),
   get loose(){return loose.filter(m=>m.visible)},
   pick,update,save,frame,start,exit,
   resume(){try{const name=localStorage.getItem('pitpit:active');if(name)menu(name)}catch{}}

@@ -97,6 +97,7 @@ Parça türü|Brick type
 Ölçü|Size
 Döndür (R)|Rotate (R)
 Döndür|Rotate
+Bırak|Return
 Tak|Place
 Seç|Select
 Taşı|Move

@@ -25,9 +25,9 @@ python -m http.server 8080
 
 | İşlem | Bilgisayar | Telefon |
 |---|---|---|
-| Parçayı bırakma | Esc veya × | Alt çubuğun üstündeki × |
+| Parçayı bırakma | Esc veya × | Modelde üstteki Bırak, serbest modda × |
 | Takma | Sol tık veya sürükleme | Aynı yere iki kez dokunma veya seçilen parçayı tahtada sürükleme |
-| Döndürme | R veya Shift + tekerlek | Döndür düğmesi |
+| Döndürme | R veya Shift + tekerlek | Modelde parça seçince üstteki Döndür düğmesi |
 | Sökme | Delete veya Sök | Sök |
 | Kamera | Sağ tuşla sürükleme | Parça seçiliyken tahta dışında, elin boşken her yerde sürükleme |
 | Kaydırma | WASD veya orta tuş | İki parmak |

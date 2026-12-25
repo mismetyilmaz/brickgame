@@ -71,3 +71,22 @@ export function celebrate(pieces,refresh){
  frame=requestAnimationFrame(spin)
  return stop
 }
+
+// Reuse the guide's WebGL context and copy the piece before restoring the guide.
+export function drawHeld(canvas,p,r){
+ const world=new T.Scene(),light=new T.DirectionalLight(0xfff5df,2.2)
+ light.position.set(4,9,5)
+ const brick=new T.Mesh(geometry(p.type),paint(p.color))
+ brick.rotation.y=r*Math.PI/2
+ world.add(brick,light,new T.HemisphereLight(0xffffff,0xffd0bd,1.8))
+ const box=new T.Box3().setFromObject(brick)
+ const h=box.getBoundingSphere(new T.Sphere()).radius*.96
+ const view=new T.OrthographicCamera(-h*16/13,h*16/13,h,-h,.1,100)
+ view.position.set(16,21,28)
+ view.lookAt(box.getCenter(new T.Vector3()))
+ renderer.render(world,view)
+ const ctx=canvas.getContext('2d')
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ ctx.drawImage(renderer.domElement,0,0,canvas.width,canvas.height)
+ redraw()
+}
