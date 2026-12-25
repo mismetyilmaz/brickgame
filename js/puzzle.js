@@ -1,8 +1,9 @@
+import {catPlay} from './cat-play.js'
 import {label,mark} from './effects.js'
 import {palette} from './ui.js'
 import {prefs} from './preferences.js'
 import * as T from 'three'
-import {scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
+import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid} from './rules.js'
 import {geometry,paint,position,modelParts,partName} from './bricks.js'
 import {check,matches,same,scatter,library} from './models.js'
@@ -10,6 +11,35 @@ import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
  let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,levels=[],showMini,goal,source,completed=false,stop
+ let visit,borrowed=null,extent
+ const notice='Önce kediyi sev'
+ const guarded=id=>id!=null&&id===borrowed
+ function warn(){
+  api.tell(notice)
+  if(goal)el('instruction').textContent=notice
+ }
+ function watchCat(room){
+  visit=catPlay(room,id=>{
+   if(id!=null&&!loose[id])return
+   if(id==null&&game.held==null)api.tell('Masadan parça al')
+   borrowed=id
+   const part=id==null?null:parts[pieces[id].type]
+   friends.borrow(loose[id],part?.w,part?.d)
+   update()
+  })
+  friends.connect({
+   pet:visit.pet,
+   wake(point,scale){
+    if(api.busy()||completed||borrowed!=null)return
+    const available=loose.filter(m=>m.visible&&!api.locked(m.userData.slot)&&m.userData.slot!==game.held)
+    if(!available.length)return
+    const distance=m=>m.position.distanceToSquared(point)
+    const nearest=available.reduce((a,b)=>distance(a)<distance(b)?a:b)
+    const chosen=distance(nearest)<(4*scale)**2?nearest:available[Math.floor(Math.random()*available.length)]
+    visit.wake(chosen.userData.slot)
+   }
+  })
+ }
  const ghostMaterials=new Map()
  function ghostPaint(color){
   if(!ghostMaterials.has(color)){
@@ -41,7 +71,6 @@ export function puzzle(build,api){
  compact.addEventListener('change',layoutGuide)
  let lastFit=0
  function fitZoom(){
-  const extent=Math.max(...loose.map(m=>Math.hypot(m.position.x,m.position.z)))+2
   return Math.min((camera.top-camera.bottom)*.68,(camera.right-camera.left)*.84)/(2*extent)
  }
  addEventListener('resize',()=>{
@@ -61,6 +90,10 @@ export function puzzle(build,api){
   api.refresh()
  }
  function clear(){
+  visit?.close()
+  visit=null
+  borrowed=null
+  friends.connect(null)
   stop?.()
   stop=null
   for(const m of [...loose,...targets])scene.remove(m)
@@ -85,7 +118,7 @@ export function puzzle(build,api){
   try{localStorage.removeItem('pitpit:active')}catch{}
   api.reset()
  }
- function start(data,layout){
+ function start(data,layout,room){
   if(!model)free={size,build:{board:build.board,past:build.past,future:build.future},choice:{...api.choice}}
   const old=size
   let slots
@@ -128,6 +161,8 @@ export function puzzle(build,api){
    targets.push(g)
    scene.add(g,m)
   }
+  extent=Math.max(...slots.map(s=>Math.hypot(s.x,s.z)))+2
+  watchCat(room)
   showMini=mini(pieces)
   showMini(Infinity)
   completed=pieces.every(found)
@@ -147,7 +182,10 @@ export function puzzle(build,api){
   const used=new Set(build.board.map(p=>p.id))
   const done=pieces.filter(found).length
   if(goal&&found(goal))goal=source=null
-  if(goal)source=loose.find(m=>!used.has(m.userData.slot)&&!api.locked(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
+  if(goal){
+   const candidates=loose.filter(m=>!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
+   source=candidates.find(m=>!guarded(m.userData.slot)&&!api.locked(m.userData.slot))||candidates.find(m=>guarded(m.userData.slot))
+  }
   const complete=done===pieces.length
   if(complete&&!completed){layer=-1;showMini(Infinity)}
   el('progress').textContent=model.name+' · %'+Math.floor(done*100/pieces.length)
@@ -164,8 +202,8 @@ export function puzzle(build,api){
    const p=pieces[id],g=targets[id]
    label(m,p)
    label(g,p)
-   m.visible=!used.has(id)&&id!==game.held&&!api.locked(id)
-   m.material=m===source?lit:paint(p.color)
+   m.visible=!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
+   m.material=m===source&&!guarded(id)?lit:paint(p.color)
    g.visible=!found(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
    g.material=p===goal?highlight:ghostPaint(p.color)
    g.renderOrder=p===goal?4:0
@@ -173,6 +211,7 @@ export function puzzle(build,api){
   el('hint').disabled=complete
   el('assist').hidden=!goal
   el('assist').textContent=goal&&game.held!=null&&same(pieces[game.held],goal)?'Hedefe tak':source?'Vurgulananı al':'Yerini düzelt'
+  if(guarded(source?.userData.slot))el('assist').textContent=notice
   if(complete&&!completed)stop=celebrate(pieces,api.refresh)
   if(!complete&&completed)stop?.()
   completed=complete
@@ -188,6 +227,7 @@ export function puzzle(build,api){
   if(!m||m.userData.slot==null||!m.visible)return
   unlock()
   const id=m.userData.slot
+  if(guarded(id)){warn();return}
   api.reset()
   game.held=id
   api.take(id)
@@ -211,6 +251,7 @@ export function puzzle(build,api){
   if(!goal)return
   step(levels.indexOf(goal.y))
   frame()
+  if(guarded(source?.userData.slot)){warn();return}
   api.tell(source?'Sarı parça ve hedef':'Yanlış parçayı taşı')
  }
  el('assist').onclick=()=>{
@@ -255,6 +296,7 @@ export function puzzle(build,api){
  el('models').onclick=()=>menu()
  const game={
   get active(){return !!model},get complete(){return !!model&&completed},held:null,
+  guarded,warn,locks:data=>visit?.locks(data),
   get loose(){return loose.filter(m=>m.visible)},
   pick,update,save,frame,start,exit,
   resume(){try{const name=localStorage.getItem('pitpit:active');if(name)menu(name)}catch{}}

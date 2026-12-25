@@ -93,7 +93,7 @@ table.rotation.x=-Math.PI/2
 renderer.shadowMap.autoUpdate=false
 const backdrop=room(table)
 let radius=0,style=0
-const friends=companions(scene,camera)
+export const friends=companions(scene,camera)
 export const petCat=friends.pet
 export const animateTable=friends.animate
 function layout(){

@@ -64,6 +64,7 @@ export async function join(code,profile,events){
    set('owner',uid).catch(()=>{})
   events.roster(people,owner)
  }
+ let reserved=null
  const room={
   uid,code,get seats(){return Object.values(seats)},get owner(){return owner},
   get connected(){return !closed&&!disconnected},
@@ -87,8 +88,34 @@ export async function join(code,profile,events){
   },
   react:value=>set(react,{...value,time:d.serverTimestamp()}),
   board:()=>get('board'),
+  async borrowPiece(slot,tag){
+   const id='p'+slot
+   if(reserved||locks[id]||owner!==uid||!room.connected)return
+   reserved=id
+   let acquired=false
+   try{
+    const tx=await d.runTransaction(path('locks/'+id),v=>v==null?uid:undefined,{applyLocally:false})
+    if(!tx.committed)return
+    acquired=true
+    if(!alone)await d.onDisconnect(path('locks/'+id)).remove()
+    if(await get('board/pieces/'+id)||owner!==uid)return
+    await set('locks/'+tag,uid)
+    acquired=false
+    if(!alone)await d.onDisconnect(path('locks/'+tag)).remove()
+   }finally{
+    if(acquired)await room.drop(id)
+    if(!locks[tag])reserved=null
+   }
+  },
+  async returnPiece(slot,tag){
+   const id='p'+slot
+   if(!room.connected||locks[tag]!==uid||locks[id]!==uid)return
+   await d.update(root,{['locks/'+tag]:null,['locks/'+id]:null})
+   reserved=null
+   if(!alone)await Promise.all([id,tag].map(k=>d.onDisconnect(path('locks/'+k)).cancel()))
+  },
   async take(id){
-   if(!room.connected)return false
+   if(!room.connected||id===reserved)return false
    const ref=path('locks/'+id)
    const tx=await d.runTransaction(ref,v=>!v||v===uid?uid:undefined,{applyLocally:false})
    if(!tx.committed)return false

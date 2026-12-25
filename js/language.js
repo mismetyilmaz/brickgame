@@ -147,6 +147,7 @@ Katman tamam|Layer complete
 Tamamlandı ✨|Complete ✨
 Model tamamlandı ✨|Model complete ✨
 Masadan parça al|Pick up a piece
+Önce kediyi sev|Pet the cat first
 Vurgulananı al|Pick highlighted piece
 Hedefe tak|Snap to target
 Yerini düzelt|Reposition

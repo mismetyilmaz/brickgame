@@ -1,4 +1,3 @@
-import {geometry} from './bricks.js'
 import {purr,sound} from './audio.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -138,21 +137,14 @@ function kitten(root){
  for(const x of [.3,.81,1.28])oval(tip,stripe,x,.019,.046,.176,.318,.32)
  oval(tip,cream,1.65,.09,-.05,.414,.3,.31)
  combine(tip);combine(root)
- // A separate play brick never enters the build, picking or network collections.
- const toy=group(root,2.92,0,1.64)
- toy.name='Cat toy'
- shadow(toy,2.15,1.3)
- const brick=add(toy,geometry(1),new T.MeshStandardMaterial({color:'#49bbb1',roughness:.34}),0,0,0)
- brick.scale.setScalar(.68)
- return (t,nuzzle,awake,reach,push,blink)=>{
+ return (t,nuzzle,awake,reach,blink)=>{
   eyes.visible=awake>.24&&blink<.92
   eyes.scale.y=Math.max(.04,awake*(1-blink))
   lids.visible=!eyes.visible
   paw.position.set(1.13*reach,.26*Math.sin(Math.PI*reach)+.09*reach,.25*reach)
   arm.scale.x=.48+.56*reach
   arm.position.set(1.28+.49*reach,.39+paw.position.y*.55,1.17+.14*reach)
-  toy.position.x=2.92+.26*push
-  toy.rotation.y=1.39-.19*push
+
   head.rotation.x=-.49+.39*awake
   head.rotation.y=-.22+.96*awake+.11*reach
   const breath=Math.sin(t*1.86+.22*Math.sin(t*.69))
@@ -251,11 +243,42 @@ export function companions(scene,camera){
  const smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b)
  const blinks=[2,6.7,10.3,14],taps=[3.4,9.2]
  const nap=()=>90+Math.random()*120
- let time=-nap(),settling=false,weight=1
+ let time=-nap(),settling=false,weight=1,play=null,held=null
+ const pawPoint=new T.Vector3()
+ function pose(push){
+  if(!held)return
+  const {mesh,w,d}=held
+  // Align the short edge to the paw without scaling the actual piece.
+  const s=cat.scale.x
+  mesh.position.set(2.54+.29*push+d/(2*s),0,1.37+(w-1)/(2*s))
+  cat.localToWorld(mesh.position)
+  mesh.rotation.y=angle+Math.PI/2-.08*push
+  mesh.updateMatrixWorld()
+ }
+ function borrow(mesh,w,d){
+  if(held){
+   held.mesh.position.copy(held.home)
+   held.mesh.rotation.y=held.angle
+   held.mesh.updateMatrixWorld()
+  }
+  held=mesh?{mesh,w,d,home:mesh.position.clone(),angle:mesh.rotation.y}:null
+  if(held){
+   time=0
+   settling=false
+   weight=1
+   pose(0)
+  }else if(time>=0)settling=true
+ }
+ function connect(handler){
+  borrow(null)
+  play=handler
+  settling=false;weight=1;time=-nap()
+ }
  function pet(ray){
   if(!ray.intersectObject(cat,true).some(hit=>hit.object.material===matte))return false
   const now=performance.now()
-  if(time>=0)settling=true
+  if(held)play.pet()
+  else if(time>=0)settling=true
   else if(time>-5)time=-nap()
   if(now-petTime>=1950){
    petTime=now
@@ -272,32 +295,39 @@ export function companions(scene,camera){
   const t=off?2:now/1000
   const u=(now-petTime)/1550
   const nuzzle=!off&&u>0&&u<1?Math.sin(Math.PI*u)**2*(.85+.15*Math.sin(13*u)):0
-  // Count only visible play time, so a hidden tab cannot skip the wake-up.
+  // Only count visible play time toward the next visit.
   const before=time
-  if(!off&&inView(cat)&&!document.querySelector('dialog[open]')){
+  if(settling||(!off&&play&&inView(cat)&&!document.querySelector('dialog[open]'))){
    if(settling){
     weight=Math.max(0,weight-dt*1.2)
-   }else time+=dt
+   }else if(held){
+    time+=dt
+    if(time>=15)time=2
+   }else if((time+=dt)>=0){
+    time=-nap()
+    play.wake(cat.localToWorld(pawPoint.set(2.54,0,1.37)),cat.scale.x)
+   }
   }
-  if(off||time>=18||weight===0){
+  if((off&&!held)||weight===0){
    if(time>=0||settling)time=-nap()
    settling=false
    weight=1
   }
   const fade=smooth(weight,0,1)
-  const awake=smooth(time,0,1.6)*(1-smooth(time,15.5,18))*fade
+  const awake=smooth(time,0,1.6)*fade
   const blink=awake?Math.max(...blinks.map(at=>1-smooth(Math.abs(time-at),0,.19))):0
   let reach=0,push=0
   for(const at of taps){
    const age=time-at
    reach+=smooth(age,-.89,.25)*(1-smooth(age,.36,1.25))
    push+=smooth(age,0,.36)*(1-smooth(age,.56,1.32))
-   if(before<at&&time>=at)sound('touch',{type:1})
+   if(!off&&held&&before<at&&time>=at)sound('touch',{type:1})
   }
-  breathe(t,nuzzle,awake,reach*fade,push*fade,blink)
+  pose(off?0:push*fade)
+  breathe(t,nuzzle,off&&held?1:awake,off?0:reach*fade,off?0:blink)
   steam(t)
   return true
  }
  animate(0,true)
- return {place,animate,pet}
+ return {place,animate,pet,connect,borrow}
 }

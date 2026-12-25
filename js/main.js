@@ -166,6 +166,10 @@ function cancel(next='select',message){
  sync(message)
 }
 function history(redo){
+ const next=(redo?build.future:build.past).at(-1)
+ if(game.active&&next&&(networked?game.guarded((next.before||next.after)?.id):next.some(p=>game.guarded(p.id)))){
+  game.warn();return
+ }
  if(build.travel(redo))cancel(mode,redo?'Yinelendi':'Geri alındı')
 }
 function rotate(){
@@ -236,6 +240,7 @@ function release(e,drag){
  if(shared?.busy){report('Hamle kaydediliyor…');return}
  if(!drag){
   const object=hit(e)
+  if(game.guarded(object?.userData.slot)){game.warn();return}
   if(!object&&petCat(ray))return
   if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);if(placing())carry(e);return}
  }
@@ -310,7 +315,7 @@ online=lobby({
   networked=true
   if(game.active)game.exit()
   build.board=[];build.past=[];build.future=[]
-  if(model)game.start(model,layout)
+  if(model)game.start(model,layout,room)
   else{setSize(14);fitBoard();cancel('place')}
   shared=share(build,room,model?.pieces,{
    tell:report,cancel:message=>cancel('place',message),
@@ -323,6 +328,7 @@ online=lobby({
  },
  board:v=>shared.receive(v),
  locks:v=>{
+  game.locks(v)
   locked=Object.fromEntries(Object.entries(v).filter(([,uid])=>uid!==apiUid))
   game.update()
  }
