@@ -1,7 +1,7 @@
 import {chat} from './chat.js'
 import {tr} from './language.js'
 import {join} from './network.js'
-import {library,scatter,roomLayout} from './models.js'
+import {library,scatter,roomLayout,readLayout} from './models.js'
 import {unlock} from './guide.js'
 import {peers} from './peers.js'
 import {atmosphere} from './scene.js'
@@ -45,7 +45,7 @@ export function lobby(api){
    playing=true
    document.body.classList.add('connected')
    atmosphere(v.env)
-   api.play(room,model,JSON.parse(v.layout))
+   api.play(room,model,readLayout(v.layout))
    api.locks(locks)
    if(state)api.board(state)
    remote=peers(room,api.held)

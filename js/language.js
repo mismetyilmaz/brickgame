@@ -142,6 +142,10 @@ Kazan|Boiler
 Zor|Hard
 Usta|Expert
 Efsane|Legendary
+Başyapıt|Masterpiece
+Lale değirmeni|Tulip windmill
+Nehir vapuru|River steamer
+Sakura tapınağı|Cherry blossom shrine
 İkiz kuleli köprü|Twin tower bridge
 Gizli kütüphane|Hidden library
 Yıldız gözlemevi|Star observatory

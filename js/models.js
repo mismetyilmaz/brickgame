@@ -49,19 +49,32 @@ export function scatter(pieces,boardSize=size){
    slots.push({x,z,rank:Math.hypot(x,z)+random()*3})
  }
  slots.sort((a,b)=>a.rank-b.rank)
+ // Once a slot fails for a footprint it cannot become available later.
+ const cursors=new Map()
  for(const {id,r,w,d} of order){
-  const slot=slots.find(({x,z})=>
+  const footprint=w+'x'+d
+  let i=cursors.get(footprint)||0
+  for(;i<slots.length;i++){
+   const {x,z}=slots[i]
+   if(
    (Math.abs(x)>boardSize/2+w/2+.45||Math.abs(z)>boardSize/2+d/2+.45)&&
-   result.every(q=>Math.abs(q.x-x)>(w+q.w)/2+.23||Math.abs(q.z-z)>(d+q.d)/2+.23))
+   result.every(q=>Math.abs(q.x-x)>(w+q.w)/2+.23||Math.abs(q.z-z)>(d+q.d)/2+.23))break
+  }
+  cursors.set(footprint,i+1)
+  const slot=slots[i]
   if(!slot)throw Error('Masada yer kalmadı')
   result[id]={x:slot.x,z:slot.z,w,d,r}
  }
  return result
 }
 export function roomLayout(slots){
+ if(slots.length>=1000)return JSON.stringify(slots.map(({x,z,r})=>[Math.round(x*100),Math.round(z*100),r]))
  return JSON.stringify(slots.map(({x,z,r})=>({x:Number(x.toFixed(2)),z:Number(z.toFixed(2)),r})))
 }
-const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi']
+export function readLayout(json){
+ return JSON.parse(json).map(s=>Array.isArray(s)?{x:s[0]/100,z:s[1]/100,r:s[2]}:s)
+}
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura']
 export async function library(){
  const files=new Set(defaults.map(n=>n+'.json'))
  const folder=new URL('../models/',import.meta.url)
