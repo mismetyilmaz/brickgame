@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128">
+<defs>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#ffbd73"/><stop offset="1" stop-color="#e98746"/></linearGradient>
+ <g id="stud"><path fill="#337965" d="M-7 0v5a7 3 0 0 0 14 0V0"/><ellipse rx="7" ry="3" fill="#a5d6af"/></g>
+ <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#e8a53a"/>
+</defs>
+<ellipse cx="127" cy="111" rx="102" ry="9" fill="#edd6b8" opacity=".65"/>
+<use href="#star" x="39" y="43"/><use href="#star" x="215" y="66"/><use href="#star" transform="translate(54 22) scale(.55)"/>
+<path d="M74 100Q65 54 112 41C165 26 209 53 209 88Q208 110 181 110H87Z" fill="url(#fur)"/>
+<path d="M131 37q4 24 10 18t1-19m8 1q8 28 14 20t-3-19m8 2q11 22 16 18t-6-13" fill="#cc6436"/>
+<path d="M194 79C203 105 172 105 142 101Q128 100 124 106" fill="none" stroke="#cf6a39" stroke-width="21" stroke-linecap="round"/>
+<path d="M195 76C204 102 172 102 142 98Q128 97 124 103" fill="none" stroke="#ffa95e" stroke-width="17" stroke-linecap="round"/>
+<path d="M195 76C204 102 172 102 142 98" fill="none" stroke="#cf6a39" stroke-width="17" stroke-dasharray="6 10"/>
+<ellipse cx="94" cy="104" rx="19" ry="9" fill="#fff0ce"/>
+<path fill="url(#fur)" d="M62 73L60 35Q60 28 68 31L89 43Q103 39 114 43L136 29Q143 26 142 36L137 71C151 120 45 117 62 73"/>
+<path fill="#ed876d" d="M67 59L66 39L82 48M120 47L136 36L133 58"/>
+<path fill="#cb6337" d="M89 43q4 20 8 0m1-1q5 27 9 0m1 0q3 20 8 2"/>
+<path fill="#fff0ce" d="M69 88Q79 65 100 75Q120 65 133 88Q103 115 69 88"/>
+<g fill="none" stroke="#623d30" stroke-linecap="round" stroke-width="3"><path d="M76 69q7 8 14 0m20 0q7 8 14 0"/><path d="M93 81q4 5 7 0q4 5 8 0" stroke-width="2"/></g>
+<path d="M96 76h8l-4 5" fill="#8f503d"/>
+<g fill="#f38a6a"><ellipse cx="73" cy="76" rx="6" ry="3"/><ellipse cx="127" cy="76" rx="6" ry="3"/></g>
+<g transform="translate(27 77)"><path fill="#4e9980" d="M0 9l33 10v22L0 31z"/><path fill="#32735e" d="M33 19l32-10v22L33 41z"/><path fill="#82c3a0" d="M0 9L32-1l33 10-32 10z"/><use href="#stud" x="32" y="-1"/><use href="#stud" x="17" y="4"/><use href="#stud" x="48" y="4"/><use href="#stud" x="33" y="9"/></g>
+<path d="M165 26h10l-10 10h10m9-26h13l-13 13h13" stroke="#7b9483" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

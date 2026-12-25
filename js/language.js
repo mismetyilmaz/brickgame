@@ -25,6 +25,11 @@ R ile döndür. Sağ tuşla veya boş masada tek parmakla kamerayı çevir. Yakl
 Modeller bölümünde parçaları masadan al. İpucu sana sıradaki parçayı ve yerini gösterir.|In Models, pick up pieces from the table. Hint highlights the next piece and its destination.
 Pıt Pıt · Atölye|Pıt Pıt · Workshop
 Tek başına veya en fazla dört kişiyle oyna.|Build solo or with up to four players.
+Tuğla Atölyesi|Brick Workshop
+Birlikte oyna|Play together
+Bir odada en fazla 4 kişi oynayabilir.|Up to 4 players per room.
+Geri dön|Go back
+Odaya katıl|Join room
 Takma ad|Nickname
 Oyuncu rengi|Player color
 Tek başına oyna|Play solo

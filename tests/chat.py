@@ -11,6 +11,7 @@ with sync_playwright() as pw:
   p.route('**/firebase-config.js',lambda route:route.fulfill(content_type='text/javascript',body="""export const firebaseConfig={apiKey:'demo',projectId:'demo-pitpit',databaseURL:'https://demo-pitpit-default-rtdb.firebaseio.com',appId:'demo',emulator:true}"""))
   p.goto('http://localhost:8080/'+('?room='+code if code else ''))
   p.evaluate("""async()=>{const {renderer}=await import("./js/scene.js");renderer.setPixelRatio(.35);renderer.shadowMap.enabled=false}""")
+  if not code:p.click('#together')
   p.fill('#nick',name)
   return p
  def click(p,id):p.locator('#'+id).evaluate('b=>b.click()')

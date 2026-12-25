@@ -224,3 +224,39 @@ dialog[open]{animation:rise .2s ease-out}
 #putBack:active{background:#f8d9c7}
 body.puzzle:has(#putBack:not([hidden])) #guideBox:not(.fold){bottom:calc(max(8px,env(safe-area-inset-bottom)) + 116px);max-height:calc(100dvh - 145px - env(safe-area-inset-bottom))}
 .photo #putBack{display:none}
+
+/* Workshop entrance */
+#lobby{outline:none;width:min(382px,calc(100vw - 28px));padding:16px 26px 26px;border-radius:28px;max-height:92dvh;box-shadow:0 18px 60px #42251040}
+#lobby::backdrop{background:#402b205e;backdrop-filter:blur(6px)}
+#lobby [hidden],#netStatus:empty{display:none}
+.entryTop{display:flex;align-items:center;margin:-6px -10px 0}
+#lobby .entryTop button{margin:0;background:transparent;font-size:13px;color:#705d50}
+#lobby .entryTop button:hover{background:#f5eadc}
+#quickLang{margin-left:auto!important}
+#welcome,#multiplayer{text-align:center}
+#welcome img{display:block;width:220px;max-width:80%;height:auto;margin:-17px auto 0;pointer-events:none}
+#welcome h1,#multiplayer h2{margin:0;font:900 42px/1.1 system-ui;letter-spacing:-2px;color:#493329}
+#multiplayer h2{font-size:25px;letter-spacing:-.8px}
+#entry p{color:#816957;margin:5px 0 21px;font-size:14px;font-weight:500}
+#welcome p{font-weight:700;letter-spacing:.35px}
+#lobby .launch:not([hidden]){display:flex;width:100%;justify-content:center;align-items:center;gap:10px;min-height:52px;margin:10px 0 0;font-size:16px;font-weight:700;border-radius:16px}
+#lobby .launch:not(#together){background:#336e5c;color:#fffdf6;box-shadow:0 3px 0 #245342}
+#lobby #together{margin-top:14px;background:#f2e7d7;color:#594235}
+#entry svg{stroke-width:1.9}
+.roomModes{display:flex;padding:4px;border-radius:16px;background:#f1e6d5}
+#lobby .roomModes button{margin:0;flex:1;background:transparent;padding:0 4px;border-radius:13px}
+#lobby .roomModes [aria-pressed=true]{color:#265e4d;background:#fffdf7;box-shadow:0 2px 5px #62422720}
+#lobby #multiplayer label{font-size:13px;margin:16px 0 6px}
+#multiplayer input{height:48px;font-size:16px;background:#fffefa;color:#493329;border-color:#dfcfba}
+#lobby #avatar{width:48px;padding:5px;cursor:pointer}
+#avatar::-webkit-color-swatch-wrapper{padding:0}
+#avatar::-webkit-color-swatch{border:0;border-radius:10px}
+#lobby #multiplayer .launch{margin-top:22px}
+#entry :focus-visible{outline:3px solid #cc8548;outline-offset:2px}
+@media(max-height:520px){
+ #welcome img{display:none}
+ #welcome h1{font-size:30px}
+ #entry p{margin-bottom:10px}
+ #lobby{padding:10px 20px 17px}
+ #lobby .launch{min-height:44px}
+}

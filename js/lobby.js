@@ -100,18 +100,41 @@ export function lobby(api){
   }finally{incoming=false}
  }
  function open(){
-  if(!modal.open)modal.showModal()
+  if(!modal.open){modal.showModal();modal.focus()}
  }
- el('online').onclick=open
+ let joining=false
+ function chooseMode(guest){
+  if(incoming)return
+  joining=guest
+  el('hostMode').setAttribute('aria-pressed',!guest)
+  el('guestMode').setAttribute('aria-pressed',guest)
+  el('codeField').hidden=el('joinRoom').hidden=!guest
+  el('createRoom').hidden=guest
+  error('')
+ }
+ function entry(online,guest=false){
+  if(incoming)return
+  el('welcome').hidden=online
+  el('multiplayer').hidden=el('backEntry').hidden=!online
+  chooseMode(guest)
+  if(modal.open)el(online?'nick':'together').focus()
+ }
+ el('online').onclick=()=>{if(!room)entry(true);open()}
+ el('together').onclick=()=>entry(true)
+ el('backEntry').onclick=()=>entry(false)
+ el('hostMode').onclick=()=>chooseMode(false)
+ el('guestMode').onclick=()=>chooseMode(true)
+ el('multiplayer').onsubmit=e=>{e.preventDefault();enter(!joining)}
  el('solo').onclick=()=>{
   if(incoming)return
   localStorage.setItem('pitpit:solo','1')
   modal.close()
  }
  el('returnGame').onclick=()=>modal.close()
- modal.oncancel=e=>{if(incoming||room&&!playing)e.preventDefault()}
- el('createRoom').onclick=()=>enter(true)
- el('joinRoom').onclick=()=>enter(false)
+ modal.oncancel=e=>{
+  if(incoming||room&&!playing)e.preventDefault()
+  else if(!room&&el('welcome').hidden){e.preventDefault();entry(false)}
+ }
  el('copyLink').onclick=async()=>{
   url.searchParams.set('room',room.code)
   try{await navigator.clipboard.writeText(url.href);error('Davet bağlantısı kopyalandı.')}
@@ -134,6 +157,7 @@ export function lobby(api){
   if(profile){el('nick').value=profile.name;el('avatar').value=profile.color}
   const code=sessionStorage.getItem(storage),invite=url.searchParams.get('room')
   el('code').value=invite||code||''
+  if(invite||code)entry(true,true)
   if(invite||code||!profile&&!localStorage.getItem('pitpit:solo'))open()
   if(code&&(!invite||invite===code))enter(false)
  }catch{open()}

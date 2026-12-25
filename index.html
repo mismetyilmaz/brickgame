@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=75">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/language.js":"./js/language.js?v=74","./js/models.js":"./js/models.js?v=74","./js/lobby.js":"./js/lobby.js?v=74","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/language.js":"./js/language.js?v=75","./js/models.js":"./js/models.js?v=75","./js/lobby.js":"./js/lobby.js?v=75","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -34,14 +34,26 @@
 <p>Modeller bölümünde parçaları masadan al. İpucu sana sıradaki parçayı ve yerini gösterir.</p>
 <button id="begin">Başlayalım</button>
 </dialog>
-<dialog id="lobby">
+<dialog id="lobby" aria-label="Pıt Pıt">
 <div id="entry">
-<div class="row"><strong>Pıt Pıt · Atölye</strong><button id="quickLang">English</button></div>
-<p>Tek başına veya en fazla dört kişiyle oyna.</p>
-<div class="row"><input id="nick" maxlength="20" placeholder="Takma ad" aria-label="Takma ad"><input type="color" id="avatar" value="#e37152" aria-label="Oyuncu rengi"></div>
-<button id="solo">Tek başına oyna</button>
-<button id="createRoom">Oda kur</button>
-<div class="row"><input id="code" aria-label="Oda kodu" placeholder="6 haneli kod" maxlength="6" inputmode="numeric"><button id="joinRoom">Katıl</button></div>
+<div class="entryTop"><button id="backEntry" hidden aria-label="Geri dön"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="quickLang">English</button></div>
+<div id="welcome">
+<img src="./assets/welcome.svg" alt="" width="220" height="110">
+<h1>Pıt Pıt</h1>
+<p>Tuğla Atölyesi</p>
+<button id="solo" class="launch"><svg viewBox="0 0 24 24"><path d="M7 4.8Q7 3 9 4l11 7q1.5 1 0 2L9 20q-2 1-2-1Z" fill="currentColor" stroke="none"/></svg>Tek başına oyna</button>
+<button id="together" class="launch"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Birlikte oyna</button>
+</div>
+<form id="multiplayer" hidden>
+<h2>Birlikte oyna</h2>
+<p>Bir odada en fazla 4 kişi oynayabilir.</p>
+<div class="roomModes"><button type="button" id="hostMode" aria-pressed="true">Oda kur</button><button type="button" id="guestMode" aria-pressed="false">Odaya katıl</button></div>
+<label for="nick">Takma ad</label>
+<div class="row"><input id="nick" maxlength="20" placeholder="Takma ad" autocomplete="nickname"><input type="color" id="avatar" value="#e37152" aria-label="Oyuncu rengi" title="Oyuncu rengi"></div>
+<div id="codeField" hidden><label for="code">Oda kodu</label><input id="code" placeholder="6 haneli kod" maxlength="6" inputmode="numeric"></div>
+<button id="createRoom" class="launch">Oda kur</button>
+<button id="joinRoom" class="launch" hidden>Odaya katıl</button>
+</form>
 </div>
 <div id="room" hidden>
 <div class="row"><strong id="roomId"></strong><button id="copyLink">Davet linki</button></div>
@@ -109,7 +121,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=74').catch(error=>{
+import('./js/main.js?v=75').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })
