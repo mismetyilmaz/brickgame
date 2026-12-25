@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=88">
+<link rel="stylesheet" href="./style.css?v=92">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=88","./js/language.js":"./js/language.js?v=89","./js/models.js":"./js/models.js?v=89","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=88","./js/language.js":"./js/language.js?v=89","./js/models.js":"./js/models.js?v=89","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -93,7 +93,7 @@
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect x="3" y="12" width="30" height="21" rx="5" fill="#b65034"/><path d="M8 13V6h7v7m6 0V6h7v7" stroke="#eb7954" stroke-width="3" fill="#eb7954"/><rect x="3" y="10" width="30" height="19" rx="5" fill="#f08056"/><path d="M12 18v2m12-2v2m-9 2q3 4 6 0" stroke="#673927" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Pıt Pıt</div>
 <div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button></div></header>
 <nav id="tools" aria-label="Yapı araçları">
-<div id="heldCard" hidden><canvas width="160" height="130" aria-hidden="true"></canvas><span></span><b></b></div>
+<div id="heldCard" hidden role="status"><canvas width="288" height="288" aria-hidden="true"></canvas><span></span><b></b></div>
 </nav>
 <div id="tips" hidden>Tak aracında tıkla veya sürükle. Telefonda konuma iki kez dokun ya da seçtiğin parçayı tahtada sürükle. Taşı ile önce parçayı, sonra hedefi seç. Elindeki parçayı sağ tık, R veya ⇧ + tekerlek ile döndür. Esc ile iptal et.<br><br>Kamera için sağ tuşla veya tahta dışında tek parmakla sürükle. Orta tuş, WASD veya iki parmakla kaydır. Tekerlekle ya da kıstırarak yakınlaştır. Ctrl+Z geri alır, Ctrl+Y yineler.</div>
 <div id="loading">Atölye hazırlanıyor…</div>
@@ -140,7 +140,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=88').catch(error=>{
+import('./js/main.js?v=92').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

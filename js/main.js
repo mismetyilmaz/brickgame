@@ -41,6 +41,7 @@ scene.add(heldMesh)
 const putBack=document.getElementById('putBack')
 const heldCard=document.getElementById('heldCard')
 let lastIcon='',freePick=false
+const lastView=new T.Quaternion()
 function showSelection(){
  const active=!!moving||game.held!=null||freePick&&!game.active&&mode==='place'
  if(putBack.hidden===active)putBack.hidden=!active
@@ -49,10 +50,13 @@ function showSelection(){
  if(!active){lastIcon='';return}
  const p=moving||choice,r=moving?moveAngle:p.r
  const key=[compact,p.type,p.color,r,prefs.symbols].join('/')
+ if(compact&&(lastIcon!==key||1-Math.abs(lastView.dot(camera.quaternion))>1e-9)){
+  drawHeld(heldCard.querySelector('canvas'),p,r)
+  lastView.copy(camera.quaternion)
+ }
  if(lastIcon===key)return
  lastIcon=key
  if(compact){
-  drawHeld(heldCard.querySelector('canvas'),p,r)
   heldCard.querySelector('span').textContent=game.describe(p)
   heldCard.querySelector('b').textContent=r*90+'°'
  }else putBack.firstElementChild.innerHTML=thumbnail({...p,r})

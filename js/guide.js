@@ -72,21 +72,30 @@ export function celebrate(pieces,refresh){
  return stop
 }
 
-// Reuse the guide's WebGL context and copy the piece before restoring the guide.
+// Render just the held brick when the viewing direction changes, without
+// redrawing the entire model in the layer guide.
+let held
 export function drawHeld(canvas,p,r){
- const world=new T.Scene(),light=new T.DirectionalLight(0xfff5df,2.2)
- light.position.set(4,9,5)
- const brick=new T.Mesh(geometry(p.type),paint(p.color))
+ if(!held){
+  const surface=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  surface.setSize(288,288,false)
+  const world=new T.Scene(),light=new T.DirectionalLight(0xfff5df,2.2)
+  light.position.set(4,9,5)
+  const brick=new T.Mesh(geometry(p.type),paint(p.color))
+  world.add(brick,light,new T.HemisphereLight(0xffffff,0xffd0bd,1.8))
+  held={surface,world,brick,view:new T.OrthographicCamera(-1,1,1,-1,.1,50)}
+ }
+ const {surface,world,brick,view}=held
+ brick.geometry=geometry(p.type)
+ brick.material=paint(p.color)
  brick.rotation.y=r*Math.PI/2
- world.add(brick,light,new T.HemisphereLight(0xffffff,0xffd0bd,1.8))
  const box=new T.Box3().setFromObject(brick)
- const h=box.getBoundingSphere(new T.Sphere()).radius*.96
- const view=new T.OrthographicCamera(-h*16/13,h*16/13,h,-h,.1,100)
- view.position.set(16,21,28)
- view.lookAt(box.getCenter(new T.Vector3()))
- renderer.render(world,view)
- const ctx=canvas.getContext('2d')
- ctx.clearRect(0,0,canvas.width,canvas.height)
- ctx.drawImage(renderer.domElement,0,0,canvas.width,canvas.height)
- redraw()
+ const center=box.getCenter(new T.Vector3())
+ view.quaternion.copy(camera.quaternion)
+ view.position.set(0,0,16).applyQuaternion(view.quaternion).add(center)
+ view.updateMatrixWorld()
+ const span=box.applyMatrix4(view.matrixWorldInverse).getSize(new T.Vector3())
+ view.zoom=1.84/Math.max(span.x,span.y)
+ view.updateProjectionMatrix()
+ surface.render(world,view)
 }
