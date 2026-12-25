@@ -359,12 +359,13 @@ if(!build.board.length)preview()
 online=lobby({
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
- play(room,model,layout){
+ snapshot:()=>({model:game.model,board:build.board,size,env:prefs.env}),
+ play(room,model,layout,freeSize){
   networked=true
-  if(game.active)game.exit()
+  if(game.active)game.exit(true)
   build.board=[];build.past=[];build.future=[]
   if(model)game.start(model,layout,room)
-  else{setSize(14);fitBoard();cancel('place')}
+  else{setSize(freeSize);fitBoard();cancel('place')}
   shared=share(build,room,model?.pieces,{
    tell:report,cancel:message=>cancel('place',message),
    refresh(){

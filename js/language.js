@@ -34,6 +34,10 @@ Takma ad|Nickname
 Oyuncu rengi|Player color
 Tek başına oyna|Play solo
 Oda kur|Create room
+Bu yapıyla oda kur|Host this build
+Yeni oda kur|Create a fresh room
+Tek kişilik kaydın ayrı kalır.|Your solo save stays separate.
+Oda açılamadı. Tek kişilik kaydın korundu.|Room creation failed. Your solo save is safe.
 6 haneli kod|6-digit code
 Oda kodu|Room code
 Katıl|Join

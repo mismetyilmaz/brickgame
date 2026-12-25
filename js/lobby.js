@@ -1,3 +1,5 @@
+import {roomPieces} from './shared.js'
+import {sizes} from './rules.js'
 import {chat} from './chat.js'
 import {tr} from './language.js'
 import {join} from './network.js'
@@ -10,6 +12,7 @@ export function lobby(api){
  const modal=el('lobby'),url=new URL(location.href)
  let room,models=[],playing=false,remote,state,signals={},locks={},incoming=false
  const settings={file:'free',env:0}
+ let inGame=false,showInvite=false
  const storage='pitpit:room'
  const error=message=>{
   el('netStatus').textContent=message
@@ -45,7 +48,8 @@ export function lobby(api){
    playing=true
    document.body.classList.add('connected')
    atmosphere(v.env)
-   api.play(room,model,readLayout(v.layout))
+   const freeSize=model?14:JSON.parse(v.layout)?.size
+   api.play(room,model,model?readLayout(v.layout):[],sizes.includes(freeSize)?freeSize:14)
    api.locks(locks)
    if(state)api.board(state)
    remote=peers(room,api.held)
@@ -53,10 +57,11 @@ export function lobby(api){
    chat(room,remote.pin)
    el('waiting').hidden=true
    el('returnGame').hidden=false
-   modal.close()
+   if(!showInvite)modal.close()
+   showInvite=false
   }catch(e){error('Oyun açılamadı. '+e.message)}
  }
- async function enter(create){
+ async function enter(create,carry=false){
   if(incoming||room)return
   const code=create?'':el('code').value.trim()
   const name=el('nick').value.trim(),color=el('avatar').value
@@ -66,19 +71,27 @@ export function lobby(api){
   incoming=true
   error('Bağlanılıyor…')
   try{
+   let transfer
+   if(carry){
+    const {model,board,size,env}=api.snapshot()
+    transfer={file:model?.file||'free',env,pieces:roomPieces(board,model),
+     layout:model?roomLayout(scatter(model.pieces,model.size)):JSON.stringify({size})}
+    models=model?[model]:[]
+   }
    room=await join(code,{name,color},{
     error,roster,settings:configure,start,
     board:v=>{state=v;if(playing)api.board(v)},
     locks:v=>{locks=v;if(playing)api.locks(v)},
     signals:v=>{signals=v;remote?.signals(v)},
     reactions:v=>remote?.reactions(v)
-   })
+   },transfer)
+   showInvite=carry
    sessionStorage.setItem(storage,room.code)
    localStorage.setItem('pitpit:profile',JSON.stringify({name,color}))
    el('entry').hidden=true
    el('room').hidden=false
    el('roomId').textContent='Oda '+room.code
-   try{models=await library()}catch{error('Model listesi yüklenemedi.')}
+   if(!carry)try{models=await library()}catch{error('Model listesi yüklenemedi.')}
    for(const m of models)el('roomModel').add(new Option(m.name,m.file))
    room.listen()
    error('')
@@ -110,6 +123,12 @@ export function lobby(api){
   el('guestMode').setAttribute('aria-pressed',guest)
   el('codeField').hidden=el('joinRoom').hidden=!guest
   el('createRoom').hidden=guest
+  const {model,board}=api.snapshot()
+  const offer=inGame&&!guest&&(!!model||board.length>0)
+  el('carryChoice').hidden=!offer
+  el('createRoom').classList.toggle('secondary',offer)
+  el('createRoom').textContent=offer?'Yeni oda kur':'Oda kur'
+  if(offer)el('carrySummary').textContent=(model?.name||'Serbest mod')+' · '+board.length+' parça'
   error('')
  }
  function entry(online,guest=false){
@@ -119,11 +138,22 @@ export function lobby(api){
   chooseMode(guest)
   if(modal.open)el(online?'nick':'together').focus()
  }
- el('online').onclick=()=>{if(!room)entry(true);open()}
+ const outside=e=>{
+  const b=modal.getBoundingClientRect()
+  return e.target===modal&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)
+ }
+ let backdrop=false
+ modal.onpointerdown=e=>{backdrop=outside(e)}
+ modal.onclick=e=>{
+  if(backdrop&&outside(e)&&!incoming&&(playing||inGame&&!room))modal.close()
+  backdrop=false
+ }
+ el('online').onclick=()=>{inGame=true;if(!room)entry(true);open()}
  el('together').onclick=()=>entry(true)
- el('backEntry').onclick=()=>entry(false)
+ el('backEntry').onclick=()=>{if(!incoming){if(inGame)modal.close();else entry(false)}}
  el('hostMode').onclick=()=>chooseMode(false)
  el('guestMode').onclick=()=>chooseMode(true)
+ el('carryRoom').onclick=()=>enter(true,true)
  el('multiplayer').onsubmit=e=>{e.preventDefault();enter(!joining)}
  el('solo').onclick=()=>{
   if(incoming)return
@@ -133,7 +163,7 @@ export function lobby(api){
  el('returnGame').onclick=()=>modal.close()
  modal.oncancel=e=>{
   if(incoming||room&&!playing)e.preventDefault()
-  else if(!room&&el('welcome').hidden){e.preventDefault();entry(false)}
+  else if(!room&&!inGame&&el('welcome').hidden){e.preventDefault();entry(false)}
  }
  el('copyLink').onclick=async()=>{
   url.searchParams.set('room',room.code)

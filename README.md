@@ -18,6 +18,7 @@ python -m http.server 8080
 - **Birlikte oyna** ekranında **Oda kur** veya **Odaya katıl** seçeneğini kullanın. Takma adınızı ve renginizi seçin. Davet bağlantısı oda kodunu otomatik doldurur.
 - Model modunda kedi yakındaki boş bir parçayı, yakınında yoksa uzaktaki bir parçayı yanına alır. Herhangi bir oyuncu kediyi sevince kedi uyur ve parça masadaki eski yerine döner. Serbest modda kedi yapınıza dokunmaz. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
 - **Modeller** ile 24 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- Tek başınıza oynarken **Birlikte → Bu yapıyla oda kur** ile takılı parçaları, model veya serbest tahta boyutunu ve ortamı yeni bir odaya kopyalayın. Oyun doğrudan başlar. Davet bağlantısını veya kodu paylaşın. Tek kişilik kaydınız aynı kalır. Oyun sırasında pencerenin dışına dokunarak oyuna dönebilirsiniz.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
 - **Oda sohbeti** için oyun başladıktan sonra üstteki konuşma balonunu açın. Enter veya gönder düğmesiyle en fazla 240 karakterlik mesaj gönderin. Pencere kapalıyken diğer oyuncuların yeni mesajları simgede sayılır. Konum iğnesine basıp masada bir noktayı seçerek orayı işaretleyin. Esc sohbeti kapatır.
 - **Ayarlar** menüsünde dili, ışığı, kamerayı, grafikleri, titreşimi, sembolleri ve hareketi değiştirin. Odada ışığı oda sahibi belirler. Ses için önce sayfaya dokunun. Yağmur, şömine ve lo-fi başlangıçta kapalıdır. Yağmur açıldığında `assets/sounds/rain.mp3` yüklenir. Diğer sesler Web Audio API ile üretilir. Titreşim cihaz ve tarayıcı desteğine bağlıdır.
@@ -66,6 +67,8 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
+
+1.000 ve üzeri numaralı model parçaları için 8.2 sürümündeki dört basamaklı parça numarası kuralı gerekir. GitHub Pages bu kuralı Firebase’e otomatik yüklemez.
 Realtime Database → Rules ekranına [database.rules.json](database.rules.json) içeriğinin tamamını yapıştırıp Publish seçin. Bu işlem o veritabanının mevcut kurallarını değiştirir. Başka uygulamalarla ortak veritabanı kullanıyorsanız önce kuralları birleştirin. Herkese açık okuma ve yazma vermeyin.
 
 **Sohbet güncellemesi** için daha önce yüklediğiniz kuralları da güncelleyin. GitHub Pages yayını Firebase kurallarını değiştirmez. Oda üyeleri, sonradan katılanlar dahil, oda açıkken mesaj geçmişine erişebilir. Arayüz son 50 mesajı gösterir. Daha eski mesajlar oda silinene kadar veritabanında kalır. Özel bilgi paylaşmayın.

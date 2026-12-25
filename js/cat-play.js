@@ -19,7 +19,7 @@ export function catPlay(room,change){
  }
  function locks(data){
   if(!room||finished)return
-  const tag=Object.keys(data).find(k=>/^pCat_\d{1,3}_\d+$/.test(k)&&data[k]===room.owner&&data['p'+k.split('_')[1]]===data[k])
+  const tag=Object.keys(data).find(k=>/^pCat_\d{1,4}_\d+$/.test(k)&&data[k]===room.owner&&data['p'+k.split('_')[1]]===data[k])
   show(tag?{tag,id:Number(tag.split('_')[1])}:null)
   if(tag&&room.uid===room.owner&&data['pPet_'+tag])pet()
   for(const k of Object.keys(data)){

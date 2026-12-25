@@ -7,6 +7,9 @@ function wire(p){
  const {type,color,r,x,y,z,stamp}=p
  return {id:key(p.id),type,color,r,x,y,z,stamp}
 }
+export function roomPieces(board,model){
+ return board.map((p,i)=>wire({...p,id:model?p.id:'solo'+i,stamp:random()}))
+}
 export function share(build,room,targets,api){
  let state={rev:0},pending=false,held=null
  const original=Build.prototype.edit

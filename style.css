@@ -319,3 +319,6 @@ body.modelTools #info.notice{
 @media(max-height:520px) and (max-width:510px){
  body.modelTools #tools{--toolsTop:calc(max(5px,env(safe-area-inset-top)) + 54px);width:95vw;left:0;right:0;margin-inline:auto}
 }
+#carryChoice small{display:block;margin-top:5px;color:#765d49}
+#carryChoice #carrySummary{margin-top:12px;color:#316757;font-weight:700}
+#lobby #multiplayer #createRoom.secondary{margin-top:12px;background:#f2e7d7;color:#594235;box-shadow:none}

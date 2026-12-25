@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=81">
+<link rel="stylesheet" href="./style.css?v=82">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=80","./js/language.js":"./js/language.js?v=80","./js/models.js":"./js/models.js?v=79","./js/lobby.js":"./js/lobby.js?v=79","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=82","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=82","./js/models.js":"./js/models.js?v=79","./js/lobby.js":"./js/lobby.js?v=82","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -52,6 +52,11 @@
 <label for="nick">Takma ad</label>
 <div class="row"><input id="nick" maxlength="20" placeholder="Takma ad" autocomplete="nickname"><input type="color" id="avatar" value="#e37152" aria-label="Oyuncu rengi" title="Oyuncu rengi"></div>
 <div id="codeField" hidden><label for="code">Oda kodu</label><input id="code" placeholder="6 haneli kod" maxlength="6" inputmode="numeric"></div>
+<div id="carryChoice" hidden>
+<button type="button" id="carryRoom" class="launch">Bu yapıyla oda kur</button>
+<small id="carrySummary"></small>
+<small>Tek kişilik kaydın ayrı kalır.</small>
+</div>
 <button id="createRoom" class="launch">Oda kur</button>
 <button id="joinRoom" class="launch" hidden>Odaya katıl</button>
 </form>
@@ -124,7 +129,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=80').catch(error=>{
+import('./js/main.js?v=82').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

@@ -15,7 +15,7 @@ async function connect(){
  const uid=(a.currentUser||(await auth.signInAnonymously(a)).user).uid
  return {uid,d,db}
 }
-export async function join(code,profile,events){
+export async function join(code,profile,events,transfer){
  sdk??=connect().catch(e=>{sdk=null;throw e})
  const {uid,d,db}=await sdk
  const create=!code
@@ -29,7 +29,29 @@ export async function join(code,profile,events){
  let seat='a',closed=false,disconnected=false,alone=false,owner,seats={},locks={},queue=Promise.resolve()
  const self={...profile,uid,ready:false}
  if(create){
-  await d.set(root,{owner:uid,seats:{a:self},settings:{file:'free',env:0},board:{rev:0}})
+  const settings=transfer?{file:transfer.file,env:transfer.env}:{file:'free',env:0}
+  self.ready=!!transfer
+  await d.set(root,{owner:uid,seats:{a:self},settings,board:{rev:0}})
+  if(transfer){
+   // Keep the code private until the complete starting position is committed.
+   try{
+    await d.onDisconnect(root).remove()
+    await set('start',{...settings,layout:transfer.layout})
+    if(transfer.pieces.length){
+     const locks={},changes={'board/rev':1}
+     for(const p of transfer.pieces){
+      locks[p.id]=uid
+      changes['board/pieces/'+p.id]=p
+      changes['locks/'+p.id]=null
+     }
+     await d.update(path('locks'),locks)
+     await d.update(root,changes)
+    }
+   }catch(e){
+    await d.remove(root).then(()=>d.onDisconnect(root).cancel()).catch(()=>{})
+    throw Error('Oda açılamadı. Tek kişilik kaydın korundu.')
+   }
+  }
  }else{
   const all=await get('seats')
   if(!all)throw Error('Oda bulunamadı veya kapandı.')

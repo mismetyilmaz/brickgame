@@ -113,7 +113,7 @@ export function puzzle(build,api){
   firstMissing=undefined
   game.held=null
  }
- function exit(){
+ function exit(keepSave=false){
   clear()
   modelParts()
   model=null
@@ -124,7 +124,7 @@ export function puzzle(build,api){
   Object.assign(build,free.build)
   Object.assign(api.choice,free.choice)
   fitBoard()
-  try{localStorage.removeItem('pitpit:active')}catch{}
+  if(!keepSave)try{localStorage.removeItem('pitpit:active')}catch{}
   api.reset()
  }
  function start(data,layout,room){
@@ -313,7 +313,7 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
-  get active(){return !!model},get complete(){return !!model&&completed},held:null,
+  get model(){return model},get active(){return !!model},get complete(){return !!model&&completed},held:null,
   describe,guarded,warn,locks:data=>visit?.locks(data),
   get loose(){return loose.filter(m=>m.visible)},
   pick,update,save,frame,start,exit,
