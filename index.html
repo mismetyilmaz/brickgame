@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./style.css?v=76">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/language.js":"./js/language.js?v=75","./js/models.js":"./js/models.js?v=75","./js/lobby.js":"./js/lobby.js?v=75","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/puzzle.js":"./js/puzzle.js?v=77","./js/language.js":"./js/language.js?v=75","./js/models.js":"./js/models.js?v=75","./js/lobby.js":"./js/lobby.js?v=75","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -104,7 +104,7 @@
 <div id="guideContent">
 <canvas id="mini" aria-label="Döndürülebilir hedef model"></canvas>
 <div class="row"><button id="prev" aria-label="Önceki kat">‹</button><span id="step"></span><button id="next" aria-label="Sonraki kat">›</button></div>
-<div id="detail"></div><label><input type="checkbox" id="ghostModel"> Hayalet model</label>
+<div id="detail"></div><label><input type="checkbox" id="ghostModel" checked> Hayalet model</label>
 </div>
 <div id="instruction"></div>
 <div class="row"><button id="hint">İpucu</button><button id="all">Tüm masa</button></div>

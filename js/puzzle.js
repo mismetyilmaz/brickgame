@@ -10,7 +10,7 @@ import {check,matches,same,scatter,library} from './models.js'
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
- let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,levels=[],showMini,goal,source,completed=false,stop
+ let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,firstMissing,levels=[],showMini,goal,source,completed=false,stop
  let visit,borrowed=null,extent
  const notice='Önce kediyi sev'
  const guarded=id=>id!=null&&id===borrowed
@@ -102,6 +102,7 @@ export function puzzle(build,api){
   completed=false
   goal=source=null
   layer=-1
+  firstMissing=undefined
   game.held=null
  }
  function exit(){
@@ -164,7 +165,7 @@ export function puzzle(build,api){
   extent=Math.max(...slots.map(s=>Math.hypot(s.x,s.z)))+2
   watchCat(room)
   showMini=mini(pieces)
-  showMini(Infinity)
+  el('ghostModel').checked=true
   completed=pieces.every(found)
   frame()
   api.reset()
@@ -180,22 +181,30 @@ export function puzzle(build,api){
  function update(){
   if(!model)return
   const used=new Set(build.board.map(p=>p.id))
-  const done=pieces.filter(found).length
-  if(goal&&found(goal))goal=source=null
+  const missing=new Set(pieces.filter(p=>!found(p)))
+  const done=pieces.length-missing.size
+  const heights=new Set(Array.from(missing,p=>p.y))
+  const nextLayer=levels.findIndex(y=>heights.has(y))
+  // Keep manual browsing until a layer is completed or reopened.
+  if(firstMissing!==nextLayer){
+   firstMissing=layer=nextLayer
+   showMini(layer<0?Infinity:levels[layer])
+   if(goal&&goal.y!==levels[layer])goal=source=null
+  }
+  if(goal&&!missing.has(goal))goal=source=null
   if(goal){
    const candidates=loose.filter(m=>!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
    source=candidates.find(m=>!guarded(m.userData.slot)&&!api.locked(m.userData.slot))||candidates.find(m=>guarded(m.userData.slot))
   }
   const complete=done===pieces.length
-  if(complete&&!completed){layer=-1;showMini(Infinity)}
   el('progress').textContent=model.name+' · %'+Math.floor(done*100/pieces.length)
   el('meter').max=pieces.length
   el('meter').value=done
   const y=levels[layer]
   const group=layer<0?pieces:pieces.filter(p=>p.y===y)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
-  el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(found).length+' / '+group.length+' parça'
-  const next=goal&&goal.y===y?goal:group.find(p=>!found(p))
+  el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(p=>!missing.has(p)).length+' / '+group.length+' parça'
+  const next=goal&&goal.y===y?goal:group.find(p=>missing.has(p))
   el('detail').textContent=next?describe(next)+' · '+(next.r*90)+'°':'Katman tamam'
   el('detail').style.borderLeftColor=next?.color||'transparent'
   for(const [id,m] of loose.entries()){
@@ -204,7 +213,7 @@ export function puzzle(build,api){
    label(g,p)
    m.visible=!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
    m.material=m===source&&!guarded(id)?lit:paint(p.color)
-   g.visible=!found(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
+   g.visible=missing.has(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
    g.material=p===goal?highlight:ghostPaint(p.color)
    g.renderOrder=p===goal?4:0
   }
