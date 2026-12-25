@@ -1,7 +1,7 @@
 import {chat} from './chat.js'
 import {tr} from './language.js'
 import {join} from './network.js'
-import {library,scatter} from './models.js'
+import {library,scatter,roomLayout} from './models.js'
 import {unlock} from './guide.js'
 import {peers} from './peers.js'
 import {atmosphere} from './scene.js'
@@ -122,7 +122,7 @@ export function lobby(api){
  el('startGame').onclick=()=>{
   if(room.owner!==room.uid||!room.seats.every(p=>p.ready))return
   const model=models.find(m=>m.file===settings.file)
-  safe(room.start({...settings,layout:JSON.stringify(model?scatter(model.pieces):[])}))
+  safe(room.start({...settings,layout:roomLayout(model?scatter(model.pieces):[])}))
  }
  el('leave').onclick=async()=>{
   sessionStorage.removeItem(storage)

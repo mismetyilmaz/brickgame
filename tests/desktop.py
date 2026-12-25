@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     p.click('#gear')
     p.select_option('[data-opt=quality]','low')
     p.click('#done')
-    for name in ['Atkılı penguen','Çilekli pasta','Çiçek serası']:
+    for name in ['Atkılı penguen','Çilekli pasta','Çiçek serası','İkiz kuleli köprü','Gizli kütüphane','Yıldız gözlemevi']:
         print(name,'loading')
         p.click('#models')
         p.locator('#modelList button').filter(has_text=name).click()

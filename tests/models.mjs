@@ -1,14 +1,16 @@
 import {readdirSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {check,scatter,matches} from '../js/models.js'
+import {check,scatter,matches,roomLayout} from '../js/models.js'
 import {Build} from '../js/tools.js'
 import {size} from '../js/rules.js'
 const dir=new URL('../models/',import.meta.url)
 for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const model=JSON.parse(readFileSync(new URL(file,dir)))
  const pieces=check(model),slots=scatter(pieces),build=new Build()
- assert(JSON.stringify(slots).length<=32000)
- const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600]})[model.level]
+ const layout=roomLayout(slots)
+ assert(layout.length<=32000)
+ assert.deepEqual(JSON.parse(layout),slots.map(({x,z,r})=>({x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})))
+ const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600],Efsane:[700,900]})[model.level]
  assert(pieces.length>=min&&pieces.length<=max)
  for(const [id,p] of pieces.entries()){
   const a=slots[id]

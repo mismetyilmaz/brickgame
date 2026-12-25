@@ -38,7 +38,10 @@ export function scatter(pieces){
  }
  return result
 }
-const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera']
+export function roomLayout(slots){
+ return JSON.stringify(slots.map(({x,z,r})=>({x:Number(x.toFixed(2)),z:Number(z.toFixed(2)),r})))
+}
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi']
 export async function library(){
  const files=new Set(defaults.map(n=>n+'.json'))
  const folder=new URL('../models/',import.meta.url)

@@ -136,6 +136,10 @@ Izgara|Grille
 Kazan|Boiler
 Zor|Hard
 Usta|Expert
+Efsane|Legendary
+İkiz kuleli köprü|Twin tower bridge
+Gizli kütüphane|Hidden library
+Yıldız gözlemevi|Star observatory
 Şeker atlıkarınca|Candy carousel
 Minderde tekir|Tabby on a cushion
 Lale kanalı|Tulip canal
