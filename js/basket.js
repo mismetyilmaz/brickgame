@@ -64,10 +64,10 @@ export function basketUI(describe,action,locked){
     const id=ids.find(i=>!locked(i))
     const button=item('button',p,'×'+ids.length)
     button.disabled=id==null
-    button.onclick=async()=>{
+    button.onclick=async e=>{
      const sendingBack=removal
      button.disabled=true
-     if(await action(sendingBack?'return':'take',id)&&!sendingBack)dialog.close()
+     if(await action(sendingBack?'return':'take',id,e)&&!sendingBack)dialog.close()
      if(dialog.open)render()
     }
     list.append(button)

@@ -1,6 +1,6 @@
 import {readdirSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {check,scatter,matches,roomLayout,readLayout,fitModel,savedPieces} from '../js/models.js'
+import {arrangement,check,scatter,matches,roomLayout,readLayout,fitModel,savedPieces} from '../js/models.js'
 import {Build} from '../js/tools.js'
 import {size,setSize,bounds} from '../js/rules.js'
 const dir=new URL('../models/',import.meta.url)
@@ -28,6 +28,19 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   assert(matches(p,{...p,id}))
  }
  assert.equal(build.board.length,pieces.length)
+ for(const fraction of [.1,.5]){
+  const ids=pieces.map((_,i)=>i).filter(i=>i%Math.round(1/fraction)===0)
+  const mask=arrangement(pieces,ids)
+  assert(mask.length<=375)
+  const tidy=scatter(pieces,size,mask)
+  const extent=arr=>Math.max(...ids.map(i=>Math.max(Math.abs(arr[i].x),Math.abs(arr[i].z))))
+  if(pieces.length>=1000)assert(extent(tidy)<extent(slots))
+  for(const [id,a] of tidy.entries()){
+   assert.equal(a.r,slots[id].r)
+   assert(Math.abs(a.x)>size/2+a.w/2||Math.abs(a.z)>size/2+a.d/2)
+   for(const b of tidy.slice(0,id))assert(Math.abs(a.x-b.x)>(a.w+b.w)/2||Math.abs(a.z-b.z)>(a.d+b.d)/2)
+  }
+ }
  console.log(model.name,pieces.length,size+'×'+size,layout.length,'✓')
 }
 const p={type:1,x:1,y:0,z:1,r:0,color:'#ff0000'}

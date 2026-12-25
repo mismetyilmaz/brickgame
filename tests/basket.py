@@ -87,3 +87,10 @@ with sync_playwright() as pw:
  count(0)
  assert not errors,errors
  print('return OK')
+ def positions(p):
+  return p.evaluate("""async()=> (await import('./js/scene.js')).scene.children.filter(m=>m.userData.slot!=null).map(m=>[m.position.x,m.position.z])""")
+ old=positions(a)
+ a.click('#tidy')
+ c.wait_for_timeout(1200)
+ assert old!=positions(a) and positions(a)==positions(c)
+ print('shared tidy OK')

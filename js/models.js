@@ -35,18 +35,24 @@ export function savedPieces(model,saved){
   return saved.board.map(p=>({...p,x:p.x+model.offset,z:p.z+model.offset}))
  return []
 }
-export function scatter(pieces,boardSize=size){
+// A bit per physical piece identifies the loose set at the last tidy action.
+export function arrangement(pieces,ids){
+ const mask=new Uint8Array(Math.ceil(pieces.length/4))
+ for(const id of ids)mask[id>>2]|=1<<(id%4)
+ return Array.from(mask,n=>n.toString(16)).join('')
+}
+export function scatter(pieces,boardSize=size,mask=''){
  const slots=[],result=[]
  let seed=12345+pieces.length
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  const order=pieces.map((p,id)=>{
   const r=Math.floor(random()*4),{X,Z}=bounds({...p,r,x:0,z:0})
-  return {id,r,w:X,d:Z,rank:X*Z+random()}
+  return {id,r,w:X,d:Z,rank:X*Z+random()+((parseInt(mask[id>>2],16)&(1<<(id%4)))?32:0)}
  }).sort((a,b)=>b.rank-a.rank)
  for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
   const x=i*1.34,z=j*1.34
   if(Math.max(Math.abs(x),Math.abs(z))>boardSize/2)
-   slots.push({x,z,rank:Math.hypot(x,z)+random()*3})
+   slots.push({x,z,rank:mask?Math.max(Math.abs(x),Math.abs(z))+random()*.65:Math.hypot(x,z)+random()*3})
  }
  slots.sort((a,b)=>a.rank-b.rank)
  // Once a slot fails for a footprint it cannot become available later.

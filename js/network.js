@@ -60,6 +60,7 @@ export async function join(code,profile,events,transfer,expected){
    try{
     await d.onDisconnect(root).remove()
     await set('start',{...settings,layout:transfer.layout})
+    if(transfer.arrangement)await set('arrangement',transfer.arrangement)
     if(transfer.pieces.length||transfer.basket?.length){
      const locks={},changes={'board/rev':1}
      for(const p of transfer.pieces){
@@ -152,6 +153,8 @@ export async function join(code,profile,events,transfer,expected){
   },
   react:value=>set(react,{...value,time:d.serverTimestamp()}),
   board:()=>get('board'),
+  watchArrangement(fn){watch('arrangement',v=>fn(v||''))},
+  arrange:value=>set('arrangement',value),
   watchBasket(fn){
    watch('basket',v=>{
     basket=v||{}

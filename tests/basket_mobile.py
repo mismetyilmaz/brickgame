@@ -38,3 +38,15 @@ with sync_playwright() as pw:
     assert p.inner_text('#basketCount')=='0'
     assert p.is_visible('#pack')
     print('mobile OK')
+    def angle():
+        return p.evaluate("""async()=>{const m=(await import('./js/scene.js')).scene.getObjectByName('Held piece')
+        return m.visible?m.rotation.y:null}""")
+    before=angle()
+    assert before is not None
+    p.click('#rotate')
+    assert angle()!=before and angle() is not None
+    p.click('#fold')
+    p.click('#tidy')
+    assert angle() is not None
+    assert p.evaluate("JSON.parse(localStorage['pitpit:model:agac.json']).mask.length")>0
+    print('floating + tidy OK')

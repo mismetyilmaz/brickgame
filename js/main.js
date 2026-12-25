@@ -62,6 +62,13 @@ putBack.onclick=()=>{
  cancel(game.active?'place':'select')
 }
 let cursor
+function floatPicked(e){
+ hide()
+ const touch=e.pointerType==='touch'||!e.detail
+ carry({pointerType:touch?'touch':'mouse',
+  clientX:touch?innerWidth/2:Math.max(48,Math.min(innerWidth-68,e.clientX)),
+  clientY:touch?innerHeight*.5:Math.max(70,Math.min(innerHeight-60,e.clientY))})
+}
 function carry(e){
  const p=moving||choice
  const {w,d,h}=parts[p.type]
@@ -99,7 +106,9 @@ function lift(p){
 function sync(message){
  if(game.active){game.update();if(!networked)game.save()}else if(!networked)studio.persist()
  online?.push()
+ const floating=game.held!=null&&cursor
  hide()
+ if(floating)carry(floating)
  const live=new Set(build.board)
  for(const [p,m] of meshes){
   if(!live.has(p)){
@@ -305,7 +314,7 @@ const studio=workshop(build,()=>{
  preview()
 })
 const game=puzzle(build,{
- choice,landed,lift,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
+ choice,landed,lift,floatPicked,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
  }
@@ -334,7 +343,7 @@ bind({
   armed=null
   if(cursor)carry(cursor)
  },
- leave(e){if(e.pointerType!=='touch'&&!armed)hide()},
+ leave(e){if(e.pointerType!=='touch'&&!armed&&!(game.held!=null&&cursor))hide()},
  // Lock the gesture to its starting surface until the finger lifts.
  touchStart(e){
   if(!placing()||!(moving||game.held!=null||freePick||armed))return null
@@ -367,7 +376,7 @@ if(!build.board.length)preview()
 online=lobby({
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
- snapshot:()=>({model:game.model,basket:game.basket,board:build.board,size,env:prefs.env}),
+ snapshot:()=>({model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size,env:prefs.env}),
  play(room,model,layout,freeSize){
   networked=true
   if(game.active)game.exit(true)

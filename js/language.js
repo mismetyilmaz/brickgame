@@ -21,6 +21,10 @@ Masaya geri göndermek için bir parça seç.|Pick a piece to return to the tabl
 Eline almak için bir parça seç.|Select a piece to pick it up.
 Sepet güncellenemedi. Firebase kurallarını kontrol edin.|Cannot update basket. Check Firebase rules.
 Parça artık burada değil|Piece no longer available
+Masayı düzenle|Tidy table
+Parçalar toplandı|Pieces gathered
+Masada boş parça yok|No loose pieces on the table
+Masa düzenlenemedi. Firebase kurallarını kontrol edin.|Unable to tidy. Check Firebase rules.
 Dil|Language
 Işık|Lighting
 Ses|Sound

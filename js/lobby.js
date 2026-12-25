@@ -83,8 +83,8 @@ export function lobby(api){
   try{
    let transfer
    if(carry){
-    const {model,board,size,env,basket}=api.snapshot()
-    transfer={basket:model?basket:[],file:model?.file||'free',env,pieces:roomPieces(board,model),
+    const {model,board,size,env,basket,arrangement}=api.snapshot()
+    transfer={arrangement,basket:model?basket:[],file:model?.file||'free',env,pieces:roomPieces(board,model),
      layout:model?roomLayout(scatter(model.pieces,model.size)):JSON.stringify({size})}
     models=model?[model]:[]
    }

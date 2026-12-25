@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=87">
+<link rel="stylesheet" href="./style.css?v=88">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=87","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=87","./js/language.js":"./js/language.js?v=87","./js/models.js":"./js/models.js?v=85","./js/lobby.js":"./js/lobby.js?v=87","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=88","./js/language.js":"./js/language.js?v=88","./js/models.js":"./js/models.js?v=88","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -125,6 +125,7 @@
 <div id="instruction"></div>
 <div class="row"><button id="hint">İpucu</button><button id="all">Tüm masa</button></div>
 <button id="assist" hidden></button>
+<button id="tidy"><svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5m13-5h-5v5M3 3l5 5m13-5-5 5M3 21l5-5m13 5-5-5"/></svg>Masayı düzenle</button>
 </div>
 <footer>
 <button id="putBack" hidden aria-label="Parçayı geri bırak" title="Parçayı geri bırak"><span aria-hidden="true"></span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="actionName">Bırak</span></button>
@@ -139,7 +140,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=87').catch(error=>{
+import('./js/main.js?v=88').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

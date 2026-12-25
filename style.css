@@ -350,3 +350,5 @@ body.modelTools #info.notice{
 #requirements[hidden]{display:none}
 #guideBox #progress{min-width:0;overflow-wrap:anywhere}
 #guideBox #basketButton{flex-shrink:0}
+#tidy{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:6px;background:#e4eee2;color:#296151;font-size:13px}#tidy svg{width:18px}
+#guideBox>.row:first-child{position:sticky;top:-9px;z-index:2;background:#fff9ed;padding:7px 0 4px}

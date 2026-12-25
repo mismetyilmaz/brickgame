@@ -7,14 +7,14 @@ import * as T from 'three'
 import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid} from './rules.js'
 import {geometry,paint,position,modelParts,partName} from './bricks.js'
-import {check,matches,same,scatter,library,savedPieces} from './models.js'
+import {check,matches,same,scatter,arrangement,library,savedPieces} from './models.js'
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
  let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,firstMissing,levels=[],showMini,goal,source,completed=false,stop
  let visit,borrowed=null,extent
- let basket=[],session
- const displayBasket=basketUI(describe,async(action,id)=>{
+ let basket=[],session,mask=''
+ const displayBasket=basketUI(describe,async(action,id,e)=>{
   if(api.busy())return false
   const add=action==='add'
   if(add)id=game.held
@@ -34,7 +34,7 @@ export function puzzle(build,api){
    savedBoard=null
    save()
   }
-  if(action==='take'){pick(loose[id],true);if(compact.matches)fold(true)}
+  if(action==='take'){pick(loose[id],true);if(compact.matches)fold(true);api.floatPicked(e)}
   else api.reset()
   return true
  },api.locked)
@@ -118,6 +118,7 @@ export function puzzle(build,api){
  })
  function frame(){
   stop?.()
+  if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
   home()
   camera.zoom=lastFit=fitZoom()
   camera.updateProjectionMatrix()
@@ -126,6 +127,7 @@ export function puzzle(build,api){
  function clear(){
   basket=[]
   session=null
+  mask=''
   el('pack').hidden=true
   el('basketDialog').close()
   visit?.close()
@@ -176,6 +178,10 @@ export function puzzle(build,api){
   try{
    const saved=!layout&&JSON.parse(localStorage.getItem(key()))
    if(saved){
+    if(saved.signature===JSON.stringify(pieces)&&saved.mask?.length===Math.ceil(pieces.length/4)&&/^[0-9a-f]+$/.test(saved.mask)){
+     mask=saved.mask
+     slots=scatter(pieces,size,mask)
+    }
     const board=savedPieces(data,saved)
     const ids=new Set()
     if(board.every(p=>Number.isInteger(p.id)&&pieces[p.id]&&same(p,pieces[p.id])&&!ids.has(p.id)&&ids.add(p.id)))build.board=board
@@ -212,6 +218,9 @@ export function puzzle(build,api){
    else update()
   })
   watchCat(room)
+  room?.watchArrangement(value=>{
+   if(session===room&&value!==mask)rearrange(value)
+  })
   showMini=mini(pieces)
   el('ghostModel').checked=true
   completed=pieces.every(found)
@@ -221,7 +230,7 @@ export function puzzle(build,api){
  function save(){
   if(savedBoard===build.board)return
   try{
-   localStorage.setItem(key(),JSON.stringify({signature:JSON.stringify(pieces),basket,board:build.board}))
+   localStorage.setItem(key(),JSON.stringify({signature:JSON.stringify(pieces),mask,basket,board:build.board}))
    localStorage.setItem('pitpit:active',model.file)
    savedBoard=build.board
   }catch{el('instruction').textContent='Model kaydedilemedi.'}
@@ -325,6 +334,38 @@ export function puzzle(build,api){
   if(build.edit(null,placed)){api.landed(placed);api.reset()}
   else api.tell('Hedefi boşalt')
  }
+ function rearrange(value){
+  if(value&&value.length!==Math.ceil(pieces.length/4))return
+  const slots=scatter(pieces,size,value)
+  mask=value
+  if(borrowed!=null)friends.borrow(null)
+  for(const [id,m] of loose.entries()){
+   const s=slots[id]
+   m.position.set(s.x,-.54,s.z)
+   m.rotation.y=s.r*Math.PI/2
+   m.updateMatrixWorld()
+  }
+  if(borrowed!=null){
+   const p=parts[pieces[borrowed].type]
+   friends.borrow(loose[borrowed],p.w,p.d)
+  }
+  modelTable(true,slots)
+  api.refresh()
+ }
+ el('tidy').onclick=async()=>{
+  if(api.busy())return
+  const ids=game.loose.map(m=>m.userData.slot).filter(i=>!guarded(i))
+  if(!ids.length){api.tell('Masada boş parça yok');return}
+  const value=arrangement(pieces,ids)
+  el('tidy').disabled=true
+  try{
+   if(session)await session.arrange(value)
+   else{rearrange(value);savedBoard=null;save()}
+   if(compact.matches)fold(true)
+   api.tell('Parçalar toplandı')
+  }catch{api.tell('Masa düzenlenemedi. Firebase kurallarını kontrol edin.')}
+  finally{el('tidy').disabled=false}
+ }
  el('all').onclick=()=>{frame();if(compact.matches)fold(true)}
  el('fold').onclick=()=>fold(!guide.classList.contains('fold'))
  el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
@@ -355,6 +396,7 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
+  get arrangement(){return mask},
   get basket(){return basket},
   inBasket:next=>Array.isArray(next)?next.some(p=>basket.includes(p.id)):basket.includes((next.before||next.after)?.id),
   get model(){return model},get active(){return !!model},get complete(){return !!model&&completed},held:null,
