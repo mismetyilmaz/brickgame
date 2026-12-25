@@ -39,7 +39,9 @@ with sync_playwright() as pw:
  assert p.evaluate('!brick.visible')
  p.touchscreen.tap(195,422)
  assert p.evaluate('preview.visible')
+ before=p.evaluate('view()')
  swipe()
+ assert p.evaluate('view()')!=before
  assert p.evaluate('preview.visible && !brick.visible')
  box=p.locator('#putBack').bounding_box()
  p.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
@@ -63,4 +65,17 @@ with sync_playwright() as pw:
  print(p.inner_text('#info'))
  p.wait_for_selector('#putBack',state='hidden')
  assert p.inner_text('#info')=='Parça takıldı'
+ p.evaluate('brick=brick.parent.children.find(m=>m.userData.slot===2)')
+ p.touchscreen.tap(*p.evaluate('xy()'))
+ p.wait_for_selector('#putBack')
+ before=p.evaluate('view()')
+ now=time.time()
+ finger('Start',195,422,now)
+ p.wait_for_function('preview.visible')
+ pos=p.evaluate('preview.position.x')
+ finger('Move',148,422,now+.06)
+ p.wait_for_function('x=>preview.position.x!==x',arg=pos)
+ finger('End',ts=now+.09)
+ p.wait_for_selector('#putBack',state='hidden')
+ assert p.evaluate('view()')==before and p.inner_text('#info')=='Parça takıldı'
  print('touch OK')

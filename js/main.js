@@ -257,7 +257,7 @@ function run(id){
  cancel(id)
  if(p&&['move','copy','remove','paint'].includes(id))act(p)
 }
-function release(e,drag){
+function release(e,drag,boardDrag){
  if(shared?.busy){report('Hamle kaydediliyor…');return}
  if(!drag){
   const object=hit(e)
@@ -271,7 +271,7 @@ function release(e,drag){
  }
  if(e.pointerType==='touch'&&!game.active&&mode==='place')freePick=true
  const previous=armed
- hover(e,drag)
+ hover(e,drag&&!boardDrag)
  if(!ghost.visible||!ok)return
  if(!drag&&e.pointerType==='touch'&&(!previous||['x','z','y'].some(k=>previous[k]!==candidate[k]))){
   armed=candidate
@@ -319,6 +319,16 @@ bind({
   if(cursor)carry(cursor)
  },
  leave(e){if(e.pointerType!=='touch'&&!armed)hide()},
+ // Lock the gesture to its starting surface until the finger lifts.
+ touchStart(e){
+  if(!placing()||!(moving||game.held!=null||freePick||armed))return null
+  const object=hit(e)
+  if(!object||object.userData.slot!=null)return false
+  const previous=armed
+  hover(e)
+  armed=previous
+  return true
+ },
  canDrag(e){
   const object=hit(e)
   if(game.active&&!moving)return object?.userData.slot!=null&&!game.guarded(object.userData.slot)||game.held!=null||mode==='move'&&object&&object!==base

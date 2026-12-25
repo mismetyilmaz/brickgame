@@ -4,7 +4,7 @@ import {controls,camera,renderer} from './scene.js'
 export function bind(api){
  const photo=()=>document.body.classList.contains('photo')
  const canvas=renderer.domElement, fingers=new Set()
- let start,drag=false,orbit=false,touch=false
+ let start,boardDrag,drag=false,orbit=false,touch=false
  const holdMs=340
  canvas.addEventListener('pointerdown',e=>{
   if(document.body.classList.contains('marking'))return
@@ -19,7 +19,8 @@ export function bind(api){
   canvas.setPointerCapture(e.pointerId)
   start=e
   drag=false
-  orbit=touch
+  boardDrag=touch?api.touchStart(e):null
+  orbit=touch&&!boardDrag
   controls.touches.ONE=orbit?T.TOUCH.ROTATE:null
  },true)
  // Decide before OrbitControls sees any movement. Small finger jitter is a tap.
@@ -31,12 +32,12 @@ export function bind(api){
     return
    }
    drag=true
-   orbit=e.timeStamp-start.timeStamp<holdMs||!api.canDrag(start)
-   if(!orbit)api.begin(start)
+   if(boardDrag===null)orbit=e.timeStamp-start.timeStamp<holdMs||!api.canDrag(start)
+   if(!orbit&&!boardDrag)api.begin(start)
   }
   if(!orbit){
    e.stopImmediatePropagation()
-   api.hover(e,true)
+   api.hover(e,!boardDrag)
   }
  },true)
  canvas.onpointermove=e=>{
@@ -48,7 +49,7 @@ export function bind(api){
   }
   if(!drag&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>7){
    drag=true
-   if(!orbit)api.begin(start)
+   if(!orbit&&!boardDrag)api.begin(start)
   }
   if(drag&&!orbit)api.hover(e,true)
  }
@@ -57,7 +58,7 @@ export function bind(api){
   fingers.delete(e.pointerId)
   if(start&&start.pointerId===e.pointerId&&!(drag&&orbit)){
    const swipe=e.pointerType==='touch'&&!drag&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>=9
-   if(!swipe)api.release(e,drag)
+   if(!swipe)api.release(e,drag,boardDrag)
   }
   start=null
  }
