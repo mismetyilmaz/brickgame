@@ -34,15 +34,13 @@ export function room(table){
   glow.addColorStop(.6,'#afa69f')
   glow.addColorStop(1,['#88665b','#815769','#534968'][mode])
   ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
-  ctx.save()
-  ctx.filter='blur(9px)'
-  ctx.translate(w*.18,0)
-  ctx.rotate(.52)
-  for(let j=-1;j<3;j++){
-   ctx.fillStyle=['#ffe7b845','#ffc37f55','#b3c7ff28'][mode]
-   ctx.fillRect(j*side*.24,-h,side*.18,h*2)
-  }
-  ctx.restore()
+  // A single feathered light keeps the tabletop free of hard diagonal bands.
+  const light=ctx.createRadialGradient(w*.21,h*.17,0,w*.21,h*.17,Math.hypot(w,h)*.65)
+  const tint=['#ffe7b8','#ffc37f','#b3c7ff'][mode]
+  light.addColorStop(0,tint+'32')
+  light.addColorStop(1,tint+'00')
+  ctx.fillStyle=light
+  ctx.fillRect(0,0,w,h)
   pattern.needsUpdate=true
  }
  return {draw,align(renderer){renderer.getDrawingBufferSize(viewport)}}

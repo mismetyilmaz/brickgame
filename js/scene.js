@@ -67,10 +67,8 @@ function wood(){
  c.width=c.height=1024
  const ctx=c.getContext('2d')
  for(let i=0;i<6;i++){
-  ctx.fillStyle=['#d6a27a','#e0ad84','#dca67d'][i%3]
+  ctx.fillStyle=['#daa67e','#ddaa81','#dca87f'][i%3]
   ctx.fillRect(0,i*171,1024,171)
-  ctx.fillStyle='#92644a80'
-  ctx.fillRect(0,i*171,1024,2)
  }
  for(let i=0;i<4500;i++){
   const y=Math.random()*1024,x=Math.random()*1200-300
