@@ -1,5 +1,15 @@
 import {prefs} from './preferences.js'
 const words=new Map(`Ayarlar|Settings
+Son odalarım|Recent rooms
+Son gördüğün ilerleme · Son etkinlik · Oyuncular|Last seen progress · Last active · Players
+Devam et|Continue
+Bekleme odası|Waiting room
+Odayı sil|Delete room
+Oda, yapı ve sohbet kalıcı olarak silinsin mi?|Permanently delete the room, build and chat?
+Oda silinemedi. Odada yalnız olmalısın.|Cannot delete the room. You must be alone.
+Son giriş veya hamleden itibaren 30 gün saklanır.|Saved for 30 days after the last join or move.
+Geçici oda. Kalıcı kayıt için Firebase kurallarını güncelleyin.|Temporary room. Update Firebase rules to enable persistence.
+Bağlantı yok|Offline
 Dil|Language
 Işık|Lighting
 Ses|Sound

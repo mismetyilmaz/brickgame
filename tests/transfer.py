@@ -57,3 +57,22 @@ with sync_playwright() as pw:
  assert a.evaluate("localStorage['pitpit:active']")=='agac.json'
  assert not errors,errors
  print('transfer OK')
+ for p in (c,a):
+  p.click('#online')
+  p.click('#leave')
+  p.wait_for_function("!sessionStorage.getItem('pitpit:room')")
+  p.wait_for_timeout(1300)
+ a.wait_for_selector('#online')
+ a.click('#online')
+ a.wait_for_selector('#recentRooms button')
+ print(a.inner_text('#recentRooms'))
+ a.click('#recentRooms button')
+ a.wait_for_function("document.querySelector('#meter').value===6")
+ a.click('#online')
+ assert a.inner_text('#roomId').endswith(code)
+ print('restore OK')
+ a.on('dialog',lambda dialog:dialog.accept())
+ a.click('#eraseRoom')
+ a.wait_for_function("!localStorage.getItem('pitpit:recent:'+document.querySelector('#roomId').textContent.split(' ').pop())")
+ assert not errors,errors
+ print('delete OK')

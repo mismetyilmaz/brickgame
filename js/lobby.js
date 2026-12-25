@@ -1,3 +1,4 @@
+import {remember,forget,recent,sweep} from './recent.js'
 import {roomPieces} from './shared.js'
 import {sizes} from './rules.js'
 import {chat} from './chat.js'
@@ -19,7 +20,14 @@ export function lobby(api){
   if(!modal.open)api.tell(message)
  }
  function safe(p){p.catch(()=>error('Değişiklik kaydedilemedi. Bağlantıyı kontrol edin.'))}
+ function saveRecent(){
+  const model=models.find(m=>m.file===settings.file)
+  const meter=el('meter')
+  remember(room,playing?model?.name||'Serbest mod':'Bekleme odası',
+   !playing?'':model?'%'+Math.floor(meter.value*100/meter.max):Object.keys(state?.pieces||{}).length+' parça')
+ }
  function roster(people,owner){
+  el('eraseRoom').hidden=room.creator!==room.uid||people.length!==1
   const host=room.uid===owner
   el('players').replaceChildren()
   for(const person of people){
@@ -42,6 +50,7 @@ export function lobby(api){
  }
  function start(v){
   if(playing)return
+  Object.assign(settings,{file:v.file,env:v.env})
   const model=models.find(m=>m.file===v.file)
   if(!model&&v.file!=='free'){error('Odadaki model bu cihazda bulunamadı.');return}
   try{
@@ -52,6 +61,7 @@ export function lobby(api){
    api.play(room,model,model?readLayout(v.layout):[],sizes.includes(freeSize)?freeSize:14)
    api.locks(locks)
    if(state)api.board(state)
+   saveRecent()
    remote=peers(room,api.held)
    remote.signals(signals)
    chat(room,remote.pin)
@@ -61,7 +71,7 @@ export function lobby(api){
    showInvite=false
   }catch(e){error('Oyun açılamadı. '+e.message)}
  }
- async function enter(create,carry=false){
+ async function enter(create,carry=false,expected){
   if(incoming||room)return
   const code=create?'':el('code').value.trim()
   const name=el('nick').value.trim(),color=el('avatar').value
@@ -80,11 +90,13 @@ export function lobby(api){
    }
    room=await join(code,{name,color},{
     error,roster,settings:configure,start,
-    board:v=>{state=v;if(playing)api.board(v)},
+    board:v=>{state=v;if(playing){api.board(v);saveRecent()}},
     locks:v=>{locks=v;if(playing)api.locks(v)},
     signals:v=>{signals=v;remote?.signals(v)},
     reactions:v=>remote?.reactions(v)
-   },transfer)
+   },transfer,expected)
+   saveRecent()
+   el("retention").textContent=room.created?"Son giriş veya hamleden itibaren 30 gün saklanır.":"Geçici oda. Kalıcı kayıt için Firebase kurallarını güncelleyin."
    showInvite=carry
    sessionStorage.setItem(storage,room.code)
    localStorage.setItem('pitpit:profile',JSON.stringify({name,color}))
@@ -133,6 +145,12 @@ export function lobby(api){
  }
  function entry(online,guest=false){
   if(incoming)return
+  if(online)recent(row=>{
+   if(incoming)return
+   chooseMode(true)
+   el('code').value=row.code
+   enter(false,false,row.created)
+  })
   el('welcome').hidden=online
   el('multiplayer').hidden=el('backEntry').hidden=!online
   chooseMode(guest)
@@ -177,6 +195,17 @@ export function lobby(api){
   const model=models.find(m=>m.file===settings.file)
   safe(room.start({...settings,layout:roomLayout(model?scatter(model.pieces,model.size):[])}))
  }
+ el('eraseRoom').onclick=async()=>{
+  if(!confirm(tr('Oda, yapı ve sohbet kalıcı olarak silinsin mi?')))return
+  try{
+   await room.erase()
+   forget(room.code)
+   sessionStorage.removeItem(storage)
+   url.searchParams.delete('room')
+   location.replace(url.href)
+  }catch{error('Oda silinemedi. Odada yalnız olmalısın.')}
+ }
+ sweep()
  el('leave').onclick=async()=>{
   sessionStorage.removeItem(storage)
   url.searchParams.delete('room')

@@ -2,7 +2,7 @@
   "rules": {
     "rooms": {
       "$room": {
-        ".write": "auth != null && $room.matches(/^[0-9]{6}$/) && ((!data.child('seats').exists() && newData.child('seats/a/uid').val() === auth.uid && newData.child('owner').val() === auth.uid && newData.child('board/rev').val() === 0 && !newData.child('seats/b').exists() && !newData.child('seats/c').exists() && !newData.child('seats/d').exists() && !newData.child('start').exists() && !newData.child('signals').exists() && !newData.child('messages').exists() && !newData.child('reactions').exists() && !newData.child('locks').exists() && !newData.child('board/pieces').exists()) || (!newData.exists() && auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && (!data.child('seats/a').exists() || data.child('seats/a/uid').val() === auth.uid) && (!data.child('seats/b').exists() || data.child('seats/b/uid').val() === auth.uid) && (!data.child('seats/c').exists() || data.child('seats/c/uid').val() === auth.uid) && (!data.child('seats/d').exists() || data.child('seats/d/uid').val() === auth.uid)))",
+        ".write": "auth != null && $room.matches(/^[0-9]{6}$/) && ((!data.exists() && newData.child('creator').val() === auth.uid && newData.child('created').val() === now && newData.child('last').val() === now && newData.child('seats/a/uid').val() === auth.uid && newData.child('owner').val() === auth.uid && newData.child('board/rev').val() === 0 && !newData.child('seats/b').exists() && !newData.child('seats/c').exists() && !newData.child('seats/d').exists() && !newData.child('start').exists() && !newData.child('signals').exists() && !newData.child('messages').exists() && !newData.child('reactions').exists() && !newData.child('locks').exists() && !newData.child('board/pieces').exists()) || (!newData.exists() && data.child('creator').val() === auth.uid && auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && (!data.child('seats/a').exists() || data.child('seats/a/uid').val() === auth.uid) && (!data.child('seats/b').exists() || data.child('seats/b/uid').val() === auth.uid) && (!data.child('seats/c').exists() || data.child('seats/c/uid').val() === auth.uid) && (!data.child('seats/d').exists() || data.child('seats/d/uid').val() === auth.uid)) || (!newData.exists() && !data.child('seats').exists() && data.child('last').isNumber() && !(data.child('last').val() > now - 2592000000)))",
         ".read": "auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid)",
         "seats": {
           ".read": "auth != null",
@@ -23,7 +23,7 @@
             "$other": {
               ".validate": false
             },
-            ".write": "auth != null && $seat.matches(/^[abcd]$/) && ((data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)) || (!data.exists() && root.child('rooms').child($room).child('seats').exists() && !(root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && newData.child('uid').val() === auth.uid))"
+            ".write": "auth != null && $seat.matches(/^[abcd]$/) && ((data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)) || (!data.exists() && (root.child('rooms').child($room).child('seats').exists() || root.child('rooms').child($room).child('last').val() > now - 2592000000) && !(root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && newData.child('uid').val() === auth.uid))"
           }
         },
         "owner": {
@@ -184,6 +184,18 @@
               ".validate": false
             }
           }
+        },
+        "creator": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "created": {
+          ".read": "auth != null",
+          ".validate": "newData.val() === now"
+        },
+        "last": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && newData.val() === now",
+          ".validate": "newData.val() === now"
         }
       }
     }

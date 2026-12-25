@@ -15,9 +15,24 @@ async function connect(){
  const uid=(a.currentUser||(await auth.signInAnonymously(a)).user).uid
  return {uid,d,db}
 }
-export async function join(code,profile,events,transfer){
+async function session(){
  sdk??=connect().catch(e=>{sdk=null;throw e})
- const {uid,d,db}=await sdk
+ return sdk
+}
+export async function inspectRoom(code,created){
+ const {d,db}=await session()
+ const root=d.ref(db,'rooms/'+code)
+ const read=async key=>(await d.get(d.child(root,key))).val()
+ const [stamp,last,seats]=await Promise.all(['created','last','seats'].map(read))
+ if(stamp!==created||!last)return null
+ if(!seats&&Date.now()-last>=2592000000){
+  // The server checks both the deadline and vacancy again at deletion.
+  if(await d.remove(root).then(()=>true,()=>false))return null
+ }
+ return {last,count:Object.keys(seats||{}).length}
+}
+export async function join(code,profile,events,transfer,expected){
+ const {uid,d,db}=await session()
  const create=!code
  if(create)code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
  const root=d.ref(db,'rooms/'+code)
@@ -27,11 +42,19 @@ export async function join(code,profile,events,transfer){
  const cleanups=[]
  const watch=(k,fn)=>cleanups.push(d.onValue(path(k),s=>fn(s.val()),()=>{}))
  let seat='a',closed=false,disconnected=false,alone=false,owner,seats={},locks={},queue=Promise.resolve()
+ const existing=await get('created').catch(e=>{
+  if(/permission.denied/i.test(e.code||e.message))return false
+  throw e
+ })
+ const persistent=create?existing!==false:!!existing
+ if(create&&existing)throw Error('Oda kodu kullanımda. Tekrar deneyin.')
+ if(expected&&existing!==expected)throw Error('Oda bulunamadı veya kapandı.')
+ const stamp=d.serverTimestamp()
  const self={...profile,uid,ready:false}
  if(create){
   const settings=transfer?{file:transfer.file,env:transfer.env}:{file:'free',env:0}
   self.ready=!!transfer
-  await d.set(root,{owner:uid,seats:{a:self},settings,board:{rev:0}})
+  await d.set(root,{...(persistent?{creator:uid,created:stamp,last:stamp}:{}),owner:uid,seats:{a:self},settings,board:{rev:0}})
   if(transfer){
    // Keep the code private until the complete starting position is committed.
    try{
@@ -53,7 +76,7 @@ export async function join(code,profile,events,transfer){
    }
   }
  }else{
-  const all=await get('seats')
+  const all=await get('seats')||(persistent?{}:null)
   if(!all)throw Error('Oda bulunamadı veya kapandı.')
   seat=Object.keys(all).find(k=>all[k].uid===uid)
   if(!seat){
@@ -64,12 +87,19 @@ export async function join(code,profile,events,transfer){
    if(!seat)throw Error('Oda dolu veya kapandı.')
   }
  }
+ let created=existing,creator
+ if(persistent){
+  if(transfer)await d.onDisconnect(root).cancel()
+  if(!create)await set('last',stamp)
+  created=await get('created')
+  creator=await get('creator')
+ }
  const mySeat='seats/'+seat
  const cursor='signals/'+uid,react='reactions/'+uid
  function schedule(){
   queue=queue.catch(()=>{}).then(async()=>{
    if(closed)return
-   await d.onDisconnect(root).cancel()
+   if(!persistent)await d.onDisconnect(root).cancel()
    if(alone)await d.onDisconnect(root).remove()
    else{
     const remove={[mySeat]:null,[cursor]:null,[react]:null}
@@ -88,7 +118,13 @@ export async function join(code,profile,events,transfer){
  }
  let reserved=null
  const room={
-  uid,code,get seats(){return Object.values(seats)},get owner(){return owner},
+  uid,code,created,creator,
+  async erase(){
+   if(!persistent||creator!==uid||room.seats.length!==1)throw Error('Oda silinemedi.')
+   await d.remove(root)
+   await d.onDisconnect(root).cancel().catch(()=>{})
+  },
+  get seats(){return Object.values(seats)},get owner(){return owner},
   get connected(){return !closed&&!disconnected},
   ready:value=>set(mySeat+'/ready',value),
   settings:value=>set('settings',value),
@@ -151,12 +187,13 @@ export async function join(code,profile,events,transfer){
    if(!alone)await d.onDisconnect(ref).cancel()
   },
   commit(rev,id,piece){
+   if(persistent)return d.update(root,{last:d.serverTimestamp(),'board/rev':rev+1,['board/pieces/'+id]:piece})
    return d.update(path('board'),{rev:rev+1,['pieces/'+id]:piece})
   },
   listen(){
    watch('seats',s=>{
     seats=s||{}
-    const single=Object.keys(seats).length===1
+    const single=!persistent&&Object.keys(seats).length===1
     if(single!==alone){alone=single;schedule()}
     roster()
    })
@@ -172,7 +209,7 @@ export async function join(code,profile,events,transfer){
     if(s.val()&&disconnected)location.reload()
     if(!s.val()){disconnected=true;events.error('Bağlantı kesildi. Yeniden bağlanılıyor…')}
    }))
-   schedule()
+   if(!persistent)schedule()
   },
   async leave(){
    closed=true
@@ -190,5 +227,6 @@ export async function join(code,profile,events,transfer){
    }
   }
  }
+ if(persistent){schedule();await queue}
  return room
 }

@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=83">
+<link rel="stylesheet" href="./style.css?v=86">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=82","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=85","./js/models.js":"./js/models.js?v=85","./js/lobby.js":"./js/lobby.js?v=82","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=86","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=86","./js/models.js":"./js/models.js?v=85","./js/lobby.js":"./js/lobby.js?v=86","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -59,6 +59,7 @@
 </div>
 <button id="createRoom" class="launch">Oda kur</button>
 <button id="joinRoom" class="launch" hidden>Odaya katıl</button>
+<section id="historyRooms" hidden><h3>Son odalarım</h3><small>Son gördüğün ilerleme · Son etkinlik · Oyuncular</small><div id="recentRooms"></div></section>
 </form>
 </div>
 <div id="room" hidden>
@@ -71,6 +72,7 @@
 <div class="row"><button id="ready">Hazırım</button><button id="startGame">Başlat</button></div>
 </div>
 <button id="returnGame" hidden>Oyuna dön</button>
+<p id="retention"></p><button id="eraseRoom" hidden>Odayı sil</button>
 <button id="leave">Odadan ayrıl</button>
 </div>
 <output id="netStatus" role="status"></output>
