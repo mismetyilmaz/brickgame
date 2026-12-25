@@ -60,12 +60,18 @@ export async function join(code,profile,events,transfer,expected){
    try{
     await d.onDisconnect(root).remove()
     await set('start',{...settings,layout:transfer.layout})
-    if(transfer.pieces.length){
+    if(transfer.pieces.length||transfer.basket?.length){
      const locks={},changes={'board/rev':1}
      for(const p of transfer.pieces){
       locks[p.id]=uid
       changes['board/pieces/'+p.id]=p
       changes['locks/'+p.id]=null
+     }
+     for(const [i,id] of (transfer.basket||[]).entries()){
+      locks['p'+id]=uid
+      changes['basket/s'+i]='p'+id
+      changes['packed/p'+id]='s'+i
+      changes['locks/p'+id]=null
      }
      await d.update(path('locks'),locks)
      await d.update(root,changes)
@@ -116,7 +122,7 @@ export async function join(code,profile,events,transfer,expected){
    set('owner',uid).catch(()=>{})
   events.roster(people,owner)
  }
- let reserved=null
+ let reserved=null,basket={}
  const room={
   uid,code,created,creator,
   async erase(){
@@ -146,6 +152,30 @@ export async function join(code,profile,events,transfer,expected){
   },
   react:value=>set(react,{...value,time:d.serverTimestamp()}),
   board:()=>get('board'),
+  watchBasket(fn){
+   watch('basket',v=>{
+    basket=v||{}
+    fn(Object.values(basket).map(key=>Number(key.slice(1))))
+   })
+  },
+  async pack(id,add){
+   const pid='p'+id
+   for(let i=0;i<30;i++){
+    if(!room.connected)throw Error('offline')
+    const current=Object.keys(basket).find(k=>basket[k]===pid)
+    if(add===!!current)throw Error('changed')
+    const slot=current||Array.from({length:30},(_,j)=>'s'+j).find(k=>!basket[k])
+    if(!slot)throw Error('full')
+    try{
+     await d.update(root,{['basket/'+slot]:add?pid:null,['packed/'+pid]:add?slot:null,...(persistent?{last:d.serverTimestamp()}:{})})
+     return
+    }catch(e){
+     basket=await get('basket')||{}
+     if(!add||!basket[slot])throw e
+    }
+   }
+   throw Error('full')
+  },
   async borrowPiece(slot,tag){
    const id='p'+slot
    if(reserved||locks[id]||owner!==uid||!room.connected)return
@@ -156,7 +186,7 @@ export async function join(code,profile,events,transfer,expected){
     if(!tx.committed)return
     acquired=true
     if(!alone)await d.onDisconnect(path('locks/'+id)).remove()
-    if(await get('board/pieces/'+id)||owner!==uid)return
+    if(Object.values(basket).includes(id)||await get('board/pieces/'+id)||owner!==uid)return
     await set('locks/'+tag,uid)
     acquired=false
     if(!alone)await d.onDisconnect(path('locks/'+tag)).remove()

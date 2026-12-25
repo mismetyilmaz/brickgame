@@ -127,7 +127,7 @@ function sync(message){
  outline.visible=!!selected
  if(selected)outline.setFromObject(meshes.get(selected))
  for(const b of document.querySelectorAll('#tools button')){
-  if(b===putBack||b.id==='rotate')continue
+  if(b.id==='pack'||b===putBack||b.id==='rotate')continue
   if(b.id==='undo'||b.id==='redo')b.disabled=!(b.id==='undo'?build.past:build.future).length
   else b.setAttribute('aria-pressed',b.id==='guide'?guides:b.id===mode)
  }
@@ -195,6 +195,7 @@ function cancel(next='select',message){
 }
 function history(redo){
  const next=(redo?build.future:build.past).at(-1)
+ if(game.active&&next&&game.inBasket(next)){report("Önce sepetten çıkar");return}
  if(game.active&&next&&(networked?game.guarded((next.before||next.after)?.id):next.some(p=>game.guarded(p.id)))){
   game.warn();return
  }
@@ -253,6 +254,7 @@ function meshCenter(p){
  return {x:(a.x+a.X-size)/2,z:(a.z+a.Z-size)/2}
 }
 function run(id){
+ if(shared?.busy)return
  if(game.active&&['paint','copy'].includes(id))return
  if(id==='undo'||id==='redo')return history(id==='redo')
  if(id==='guide'){
@@ -303,7 +305,7 @@ const studio=workshop(build,()=>{
  preview()
 })
 const game=puzzle(build,{
- choice,landed,lift,busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
+ choice,landed,lift,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
  }
@@ -365,7 +367,7 @@ if(!build.board.length)preview()
 online=lobby({
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
- snapshot:()=>({model:game.model,board:build.board,size,env:prefs.env}),
+ snapshot:()=>({model:game.model,basket:game.basket,board:build.board,size,env:prefs.env}),
  play(room,model,layout,freeSize){
   networked=true
   if(game.active)game.exit(true)

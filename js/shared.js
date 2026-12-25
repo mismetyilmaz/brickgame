@@ -104,5 +104,21 @@ export function share(build,room,targets,api){
   if(!ok)api.tell('Bu hamle başka bir değişikliğe bağlı')
   return ok
  }
- return {receive,hold,release(){if(!pending)release()},get busy(){return pending}}
+ async function pack(id,action){
+  if(pending||!room.connected)throw Error('offline')
+  pending=true
+  let keep=false
+  try{
+   if(!await hold(id))throw Error('changed')
+   await room.pack(id,action==='add')
+   keep=action==='take'
+   return true
+  }finally{
+   pending=false
+   if(!keep&&action!=='add')release()
+   apply()
+   api.refresh()
+  }
+ }
+ return {receive,hold,pack,release(){if(!pending)release()},get busy(){return pending}}
 }

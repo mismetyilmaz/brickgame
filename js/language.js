@@ -10,6 +10,17 @@ Oda silinemedi. Odada yalnız olmalısın.|Cannot delete the room. You must be a
 Son giriş veya hamleden itibaren 30 gün saklanır.|Saved for 30 days after the last join or move.
 Geçici oda. Kalıcı kayıt için Firebase kurallarını güncelleyin.|Temporary room. Update Firebase rules to enable persistence.
 Bağlantı yok|Offline
+Sepet|Basket
+Sepete ekle|Add to basket
+Sepet boş|Empty basket
+Sepet dolu|Basket full
+Önce sepetten çıkar|Remove from basket first
+Masaya geri gönder|Return to table
+Eksik / Sepette|Needed / In basket
+Masaya geri göndermek için bir parça seç.|Pick a piece to return to the table.
+Eline almak için bir parça seç.|Select a piece to pick it up.
+Sepet güncellenemedi. Firebase kurallarını kontrol edin.|Cannot update basket. Check Firebase rules.
+Parça artık burada değil|Piece no longer available
 Dil|Language
 Işık|Lighting
 Ses|Sound

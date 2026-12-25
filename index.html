@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=86">
+<link rel="stylesheet" href="./style.css?v=87">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=82","./js/network.js":"./js/network.js?v=86","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=82","./js/language.js":"./js/language.js?v=86","./js/models.js":"./js/models.js?v=85","./js/lobby.js":"./js/lobby.js?v=86","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=87","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=80","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=78","./js/puzzle.js":"./js/puzzle.js?v=87","./js/language.js":"./js/language.js?v=87","./js/models.js":"./js/models.js?v=85","./js/lobby.js":"./js/lobby.js?v=87","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -107,12 +107,19 @@
 <dialog id="modelMenu"><div class="row"><strong>Model seç</strong><button id="closeModels">×</button></div>
 <p>Masadan bir parça seç ve tahtaya tak. İpucu, sıradaki parçayı ve hedefini sarıyla gösterir. Önizlemeyi sürükleyerek çevirebilirsin. Her model ayrı kaydedilir.</p>
 <div id="modelList"></div><button id="freeMode">Serbest moda dön</button></dialog>
+<dialog id="basketDialog" aria-labelledby="basketTitle">
+<div class="row"><b id="basketTitle">Sepet</b><b id="basketSize"></b>
+<button id="unpack" title="Masaya geri gönder" aria-label="Masaya geri gönder" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+<button id="basketClose" aria-label="Kapat">✕</button></div>
+<p id="basketHelp"></p><div id="basketList"></div>
+</dialog>
 <div id="guideBox">
-<div class="row"><button id="fold" title="Rehberi aç veya kapat">▤</button><b id="progress"></b></div>
+<div class="row"><button id="fold" title="Rehberi aç veya kapat">▤</button><b id="progress"></b><button id="basketButton" title="Sepet"><svg viewBox="0 0 24 24"><path d="M2 10h20l-3 10H5zM6 10l4-7m8 7-4-7M9 14v2m6-2v2"/></svg><span id="basketCount">0</span></button></div>
 <progress id="meter"></progress>
 <div id="guideContent">
 <canvas id="mini" aria-label="Döndürülebilir hedef model"></canvas>
 <div class="row"><button id="prev" aria-label="Önceki kat">‹</button><span id="step"></span><button id="next" aria-label="Sonraki kat">›</button></div>
+<section id="requirements"><strong>Eksik / Sepette</strong><div id="needs"></div></section>
 <div id="detail"></div><label><input type="checkbox" id="ghostModel" checked> Hayalet model</label>
 </div>
 <div id="instruction"></div>
@@ -127,11 +134,12 @@
 <select id="kind" aria-label="Parça türü"></select>
 <select id="dims" aria-label="Ölçü"></select>
 <button id="rotate" title="Döndür (R)" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 10A8 8 0 1 0 19 17M20 4v6h-6"/></svg><span class="actionName">Döndür</span></button>
+<button id="pack" hidden title="Sepete ekle"><svg viewBox="0 0 24 24"><path d="M2 11h20l-3 10H5zM12 2v6M9 5h6M9 15v2m6-2v2"/></svg><span>Sepete ekle</span></button>
 <div id="colors"></div>
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=84').catch(error=>{
+import('./js/main.js?v=87').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })
