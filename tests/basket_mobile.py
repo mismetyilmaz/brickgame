@@ -38,15 +38,17 @@ with sync_playwright() as pw:
     assert p.inner_text('#basketCount')=='0'
     assert p.is_visible('#pack')
     print('mobile OK')
-    def angle():
-        return p.evaluate("""async()=>{const m=(await import('./js/scene.js')).scene.getObjectByName('Held piece')
-        return m.visible?m.rotation.y:null}""")
-    before=angle()
-    assert before is not None
+    def check_selection():
+        assert p.is_visible('#heldCard canvas')
+        assert p.evaluate("""async()=>{const {scene}=await import('./js/scene.js')
+          return !scene.getObjectByName('Held piece').visible && !scene.getObjectByName('Placement preview').visible}""")
+    check_selection()
+    before=int(p.inner_text('#heldCard b').rstrip('°'))
     p.click('#rotate')
-    assert angle()!=before and angle() is not None
+    p.wait_for_function("r=>document.querySelector('#heldCard b').textContent===r+'°'",arg=(before+90)%360)
+    check_selection()
     p.click('#fold')
     p.click('#tidy')
-    assert angle() is not None
+    check_selection()
     assert p.evaluate("JSON.parse(localStorage['pitpit:model:agac.json']).mask.length")>0
-    print('floating + tidy OK')
+    print('single preview + tidy OK')

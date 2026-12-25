@@ -40,6 +40,7 @@ with sync_playwright() as pw:
  assert p.is_visible('#tools #putBack') and p.is_visible('#tools #rotate')
  assert not any(p.is_visible('#'+id) for id in ['select','guide','place','redo'])
  assert p.is_visible('#heldCard canvas')
+ assert p.evaluate("""async()=>!(await import('./js/scene.js')).scene.getObjectByName('Held piece').visible""")
  release=p.locator('#putBack').bounding_box()
  turn=p.locator('#rotate').bounding_box()
  card=p.locator('#heldCard').bounding_box()

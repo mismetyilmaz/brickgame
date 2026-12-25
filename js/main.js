@@ -46,6 +46,7 @@ function showSelection(){
  const active=!!moving||game.held!=null||freePick&&!game.active&&mode==='place'
  if(putBack.hidden===active)putBack.hidden=!active
  const compact=document.body.classList.contains('modelTools')
+ heldMesh.visible=!!cursor&&!compact
  if(heldCard.hidden===(compact&&active))heldCard.hidden=!(compact&&active)
  if(!active){lastIcon='';return}
  const p=moving||choice,r=moving?moveAngle:p.r
@@ -86,7 +87,6 @@ function carry(e){
  heldMesh.scale.setScalar(scale)
  heldMesh.position.set(2*x/innerWidth-1,1-2*y/innerHeight,-.86).unproject(camera)
  heldMesh.position.y-=h*unit*scale/2
- heldMesh.visible=true
  cursor=e
  dirty=true
 }
@@ -225,7 +225,8 @@ function rotate(){
   if(moving)moveAngle=(moveAngle+1)%4
   else choice.r=(choice.r+1)%4
   if(cursor)carry(cursor)
-  else preview()
+  else if(ghost.visible||!document.body.classList.contains("modelTools"))preview()
+  else dirty=true
  }else report('Önce Seç ile işaretle')
 }
 function act(p){
