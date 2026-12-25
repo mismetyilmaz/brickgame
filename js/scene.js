@@ -30,8 +30,6 @@ let radius=0,style=0
 export function home(){
  controls.target.set(0,0,0)
  camera.position.set(15,32,27)
- if(radius>40)camera.position.setLength(radius+20)
- camera.far=Math.max(180,3*radius+40)
  camera.zoom=1
  camera.updateProjectionMatrix()
  controls.update()
@@ -86,11 +84,12 @@ function wood(){
  const map=new T.CanvasTexture(c)
  map.colorSpace=T.SRGBColorSpace
  map.wrapS=map.wrapT=T.RepeatWrapping
- map.repeat.set(14,14)
+ map.repeat.set(14*tableScale,14*tableScale)
  map.anisotropy=4
  return new T.MeshStandardMaterial({map})
 }
-const table=put(new T.PlaneGeometry(400,400),wood(),0,-.55,0)
+const tableScale=32
+const table=put(new T.PlaneGeometry(400*tableScale,400*tableScale),wood(),0,-.55,0)
 table.rotation.x=-Math.PI/2
 
 renderer.shadowMap.autoUpdate=false
@@ -137,6 +136,16 @@ for(let i=0;i<22;i++){
  leaf.rotation.set(-.25-i*.042,a,0)
 }
 export function draw(){
+ // Orthographic framing depends on zoom, not orbit distance. Keep both ends
+ // of the visible tabletop inside the depth range even at the lowest tilt.
+ const tilt=controls.maxPolarAngle
+ const depth=camera.top/camera.zoom*Math.tan(tilt)+Math.abs(controls.target.y+.55)/Math.cos(tilt)
+ const distance=64*Math.ceil(Math.max(128,depth+32)/64)
+ if(controls.minDistance!==distance){
+  controls.minDistance=controls.maxDistance=distance
+  camera.far=distance*2
+  camera.updateProjectionMatrix()
+ }
  controls.update()
  backdrop.align(renderer)
  renderer.render(scene,camera)
