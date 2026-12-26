@@ -7,6 +7,7 @@ Bir model seç ve katman katman inşa et.|Choose a model and build it layer by l
 Nasıl inşa etmek istersin?|How would you like to build?
 Yerleştirme|Placement
 Başla|Start
+Bir grup seç. Her yerleştirmede sıradaki parça eline gelir.|Pick a group. The next piece is selected after each placement.
 Rahat|Relaxed
 Klasik|Classic
 Yalnızca sıradaki katmana doğru parçayı takabilirsin.|Only matching pieces fit on the next layer.

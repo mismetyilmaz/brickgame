@@ -196,7 +196,7 @@ function hover(e,drag=false){
 function cancel(next='select',message){
  freePick=false
  shared?.release()
- game.held=null
+ game.releaseHand(justPlaced)
  moving=selected=null
  mode=next
  sync(message)
@@ -392,6 +392,7 @@ online=lobby({
    refresh(){
     if(moving&&!build.board.includes(moving)||selected&&!build.board.includes(selected)||game.held!=null&&build.board.some(p=>p.id===game.held))cancel('place')
     else sync()
+    game.advanceStack()
    }
   })
   apiUid=room.uid

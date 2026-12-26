@@ -65,7 +65,37 @@ export function puzzle(build,api){
  }
  let visit,borrowed=null,extent
  let basket=[],session,mask=''
- const displayBasket=basketUI(describe,async(action,id,e)=>{
+ // Only the current piece leaves the shared basket. Snapshot the initial group
+ // so newly collected pieces never extend a player's selection.
+ let stack=null
+ const badge=el('stackCount')
+ function available(){
+  return stack.ids.filter(id=>basket.includes(id)&&!api.locked(id))
+ }
+ function releaseHand(placed){
+  if(stack&&game.held!=null&&placed?.id===game.held){
+   stack.waiting=game.held
+   stack.r=placed.r
+   if(!session)queueMicrotask(advanceStack)
+  }else stack=null
+  game.held=null
+  badge.hidden=true
+ }
+ async function advanceStack(){
+  if(stack?.waiting==null||api.busy())return
+  const group=stack
+  if(completed||unlocked&&!inside||!build.board.some(p=>p.id===group.waiting)){
+   stack=null
+   return
+  }
+  group.waiting=null
+  for(const id of available()){
+   if(group!==stack)return
+   if(await basketAction('take',id,null,group))return
+  }
+  if(stack===group)stack=null
+ }
+ async function basketAction(action,id,e,group){
   if(api.busy())return false
   if(unlocked&&!inside&&action==='take'){
    el('basketHelp').textContent='Yerleştirmek için içeri gir'
@@ -75,9 +105,13 @@ export function puzzle(build,api){
   if(add)id=game.held
   if(id==null||!pieces[id]||basket.includes(id)===add||guarded(id)||api.locked(id))return false
   if(add&&basket.length>=30){api.tell('Sepet dolu');return false}
-  if(!add)api.reset()
+  if(!add&&!group)api.reset()
+  const original=pieces
+  const ids=action==='take'&&!group?basket.filter(i=>i!==id&&same(pieces[id],pieces[i])&&!api.locked(i)):[]
   if(session){
    try{await api.pack(id,action)}catch(e){
+    if(group&&e.message==='changed')return false
+    if(group)stack=null
     if(add)api.reset()
     const message=e.message==='full'?'Sepet dolu':e.message==='changed'?'Parça artık burada değil':e.message==='offline'?'Bağlantı yok':'Sepet güncellenemedi. Firebase kurallarını kontrol edin.'
     api.tell(message)
@@ -90,10 +124,17 @@ export function puzzle(build,api){
    save()
   }
   if(add&&unlocked)goal=source=null
-  if(action==='take'){pick(loose[id],true);if(compact.matches)fold(true);api.floatPicked(e)}
-  else api.reset()
+  if(original!==pieces||group&&stack!==group)return false
+  if(action==='take'){
+   stack=group||(ids.length?{ids}:null)
+   if(group)group.ids=group.ids.filter(i=>i!==id)
+   pick(loose[id],true,group?.r)
+   if(compact.matches)fold(true)
+   if(e)api.floatPicked(e)
+  }else api.reset()
   return true
- },api.locked)
+ }
+ const displayBasket=basketUI(describe,basketAction,api.locked)
  const notice='Önce kediyi sev'
  const guarded=id=>id!=null&&id===borrowed
  function warn(){
@@ -149,6 +190,7 @@ export function puzzle(build,api){
   const parent=mobile?document.querySelector('footer'):guide
   parent.prepend(bar)
   document.body.classList.toggle('modelTools',!!mobile)
+  if(stack)(mobile?el("heldCard"):el("putBack")).append(badge)
   if(mobile){
    el('tools').prepend(el('putBack'),el('rotate'),el('pack'))
   }else{
@@ -212,7 +254,7 @@ export function puzzle(build,api){
   goal=source=null
   layer=-1
   firstMissing=undefined
-  game.held=null
+  releaseHand()
  }
  function exit(keepSave=false){
   clear()
@@ -351,6 +393,12 @@ export function puzzle(build,api){
   el('meter').value=done
   const y=levels[layer]
   const group=layer<0?stage:stage.filter(p=>p.y===y)
+  badge.hidden=!stack||game.held==null
+  if(!badge.hidden){
+   const parent=document.body.classList.contains('modelTools')?el('heldCard'):el('putBack')
+   if(badge.parentNode!==parent)parent.append(badge)
+   badge.textContent=(1+available().length)+'×'
+  }
   displayBasket(pieces,basket,group.filter(p=>missing.has(p)),game.held)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
   el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(p=>!missing.has(p)).length+' / '+group.length+' parça'
@@ -383,7 +431,7 @@ export function puzzle(build,api){
   const name=p.color==="#ed5643"?"Kırmızı":Object.keys(palette).find(k=>palette[k]===p.color)||p.color
   return (prefs.symbols?mark(p.color)+' ':'')+name+' · '+kind+' '+d+' × '+w
  }
- function pick(m,fromBasket=false){
+ function pick(m,fromBasket=false,rotation){
   if(api.busy()){api.tell("Hamle kaydediliyor…");return}
   if(!m||m.userData.slot==null||!fromBasket&&!m.visible)return
   unlock()
@@ -394,7 +442,7 @@ export function puzzle(build,api){
   api.take(id)
   const p=pieces[id]
   api.lift(p)
-  Object.assign(api.choice,{type:p.type,color:p.color,r:Math.round(m.rotation.y/(Math.PI/2))})
+  Object.assign(api.choice,{type:p.type,color:p.color,r:rotation??Math.round(m.rotation.y/(Math.PI/2))})
   update()
   api.tell(describe(p)+' alındı')
  }
@@ -524,7 +572,7 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
-  showRule,setRule,get rule(){return rule},
+  releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),
   canEdit:p=>!unlocked||inside&&!exterior(p),

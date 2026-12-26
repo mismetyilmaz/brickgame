@@ -16,7 +16,7 @@ export function basketUI(describe,action,locked){
  function toggle(on){
   removal=on
   trash.setAttribute('aria-pressed',String(on))
-  el('basketHelp').textContent=on?'Masaya geri göndermek için bir parça seç.':'Eline almak için bir parça seç.'
+  el('basketHelp').textContent=on?'Masaya geri göndermek için bir parça seç.':'Bir grup seç. Her yerleştirmede sıradaki parça eline gelir.'
  }
  el('basketButton').onclick=()=>{
   toggle(false)
