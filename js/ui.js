@@ -33,7 +33,7 @@ let noticeTimer
 export function report(message){
  const info=el('info')
  clearTimeout(noticeTimer)
- const notice=document.body.classList.contains('modelTools')&&!message?.endsWith(' alındı')&&!['Masadan parça al','Yerleştirmeye hazır','Yeni konumu seç','Konum seç','Parça takıldı'].includes(message)
+ const notice=document.body.classList.contains('modelTools')&&!message?.endsWith(' alındı')&&!['Sepetten parça al','İç mekân için sepete topla','Masadan parça al','Yerleştirmeye hazır','Yeni konumu seç','Konum seç','Parça takıldı'].includes(message)
  info.classList.toggle('notice',notice)
  if(notice)noticeTimer=setTimeout(()=>info.classList.remove('notice'),1800)
  const name=Object.keys(palette).find(key=>palette[key]===choice.color)

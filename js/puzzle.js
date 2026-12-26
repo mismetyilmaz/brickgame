@@ -12,10 +12,41 @@ import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
  let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,firstMissing,levels=[],showMini,goal,source,completed=false,stop
+ let inside=false,unlocked=false,stage=[],shell=[],furniture=[],interiorCells=new Set()
+ const cell=p=>p.x+','+p.y+','+p.z
+ const exterior=p=>!!model?.shellCount&&!interiorCells.has(cell(p))
+ const door=el('door')
+ function stageGuide(){
+  stage=unlocked?furniture:shell
+  levels=[...new Set(stage.map(p=>p.y))].sort((a,b)=>a-b)
+  firstMissing=undefined
+  goal=source=null
+  showMini=mini(stage)
+ }
+ function setView(value){
+  inside=value
+  document.body.classList.toggle('indoors',inside)
+  goal=source=null
+  firstMissing=undefined
+  el('tidy').hidden=inside
+  el('all').hidden=inside
+ }
+ door.onclick=()=>{
+  if(!unlocked||api.busy())return
+  if(game.held!=null){api.tell('Önce sepete ekle veya bırak');return}
+  setView(!inside)
+  api.reset()
+  if(compact.matches)fold(true)
+  frame()
+ }
  let visit,borrowed=null,extent
  let basket=[],session,mask=''
  const displayBasket=basketUI(describe,async(action,id,e)=>{
   if(api.busy())return false
+  if(unlocked&&!inside&&action==='take'){
+   el('basketHelp').textContent='Yerleştirmek için içeri gir'
+   return false
+  }
   const add=action==='add'
   if(add)id=game.held
   if(id==null||!pieces[id]||basket.includes(id)===add||guarded(id)||api.locked(id))return false
@@ -34,6 +65,7 @@ export function puzzle(build,api){
    savedBoard=null
    save()
   }
+  if(add&&unlocked)goal=source=null
   if(action==='take'){pick(loose[id],true);if(compact.matches)fold(true);api.floatPicked(e)}
   else api.reset()
   return true
@@ -105,6 +137,7 @@ export function puzzle(build,api){
  compact.addEventListener('change',layoutGuide)
  let lastFit=0
  function fitZoom(){
+  if(inside)return Math.min((camera.top-camera.bottom)*.67,(camera.right-camera.left)*.87)/size
   return Math.min((camera.top-camera.bottom)*.68,(camera.right-camera.left)*.84)/(2*extent)
  }
  addEventListener('resize',()=>{
@@ -120,11 +153,21 @@ export function puzzle(build,api){
   stop?.()
   if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
   home()
+  if(inside){
+   camera.position.set(0,36,14).setLength(camera.position.length())
+   controls.update()
+  }
   camera.zoom=lastFit=fitZoom()
   camera.updateProjectionMatrix()
   api.refresh()
  }
  function clear(){
+  setView(false)
+  door.hidden=true
+  el('phase').hidden=true
+  unlocked=false
+  stage=shell=furniture=[]
+  interiorCells.clear()
   basket=[]
   session=null
   mask=''
@@ -196,7 +239,10 @@ export function puzzle(build,api){
   layoutGuide()
   modelTable(true,slots)
   fitBoard()
-  levels=[...new Set(pieces.map(p=>p.y))].sort((a,b)=>a-b)
+  shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
+  furniture=pieces.slice(shell.length)
+  interiorCells=new Set(furniture.map(cell))
+  stageGuide()
   for(const [id,p] of pieces.entries()){
    const m=new T.Mesh(geometry(p.type),paint(p.color)),s=slots[id]
    m.position.set(s.x,-.54,s.z)
@@ -221,7 +267,6 @@ export function puzzle(build,api){
   room?.watchArrangement(value=>{
    if(session===room&&value!==mask)rearrange(value)
   })
-  showMini=mini(pieces)
   el('ghostModel').checked=true
   completed=pieces.every(found)
   frame()
@@ -239,9 +284,25 @@ export function puzzle(build,api){
   if(!model)return
   const used=new Set(build.board.map(p=>p.id))
   for(const id of basket)used.add(id)
-  const missing=new Set(pieces.filter(p=>!found(p)))
+  const placed=new Map(build.board.map(p=>[cell(p),p]))
+  const missing=new Set(pieces.filter(p=>{
+   const q=placed.get(cell(p))
+   return !q||!matches(p,q)
+  }))
+  if(model.shellCount){
+   const ready=shell.every(p=>!missing.has(p))
+   if(ready!==unlocked){
+    unlocked=ready
+    if(!ready)setView(false)
+    stageGuide()
+   }
+   door.hidden=!ready
+   door.textContent=inside?'Dışarı çık':'İçeri gir'
+   el('phase').hidden=false
+   el('phase').textContent=!ready?'Dış yapı':inside?'İç mekân':'İç mekân için sepete topla'
+  }
   const done=pieces.length-missing.size
-  const heights=new Set(Array.from(missing,p=>p.y))
+  const heights=new Set(stage.filter(p=>missing.has(p)).map(p=>p.y))
   const nextLayer=levels.findIndex(y=>heights.has(y))
   // Keep manual browsing until a layer is completed or reopened.
   if(firstMissing!==nextLayer){
@@ -250,7 +311,7 @@ export function puzzle(build,api){
    if(goal&&goal.y!==levels[layer])goal=source=null
   }
   if(goal&&!missing.has(goal))goal=source=null
-  if(goal){
+  if(goal&&!inside){
    const candidates=loose.filter(m=>!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
    source=candidates.find(m=>!guarded(m.userData.slot)&&!api.locked(m.userData.slot))||candidates.find(m=>guarded(m.userData.slot))
   }
@@ -259,7 +320,7 @@ export function puzzle(build,api){
   el('meter').max=pieces.length
   el('meter').value=done
   const y=levels[layer]
-  const group=layer<0?pieces:pieces.filter(p=>p.y===y)
+  const group=layer<0?stage:stage.filter(p=>p.y===y)
   displayBasket(pieces,basket,group.filter(p=>missing.has(p)),game.held)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
   el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(p=>!missing.has(p)).length+' / '+group.length+' parça'
@@ -270,17 +331,19 @@ export function puzzle(build,api){
    const p=pieces[id],g=targets[id]
    label(m,p)
    label(g,p)
-   m.visible=!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
+   m.visible=!inside&&!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
    m.material=m===source&&!guarded(id)?lit:paint(p.color)
-   g.visible=missing.has(p)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
+   g.visible=(!unlocked||inside)&&missing.has(p)&&(unlocked||id<shell.length)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
    g.material=p===goal?highlight:ghostPaint(p.color)
    g.renderOrder=p===goal?4:0
   }
   el('hint').disabled=complete
   el('assist').hidden=!goal
+  if(inside&&goal&&(game.held==null||!same(pieces[game.held],goal)))el('assist').hidden=true
   el('assist').textContent=goal&&game.held!=null&&same(pieces[game.held],goal)?'Hedefe tak':source?'Vurgulananı al':'Yerini düzelt'
+  if(unlocked&&!inside)el('assist').textContent=game.held!=null?'Sepete ekle':source?'Vurgulananı al':'İçeri gir'
   if(guarded(source?.userData.slot))el('assist').textContent=notice
-  if(complete&&!completed)stop=celebrate(pieces,api.refresh)
+  if(complete&&!completed)stop=celebrate(inside?stage:pieces,api.refresh)
   if(!complete&&completed)stop?.()
   completed=complete
   api.refresh()
@@ -315,15 +378,43 @@ export function puzzle(build,api){
  el('ghostModel').onchange=update
  el('hint').onclick=()=>{
   unlock()
-  goal=pieces.find(p=>!found(p)&&valid(p,build.board))||pieces.find(p=>!found(p))
+  const need=stage.filter(p=>!found(p))
+  goal=need.find(p=>p.y===levels[firstMissing]&&game.held!=null&&same(p,pieces[game.held]))||need.find(p=>valid(p,build.board))||need[0]
   if(!goal)return
+  if(unlocked&&game.held==null){
+   const current=need.filter(p=>p.y===levels[firstMissing])
+   const supply=basket.map(i=>pieces[i])
+   const toCollect=current.filter(p=>{
+    const i=supply.findIndex(q=>same(p,q))
+    if(i<0)return true
+    supply.splice(i,1)
+    return false
+   })
+   if(inside)goal=current.find(p=>basket.some(i=>same(p,pieces[i])))||goal
+   else if(toCollect.length)goal=toCollect[0]
+   else{goal=source=null;update();api.tell('Yerleştirmek için içeri gir');return}
+  }
   step(levels.indexOf(goal.y))
   frame()
+  if(inside){
+   if(game.held!=null&&same(pieces[game.held],goal))return
+   if(basket.some(i=>same(pieces[i],goal)))el('basketButton').click()
+   else api.tell('Dışarıdan parça getir')
+   return
+  }
   if(guarded(source?.userData.slot)){warn();return}
+  if(unlocked&&!source){api.tell('Yerleştirmek için içeri gir');return}
   if(!source&&basket.some(i=>same(pieces[i],goal))){el('basketButton').click();return}
   api.tell(source?'Sarı parça ve hedef':'Yanlış parçayı taşı')
  }
  el('assist').onclick=()=>{
+  if(!goal)return
+  if(unlocked&&!inside){
+   if(game.held!=null)el('pack').click()
+   else if(source)pick(source)
+   else door.click()
+   return
+  }
   if(game.held==null||!same(pieces[game.held],goal)){
    if(source)pick(source)
    else api.tell('Bu türün hepsi tahtada')
@@ -396,6 +487,17 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
+  visible:p=>!inside||p.y===0||!exterior(p),
+  canEdit:p=>!unlocked||inside&&!exterior(p),
+  canPlace:p=>!model?.shellCount||((!unlocked||inside)&&stage.some(q=>q.y===levels[firstMissing]&&matches(p,q))),
+  canTravel(next){
+   if(!unlocked)return true
+   if(!inside)return false
+   if(!Array.isArray(next))return !exterior(next.before||next.after)
+   return next.filter(exterior).length===shell.length
+  },
+  get prompt(){return inside?'Sepetten parça al':unlocked?'İç mekân için sepete topla':'Masadan parça al'},
+  get collecting(){return unlocked&&!inside},
   get arrangement(){return mask},
   get basket(){return basket},
   inBasket:next=>Array.isArray(next)?next.some(p=>basket.includes(p.id)):basket.includes((next.before||next.after)?.id),

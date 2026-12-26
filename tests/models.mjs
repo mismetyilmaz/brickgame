@@ -11,6 +11,12 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(model.shellCount){
+  assert(pieces.every(p=>p.x<=21&&p.z<=21))
+  const shell=pieces.slice(0,model.shellCount),inside=pieces.slice(model.shellCount)
+  for(const phase of [shell,inside])assert(phase.every((p,i)=>!i||phase[i-1].y<=p.y))
+  check({name:model.name,size:model.size,pieces:[...shell.filter(p=>p.y===0),...inside]})
+ }
  if(["otel.json","kurabiye.json","jeton.json"].includes(file)){
   assert(pieces.filter(p=>[6,7,8].includes(p.type)).length>=pieces.length/2)
   assert(pieces.every(p=>p.x<=21&&p.z<=21))

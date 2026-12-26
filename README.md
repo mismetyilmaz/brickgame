@@ -17,7 +17,9 @@ python -m http.server 8080
 - **Tek başına oyna** ile serbest yapı kurun. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
 - **Birlikte oyna** ekranında **Oda kur** veya **Odaya katıl** seçeneğini kullanın. Takma adınızı ve renginizi seçin. Davet bağlantısı oda kodunu otomatik doldurur.
 - Model modunda kedi yakındaki boş bir parçayı, yakınında yoksa uzaktaki bir parçayı yanına alır. Herhangi bir oyuncu kediyi sevince kedi uyur ve parça masadaki eski yerine döner. Serbest modda kedi yapınıza dokunmaz. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
-- **Modeller** ile 30 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Modeller** ile 31 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Kış köşkü** iki aşamalıdır. İlk eksik katmanın hedeflerine uygun parçaları takın. Dış yapı tamamlanınca kilitlenir ve **İçeri gir** açılır. Dışarıda parçaları sepete ekleyin, içeride sepetten alıp yerleştirin. **Dışarı çık** ile yeniden toplayabilirsiniz. Ortak oyunda herkes kendi görünümünü seçer.
+
 - Tek başınıza oynarken **Birlikte → Bu yapıyla oda kur** ile takılı parçaları, model veya serbest tahta boyutunu ve ortamı yeni bir odaya kopyalayın. Oyun doğrudan başlar. Davet bağlantısını veya kodu paylaşın. Tek kişilik kaydınız aynı kalır. Oyun sırasında pencerenin dışına dokunarak oyuna dönebilirsiniz.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
 - **Sepet** model modunda 30 parça alır. Rehberde **Eksik / Sepette** her renk ve tür için seçili katmana kaç parça takılması gerektiğini ve sepetteki adedi gösterir. Masadan bir parça seçip **Sepete ekle** düğmesine basın. Sepetten bir satıra dokununca o türden bir parça elinize gelir. Çöp kutusunu açıp satıra her dokunuşunuzda bir parça masaya döner. Çöp kutusuna tekrar basarak alma moduna dönün.
@@ -112,9 +114,10 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 - color altı haneli onaltılık renktir. Renk adları ve semboller için js/ui.js içindeki palette renklerini kullanın.
 - Tuğla 0–8, plaka 9–17, karo 18–26 aralığındadır. Her gruptaki sıra 1×1, 1×2, 1×3, 1×4, 1×6, 2×2, 2×3, 2×4 ve 2×6 şeklindedir. Eğimler 27–34 arasında aynı sırayı 1×1 olmadan kullanır. Yuvarlak 1×1 ve 2×2 parçalar 35 ve 36'dır.
 - Modelin köküne eklenen isteğe bağlı `"styles": {"1":"wheels","18":"flower","19":"grille","35":"column","36":"drum"}` alanı sırasıyla tekerlek çifti, çiçek, ızgara, sütun ve kazan geometrilerini seçer. Yalnızca kullanacağınız eşlemeleri ekleyin. Bir eşleme modelde o türdeki bütün parçalar için geçerlidir. Ölçüler, bağlantılar ve dönüş simetrileri korunur. Serbest mod ve diğer modeller etkilenmez.
+- İki aşamalı modellerde `shellCount` dış yapının parça sayısıdır. Önce dış yapıyı, ardından iç mekânı ayrı ayrı aşağıdan yukarıya sıralayın. İç mekân yalnızca zemin katına dayanarak kurulabilmelidir.
 - Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250, Usta 300–600, Efsane 700–900 ve Başyapıt 1000–1500 parça içerir.
 - Node.js 22.12 veya üzeriyle proje kökünde `node tests/models.mjs` çalıştırın. Doğrulama her parçayı sırayla takar ve masa dağılımındaki çakışmaları kontrol eder.
-- Python yerel sunucusunda klasör listesi, github.io adresinde GitHub Contents API yeni dosyaları bulur. Dizin listelemesi kapalıysa veya GitHub API kotası dolduysa yalnızca 30 yerleşik model bulunabilir.
+- Python yerel sunucusunda klasör listesi, github.io adresinde GitHub Contents API yeni dosyaları bulur. Dizin listelemesi kapalıysa veya GitHub API kotası dolduysa yalnızca 31 yerleşik model bulunabilir.
 
 ## Testler
 

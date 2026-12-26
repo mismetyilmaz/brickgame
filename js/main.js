@@ -133,7 +133,7 @@ function sync(message){
    scene.add(m)
    meshes.set(p,m)
   }
-  meshes.get(p).visible=p!==moving
+  meshes.get(p).visible=p!==moving&&game.visible(p)
  }
  justPlaced=null
  batch(meshes)
@@ -144,7 +144,7 @@ function sync(message){
   if(b.id==='undo'||b.id==='redo')b.disabled=!(b.id==='undo'?build.past:build.future).length
   else b.setAttribute('aria-pressed',b.id==='guide'?guides:b.id===mode)
  }
- report(game.complete?'Model tamamlandı ✨':message||(game.active&&mode==='place'?'Masadan parça al':prompts[mode]))
+ report(game.complete?'Model tamamlandı ✨':message||(game.active&&mode==='place'?game.prompt:prompts[mode]))
 }
 function guide(){
  dirty=true
@@ -159,15 +159,16 @@ function guide(){
  lines.material.color.set(ok?0x286654:0xc53529)
 }
 function preview(){
+ if(game.collecting){hide();return}
  cursor=null
  heldMesh.visible=false
  armed=null
  const board=moving?build.board.filter(p=>p!==moving):build.board
- candidate=snap(moving?{...moving,r:moveAngle}:choice,board,anchor.y,anchor.pointAt)
+ candidate=snap(moving?{...moving,r:moveAngle}:choice,game.active?board.filter(game.visible):board,anchor.y,anchor.pointAt)
  if(game.active&&!moving)candidate.id=game.held
  ghost.geometry=geometry(candidate.type)
  position(ghost,candidate)
- ok=valid(candidate,board)
+ ok=game.canPlace(candidate)&&valid(candidate,board)
  ghost.material.color.set(ok?0x53e592:0xff3434)
  ghost.visible=true
  guide()
@@ -208,6 +209,7 @@ function cancel(next='select',message){
 }
 function history(redo){
  const next=(redo?build.future:build.past).at(-1)
+ if(next&&!game.canTravel(next)){report("Dış yapı tamamlandı");return}
  if(game.active&&next&&game.inBasket(next)){report("Önce sepetten çıkar");return}
  if(game.active&&next&&(networked?game.guarded((next.before||next.after)?.id):next.some(p=>game.guarded(p.id)))){
   game.warn();return
@@ -231,6 +233,7 @@ function rotate(){
 }
 function act(p){
  if(shared?.busy){report("Hamle kaydediliyor…");return}
+ if(p&&!game.canEdit(p)){report("Dış yapı tamamlandı");return}
  if(p&&locked['p'+p.id]){report('Parça başka bir oyuncuda');return}
  if(!p){cancel(mode);return}
  switch(mode){

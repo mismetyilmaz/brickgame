@@ -371,3 +371,6 @@ body.modelTools #info.notice{
 #mixer input[type=range]{width:63%}
 #mixer label{cursor:pointer}
 @media(max-width:440px){.actions #musicButton{position:sticky;right:0;background:#fff9ed}.actions #musicButton.playing{background:#d8eddf}}
+#door:not([hidden]){position:fixed;z-index:3;right:max(14px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));background:#326953;color:white;padding:0 17px;font-size:14px;box-shadow:0 4px 12px #50362942;border:2px solid #fff9ed}
+#phase:not([hidden]){display:block;color:#346959;padding:5px 0}
+.indoors #tidy[hidden]{display:none}

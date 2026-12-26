@@ -40,6 +40,17 @@ Gece vapuru|Night ferry
 Sakura yolu|Cherry blossom path
 Sakin pazar|Quiet Sunday
 Ay ışığı|Moonlight
+Kış köşkü|Winter manor
+Sepetten parça al|Pick from basket
+İçeri gir|Go inside
+Dışarı çık|Go outside
+Dış yapı|Exterior
+İç mekân|Interior
+İç mekân için sepete topla|Collect interior pieces in the basket
+Önce sepete ekle veya bırak|Add to basket or drop first
+Yerleştirmek için içeri gir|Go inside to build
+Dış yapı tamamlandı|Exterior complete
+Dışarıdan parça getir|Collect pieces outside
 Dil|Language
 Işık|Lighting
 Ses|Sound
