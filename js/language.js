@@ -1,5 +1,7 @@
 import {prefs} from './preferences.js'
 const words=new Map(`Ayarlar|Settings
+Ana sayfa|Home
+Oda daveti|Room invitation
 Son odalarım|Recent rooms
 Son gördüğün ilerleme · Son etkinlik · Oyuncular|Last seen progress · Last active · Players
 Devam et|Continue

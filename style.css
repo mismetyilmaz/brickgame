@@ -374,3 +374,20 @@ body.modelTools #info.notice{
 #door:not([hidden]){position:fixed;z-index:3;right:max(14px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));background:#326953;color:white;padding:0 17px;font-size:14px;box-shadow:0 4px 12px #50362942;border:2px solid #fff9ed}
 #phase:not([hidden]){display:block;color:#346959;padding:5px 0}
 .indoors #tidy[hidden]{display:none}
+
+/* Ana sayfa */
+#lobby.landing::backdrop{
+ background:radial-gradient(ellipse at 48% 38%,#ffefd4aa,transparent 65%),linear-gradient(145deg,#f9dfbddd,#e6a579cc);
+ backdrop-filter:blur(16px)
+}
+body:has(#lobby.landing[open]) :is(header,footer,aside,nav,#tips,#info){visibility:hidden}
+#lobby.landing{border:1px solid #fff7eb;box-shadow:0 24px 72px #84472f38,0 5px 0 #d6a37778}
+#lobby.landing #welcome img{width:252px;margin-top:-10px}
+#lobby #continueGame:not([hidden]){justify-content:space-between;text-align:left;padding:14px 19px;border-radius:18px}
+#continueGame span{flex:1;min-width:0}
+#continueGame small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#d9f1df;margin-top:3px;font-weight:500}
+#lobby #welcome:has(#continueGame:not([hidden])) #solo{background:#f2e7d7;color:#594235;box-shadow:none;margin-top:16px}
+#inviteNote:not([hidden]){display:block;color:#336e5c;margin:12px 0 0}
+#goHome{flex:none;padding:0;width:44px}
+#goHome svg{width:22px}
+@media(max-height:540px){#lobby.landing #welcome img{display:none}}

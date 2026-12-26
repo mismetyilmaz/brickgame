@@ -43,6 +43,7 @@ with sync_playwright() as pw:
  print(p.inner_text('#info'))
  assert 'Piece placed' in p.inner_text('#info')
  p.reload()
+ p.click('#solo')
  p.wait_for_function("document.documentElement.lang==='en'")
  assert p.inner_text('#models')=='Models'
  assert p.locator('#colors span').count()==12
@@ -77,6 +78,7 @@ with sync_playwright() as pw:
  localStorage.setItem('pitpit:solo','1')
  })()""")
  p.goto(url)
+ p.click('#continueGame')
  p.wait_for_selector('#loading',state='hidden')
  metrics=p.evaluate("""async()=>{
  const {scene,renderer,draw}=await import('./js/scene.js')

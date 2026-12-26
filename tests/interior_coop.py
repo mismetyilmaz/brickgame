@@ -24,6 +24,7 @@ with sync_playwright() as pw:
    p.locator('#modelList button').filter(has_text='Kış köşkü').click()
    p.wait_for_selector('#door')
    p.click('#online')
+  else:p.click('#together')
   p.fill('#nick',name)
   return p
  a=player('Ada')

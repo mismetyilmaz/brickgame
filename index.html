@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=96">
+<link rel="stylesheet" href="./style.css?v=98">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=96","./js/language.js":"./js/language.js?v=96","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=98","./js/language.js":"./js/language.js?v=98","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=98","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -49,15 +49,17 @@
 <p>Modeller bölümünde parçaları masadan al. İpucu sana sıradaki parçayı ve yerini gösterir.</p>
 <button id="begin">Başlayalım</button>
 </dialog>
-<dialog id="lobby" aria-label="Pıt Pıt">
+<dialog class="landing" id="lobby" aria-label="Pıt Pıt">
 <div id="entry">
 <div class="entryTop"><button id="backEntry" hidden aria-label="Geri dön"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="quickLang">English</button></div>
 <div id="welcome">
 <img src="./assets/welcome.svg" alt="" width="220" height="110">
 <h1>Pıt Pıt</h1>
 <p>Tuğla Atölyesi</p>
+<button id="continueGame" class="launch" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>Devam et<small id="lastBuild"></small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
 <button id="solo" class="launch"><svg viewBox="0 0 24 24"><path d="M7 4.8Q7 3 9 4l11 7q1.5 1 0 2L9 20q-2 1-2-1Z" fill="currentColor" stroke="none"/></svg>Tek başına oyna</button>
 <button id="together" class="launch"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Birlikte oyna</button>
+<small id="inviteNote" hidden></small>
 </div>
 <form id="multiplayer" hidden>
 <h2>Birlikte oyna</h2>
@@ -105,7 +107,7 @@
 </aside>
 
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect x="3" y="12" width="30" height="21" rx="5" fill="#b65034"/><path d="M8 13V6h7v7m6 0V6h7v7" stroke="#eb7954" stroke-width="3" fill="#eb7954"/><rect x="3" y="10" width="30" height="19" rx="5" fill="#f08056"/><path d="M12 18v2m12-2v2m-9 2q3 4 6 0" stroke="#673927" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Pıt Pıt</div>
-<div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button><button id="musicButton" aria-label="Ses ve müzik" title="Ses ve müzik"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button></div></header>
+<div class="actions"><button id="goHome" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg></button><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button><button id="musicButton" aria-label="Ses ve müzik" title="Ses ve müzik"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button></div></header>
 <nav id="tools" aria-label="Yapı araçları">
 <div id="heldCard" hidden role="status"><canvas width="288" height="288" aria-hidden="true"></canvas><span></span><b></b></div>
 </nav>
@@ -156,7 +158,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=97').catch(error=>{
+import('./js/main.js?v=98').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

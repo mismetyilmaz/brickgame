@@ -14,6 +14,15 @@ export function lobby(api){
  let room,models=[],playing=false,remote,state,signals={},locks={},incoming=false
  const settings={file:'free',env:0}
  let inGame=false,showInvite=false
+ const invite=url.searchParams.get('room')
+ const lastKey='pitpit:lastGame'
+ function rememberMode(mode){
+  try{localStorage.setItem(lastKey,mode)}catch{}
+ }
+ function launch(){
+  modal.classList.remove('landing')
+  inGame=true
+ }
  const storage='pitpit:room'
  const error=message=>{
   el('netStatus').textContent=message
@@ -54,6 +63,7 @@ export function lobby(api){
   const model=models.find(m=>m.file===v.file)
   if(!model&&v.file!=='free'){error('Odadaki model bu cihazda bulunamadı.');return}
   try{
+   launch()
    playing=true
    document.body.classList.add('connected')
    atmosphere(v.env)
@@ -62,6 +72,7 @@ export function lobby(api){
    api.locks(locks)
    if(state)api.board(state)
    saveRecent()
+   rememberMode(room.code)
    remote=peers(room,api.held)
    remote.signals(signals)
    chat(room,remote.pin)
@@ -167,20 +178,31 @@ export function lobby(api){
   backdrop=false
  }
  el('online').onclick=()=>{inGame=true;if(!room)entry(true);open()}
- el('together').onclick=()=>entry(true)
+ el('together').onclick=()=>{if(invite)el('code').value=invite;entry(true,!!invite&&!inGame)}
  el('backEntry').onclick=()=>{if(!incoming){if(inGame)modal.close();else entry(false)}}
  el('hostMode').onclick=()=>chooseMode(false)
  el('guestMode').onclick=()=>chooseMode(true)
  el('carryRoom').onclick=()=>enter(true,true)
  el('multiplayer').onsubmit=e=>{e.preventDefault();enter(!joining)}
- el('solo').onclick=()=>{
+ function solo(){
   if(incoming)return
-  localStorage.setItem('pitpit:solo','1')
+  unlock()
+  launch()
+  rememberMode('solo')
   modal.close()
+ }
+ el('solo').onclick=()=>{
+  try{localStorage.removeItem('pitpit:active')}catch{}
+  solo()
+ }
+ el('goHome').onclick=()=>{
+  if(room){el('leave').click();return}
+  url.searchParams.delete('room')
+  location.replace(url.href)
  }
  el('returnGame').onclick=()=>modal.close()
  modal.oncancel=e=>{
-  if(incoming||room&&!playing)e.preventDefault()
+  if(incoming||room&&!playing||!inGame&&!el('welcome').hidden)e.preventDefault()
   else if(!room&&!inGame&&el('welcome').hidden){e.preventDefault();entry(false)}
  }
  el('copyLink').onclick=async()=>{
@@ -214,11 +236,39 @@ export function lobby(api){
  try{
   const profile=JSON.parse(localStorage.getItem('pitpit:profile'))
   if(profile){el('nick').value=profile.name;el('avatar').value=profile.color}
-  const code=sessionStorage.getItem(storage),invite=url.searchParams.get('room')
-  el('code').value=invite||code||''
-  if(invite||code)entry(true,true)
-  if(invite||code||!profile&&!localStorage.getItem('pitpit:solo'))open()
-  if(code&&(!invite||invite===code))enter(false)
- }catch{open()}
- return {push:()=>remote?.push(),get joining(){return incoming}}
+  if(invite){
+   el('code').value=invite
+   el('inviteNote').hidden=false
+   el('inviteNote').textContent='Oda daveti'+' · '+invite.slice(0,6)
+  }
+  const last=localStorage.getItem(lastKey)||sessionStorage.getItem(storage)
+  const row=last&&JSON.parse(localStorage.getItem('pitpit:recent:'+last))
+  const file=localStorage.getItem('pitpit:active')
+  const data=JSON.parse(localStorage.getItem(file?'pitpit:model:'+file:'pitpit:v1:auto'))
+  const next=el('continueGame')
+  if(row&&row.code===last&&profile){
+   el('lastBuild').textContent=row.title+' · '+row.code
+   next.hidden=false
+   next.onclick=()=>{
+    entry(true,true)
+    el('code').value=row.code
+    enter(false,false,row.created)
+   }
+  }else if(data?.board&&(file||data.board.length)){
+   el('lastBuild').textContent=(file?data.name||file.replace(/\.json$/,''):'Serbest mod')+' · '+data.board.length+' parça'
+   next.hidden=false
+   next.onclick=async()=>{
+    unlock()
+    incoming=true
+    next.disabled=el('solo').disabled=el('together').disabled=true
+    const result=await api.resume()
+    incoming=false
+    next.disabled=el('solo').disabled=el('together').disabled=false
+    if(result===false)return error(tr('Model açılamadı'))
+    solo()
+   }
+  }
+ }catch{}
+ open()
+ return {push:()=>remote?.push()}
 }

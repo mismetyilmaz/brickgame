@@ -39,7 +39,12 @@ with sync_playwright() as pw:
     layer(2)
     p.uncheck('#ghostModel')
     assert ghosts()==0
+    p.click("#goHome")
+    p.wait_for_selector("#continueGame")
+    p.keyboard.press("Escape")
+    assert p.is_visible("#continueGame")
     p.reload()
+    p.click('#continueGame')
     layer(2)
     assert ghosts()>0
     p.click('#models')

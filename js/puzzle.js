@@ -275,7 +275,7 @@ export function puzzle(build,api){
  function save(){
   if(savedBoard===build.board)return
   try{
-   localStorage.setItem(key(),JSON.stringify({signature:JSON.stringify(pieces),mask,basket,board:build.board}))
+   localStorage.setItem(key(),JSON.stringify({name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
    localStorage.setItem('pitpit:active',model.file)
    savedBoard=build.board
   }catch{el('instruction').textContent='Model kaydedilemedi.'}
@@ -473,7 +473,8 @@ export function puzzle(build,api){
    items??=await library()
    if(resume){
     const item=items.find(m=>m.file===resume)
-    if(item)start(item)
+    if(!item)throw Error()
+    start(item)
     return
    }
    list.replaceChildren()
@@ -483,7 +484,7 @@ export function puzzle(build,api){
     button.onclick=()=>{unlock();try{start(m)}catch(e){list.textContent=e.message}}
     list.append(button)
    }
-  }catch{if(resume)api.tell('Model açılamadı');else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
+  }catch{if(resume){api.tell('Model açılamadı');return false}else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
  }
  el('models').onclick=()=>menu()
  const game={
@@ -505,7 +506,7 @@ export function puzzle(build,api){
   describe,guarded,warn,locks:data=>visit?.locks(data),
   get loose(){return loose.filter(m=>m.visible)},
   pick,update,save,frame,start,exit,
-  resume(){try{const name=localStorage.getItem('pitpit:active');if(name)menu(name)}catch{}}
+  resume(){try{const name=localStorage.getItem('pitpit:active');if(name)return menu(name)}catch{}}
  }
  return game
 }

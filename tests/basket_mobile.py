@@ -32,6 +32,7 @@ with sync_playwright() as pw:
     p.click('#pack',timeout=3500)
     assert p.inner_text('#basketCount')=='1'
     p.reload()
+    p.click('#continueGame')
     p.wait_for_function("document.querySelector('#basketCount').textContent==='1'",timeout=15000)
     p.click('#basketButton')
     p.click('#basketList button')

@@ -22,6 +22,7 @@ with sync_playwright() as pw:
    p.mouse.click(10,300)
    assert not p.is_visible('#lobby')
    p.click('#online')
+  else:p.click('#together')
   p.fill('#nick',name)
   return p
  def place(p):
@@ -62,11 +63,7 @@ with sync_playwright() as pw:
   p.click('#leave')
   p.wait_for_function("!sessionStorage.getItem('pitpit:room')")
   p.wait_for_timeout(1300)
- a.wait_for_selector('#online')
- a.click('#online')
- a.wait_for_selector('#recentRooms button')
- print(a.inner_text('#recentRooms'))
- a.click('#recentRooms button')
+ a.click('#continueGame')
  a.wait_for_function("document.querySelector('#meter').value===6")
  a.click('#online')
  assert a.inner_text('#roomId').endswith(code)
