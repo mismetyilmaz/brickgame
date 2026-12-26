@@ -11,6 +11,10 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(["mercan.json","sans.json","radyo.json"].includes(file)){
+  assert(pieces.length>=1500)
+  assert(pieces.every((p,i)=>p.x<=21&&p.z<=21&&(!i||pieces[i-1].y<=p.y)))
+ }
  if(model.shellCount){
   assert(pieces.every(p=>p.x<=21&&p.z<=21))
   const shell=pieces.slice(0,model.shellCount),inside=pieces.slice(model.shellCount)
@@ -24,9 +28,9 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  assert.deepEqual(savedPieces(model,{signature:JSON.stringify(raw.pieces),board:raw.pieces}),pieces)
  assert.deepEqual(savedPieces(model,{signature:JSON.stringify(pieces),board:pieces}),pieces)
  const layout=roomLayout(slots)
- assert(layout.length<=32000)
+ assert(layout.length<=42000)
  assert.deepEqual(readLayout(layout),slots.map(({x,z,r})=>({x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})))
- const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600],Efsane:[700,900],Başyapıt:[1000,1500]})[model.level]
+ const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600],Efsane:[700,900],Başyapıt:[1000,2400]})[model.level]
  assert(pieces.length>=min&&pieces.length<=max)
  for(const [id,p] of pieces.entries()){
   const {x,z,X,Z}=bounds(p)
@@ -41,7 +45,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  for(const fraction of [.1,.5]){
   const ids=pieces.map((_,i)=>i).filter(i=>i%Math.round(1/fraction)===0)
   const mask=arrangement(pieces,ids)
-  assert(mask.length<=375)
+  assert(mask.length<=600)
   const tidy=scatter(pieces,size,mask)
   const extent=arr=>Math.max(...ids.map(i=>Math.max(Math.abs(arr[i].x),Math.abs(arr[i].z))))
   if(pieces.length>=1000)assert(extent(tidy)<extent(slots))

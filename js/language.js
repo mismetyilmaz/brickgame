@@ -200,6 +200,15 @@ Leylak|Lilac
 Gül|Rose
 Kakao|Cocoa
 Kömür|Charcoal
+Mandalina|Tangerine
+Kum|Sand
+Lacivert|Navy
+Tarçın|Cinnamon
+Nane|Mint
+Petrol mavisi|Petrol blue
+Mercan akvaryumu|Coral Aquarium
+Şans kedisi|Lucky Cat
+Nostaljik kasetçalar|Vintage Boombox
 Elma ağacı|Apple tree
 Benekli mantar|Spotted mushroom
 Küçük ev|Cottage

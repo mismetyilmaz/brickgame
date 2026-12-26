@@ -50,7 +50,7 @@
         "start": {
           ".validate": "newData.hasChildren(['layout', 'file', 'env'])",
           "layout": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32000"
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 42000"
           },
           "file": {
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
@@ -213,7 +213,7 @@
         },
         "arrangement": {
           ".write": "auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && newData.exists() && data.parent().child('start').exists() && data.parent().child('start/file').val() !== 'free'",
-          ".validate": "newData.isString() && newData.val().length <= 375 && newData.val().matches(/^[0-9a-f]+$/)"
+          ".validate": "newData.isString() && newData.val().length <= 600 && newData.val().matches(/^[0-9a-f]+$/)"
         }
       }
     }
