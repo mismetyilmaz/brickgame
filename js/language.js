@@ -159,7 +159,7 @@ PNG indir|Save PNG
 Atölyeye dön|Back to workshop
 Model seç|Choose a model
 Serbest moda dön|Return to free build
-Masadan bir parça seç ve tahtaya tak. İpucu, sıradaki parçayı ve hedefini sarıyla gösterir. Önizlemeyi sürükleyerek çevirebilirsin. Her model ayrı kaydedilir.|Take a brick from the table and place it on the board. Hint highlights the next brick and its target in yellow. Drag the preview to turn it. Each model saves separately.
+Bir model seç ve katman katman inşa et. Takılırsan “İpucu” düğmesine bas. Sıradaki parça ve yeri sarıyla işaretlenir. Her modelde ilerlemen ayrı kaydedilir.|Choose a model and build it layer by layer. Tap Hint to highlight the next piece and its spot in yellow. Progress is saved separately for each model.
 Rehberi aç veya kapat|Toggle guide
 Döndürülebilir hedef model|Rotatable model preview
 Önceki kat|Previous layer
@@ -285,8 +285,11 @@ Masadan parça al|Pick up a piece
 Vurgulananı al|Pick highlighted piece
 Hedefe tak|Snap to target
 Yerini düzelt|Reposition
-Sarı parça ve hedef|Yellow piece and target
-Yanlış parçayı taşı|Move the misplaced piece
+İşaretli parçayı sarı hedefe yerleştir.|Place the highlighted piece on the yellow target.
+Elindeki parçayı sarı hedefe yerleştir.|Place the piece you’re holding on the yellow target.
+İşaretli parçayı sepete ekle.|Add the highlighted piece to the basket.
+Parçayı sepete ekle.|Add the piece to the basket.
+Yanlış yerdeki parçayı Taşı aracıyla düzelt.|Use Move to reposition the misplaced piece.
 Bu türün hepsi tahtada|All matching pieces are on the board
 Parçayı döndür|Rotate the piece
 Hedefi boşalt|Clear the target

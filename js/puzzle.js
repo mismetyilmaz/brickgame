@@ -514,8 +514,11 @@ export function puzzle(build,api){
   }
   step(levels.indexOf(goal.y))
   frame()
+  if(game.held!=null&&same(pieces[game.held],goal)){
+   api.tell(unlocked&&!inside?'Parçayı sepete ekle.':'Elindeki parçayı sarı hedefe yerleştir.')
+   return
+  }
   if(inside){
-   if(game.held!=null&&same(pieces[game.held],goal))return
    if(basket.some(i=>same(pieces[i],goal)))el('basketButton').click()
    else api.tell('Dışarıdan parça getir')
    return
@@ -523,7 +526,8 @@ export function puzzle(build,api){
   if(guarded(source?.userData.slot)){warn();return}
   if(unlocked&&!source){api.tell('Yerleştirmek için içeri gir');return}
   if(!source&&basket.some(i=>same(pieces[i],goal))){el('basketButton').click();return}
-  api.tell(source?'Sarı parça ve hedef':'Yanlış parçayı taşı')
+  if(source&&unlocked){api.tell('İşaretli parçayı sepete ekle.');return}
+  api.tell(source?'İşaretli parçayı sarı hedefe yerleştir.':'Yanlış yerdeki parçayı Taşı aracıyla düzelt.')
  }
  el('assist').onclick=()=>{
   if(!goal)return
@@ -599,8 +603,9 @@ export function puzzle(build,api){
     return
    }
    list.replaceChildren()
-   for(const m of items){
-    if(m.living){
+   const living=items.filter(m=>m.living)
+   for(const m of [...items.filter(m=>!m.living),...living]){
+    if(m===living[0]){
      const title=document.createElement('strong')
      title.textContent='Yaşayan Modeller'
      list.append(title)
