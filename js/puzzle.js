@@ -617,7 +617,7 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
-  current,tick:now=>mill?.tick(now),mount:(e,ray)=>mill?.mount(e,ray),
+  current,tick:now=>mill?.tick(now),get carryingStructure(){return mill?.carrying},moveStructure:e=>mill?.move(e),mount:(e,drag)=>mill?.mount(e,drag),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),

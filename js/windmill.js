@@ -38,10 +38,10 @@ export function windmill(pieces,install,refresh,wheel=false){
    cabins.push(pivot)
   }
  }
- const hub=new T.Mesh(new T.CylinderGeometry(.78,.78,1.7,20),new T.MeshStandardMaterial({color:'#935844'}))
+ const hub=new T.Mesh(new T.CylinderGeometry(.78,.78,wheel?1.7:2.65,20),new T.MeshStandardMaterial({color:'#935844'}))
  hub.rotation.x=Math.PI/2
- hub.position.set(0,(wheel?15:14)*3*unit,wheel?-1.5:.64)
- rotor.position.set(0,hub.position.y,wheel?-1:1.45)
+ hub.position.set(0,(wheel?15:14)*3*unit,wheel?-1.5:3.05)
+ rotor.position.set(0,hub.position.y,wheel?-1:4.25)
  rotor.rotation.order='ZXY'
  rotor.rotation.x=Math.PI/2
  rotor.rotation.z=wheel?0:.65
@@ -54,6 +54,38 @@ export function windmill(pieces,install,refresh,wheel=false){
  const pause=el('pauseMill'),action=el('millAction')
  let phase=0,installed=-1,selected=false,paused=prefs.reduced,reduced=prefs.reduced,last=0
  const end=joints.map(p=>pieces.indexOf(p))
+ let preview,center
+ function clearPreview(){
+  if(!preview)return
+  scene.remove(preview)
+  preview.traverse(m=>{if(m.isInstancedMesh)m.dispose()})
+  preview.userData.material.dispose()
+  preview=null
+ }
+ function pickStructure(){
+  clearPreview()
+  const target=nodes[installed]
+  center=new T.Box3().setFromObject(target).getCenter(new T.Vector3())
+  preview=target.clone()
+  const material=new T.MeshStandardMaterial({transparent:true,opacity:.86,roughness:.4})
+  preview.userData.material=material
+  preview.traverse(m=>{if(m.isInstancedMesh)m.material=material})
+  scene.add(preview)
+  const right=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion)
+  preview.position.addScaledVector(right,-.42*camera.right/camera.zoom)
+ }
+ // Move in the plane through the assembly centre parallel to the screen.
+ function aim(e){
+  const projected=center.clone().project(camera)
+  const x=e.clientX/innerWidth*2-1,y=1-e.clientY/innerHeight*2
+  const distance=Math.hypot((x-projected.x)*innerWidth/2,(y-projected.y)*innerHeight/2)
+  const snap=distance<=Math.max(40,Math.min(innerWidth,innerHeight)*.115)
+  preview.position.copy(nodes[installed].position)
+  if(!snap)preview.position.add(new T.Vector3(x,y,projected.z).unproject(camera).sub(center))
+  preview.userData.material.emissive.setHex(snap?0x207548:0)
+  refresh()
+  return snap
+ }
  function redraw(){
   body.visible=phase>=3
   hub.visible=body.visible&&installed>0
@@ -74,8 +106,7 @@ export function windmill(pieces,install,refresh,wheel=false){
   })
   el('builtParts').hidden=phase<2
   action.hidden=phase!==3
-  action.textContent=selected?(installed?'Pervaneyi tak':'Gövdeyi yerleştir'):(installed?'Sepetten pervaneyi al':'Sepetten gövdeyi al')
-  if(wheel&&installed)action.textContent=selected?'Çarkı tak':'Sepetten çarkı al'
+  action.textContent=selected?'Hedefe sürükle · İptal':installed?(wheel?'Sepetten çarkı al':'Sepetten pervaneyi al'):'Sepetten gövdeyi al'
   pause.hidden=phase!==4
   pause.textContent=wheel?(paused?'Çarkı çalıştır':'Çarkı durdur'):paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
   renderer.shadowMap.needsUpdate=true
@@ -85,6 +116,7 @@ export function windmill(pieces,install,refresh,wheel=false){
   b.onclick=()=>{
    if(phase!==3||i!==installed)return
    el('basketDialog').close()
+   pickStructure()
    selected=true
    redraw()
   }
@@ -92,7 +124,9 @@ export function windmill(pieces,install,refresh,wheel=false){
  action.onclick=()=>{
   if(phase!==3)return
   if(!selected){el('basketButton').click();return}
-  install({...joints[installed],id:end[installed]})
+  clearPreview()
+  selected=false
+  redraw()
  }
  pause.onclick=()=>{paused=!paused;redraw()}
  function focus(){
@@ -108,9 +142,11 @@ export function windmill(pieces,install,refresh,wheel=false){
   get assembling(){return phase===3},
   get stage(){return groups[phase-1]},
   active:id=>pieces[id]?.phase===phase,
-  mount(e,ray){
+  get carrying(){return !!preview},
+  move(e){if(preview)aim(e)},
+  mount(e,drag){
    if(phase!==3)return false
-   if(selected&&ray.intersectObject(nodes[installed],true).length)action.click()
+   if(preview&&drag&&aim(e))install({...joints[installed],id:end[installed]})
    return true
   },
   change(missing){
@@ -129,6 +165,7 @@ export function windmill(pieces,install,refresh,wheel=false){
     const b=el('basketButton').getBoundingClientRect()
     fly.animate([{transform:'scale(1.2)'},{transform:'translate('+(b.x+b.width/2-innerWidth/2)+'px,'+(b.y+b.height/2-innerHeight/2)+'px) scale(.15)'}],{duration:820,easing:'ease-in-out'}).onfinish=()=>fly.remove()
    }
+   clearPreview()
    phase=next;installed=count;selected=false
    el('basketDialog').close()
    redraw()
@@ -158,6 +195,7 @@ export function windmill(pieces,install,refresh,wheel=false){
    return true
   },
   dispose(){
+   clearPreview()
    scene.remove(body,hub,rotor)
    hub.geometry.dispose();hub.material.dispose()
    for(const node of nodes){

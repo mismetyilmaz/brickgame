@@ -182,6 +182,7 @@ function hit(e,drag=false){
  return ray.intersectObjects([base,...game.loose,...Array.from(meshes.values()).filter(m=>m.visible)],false)[0]?.object
 }
 function hover(e,drag=false){
+ if(game.carryingStructure){if(e.buttons||e.pointerType==='touch')game.moveStructure(e);return}
  const object=hit(e,drag&&placing())
  if(!object||object.userData.slot!=null){
   hide()
@@ -280,10 +281,10 @@ function run(id){
  if(p&&['move','copy','remove','paint'].includes(id))act(p)
 }
 function release(e,drag,boardDrag){
+ if(game.mount(e,drag))return
  if(shared?.busy){report('Hamle kaydediliyor…');return}
  if(!drag){
   const object=hit(e)
-  if(game.mount(e,ray))return
   if(game.guarded(object?.userData.slot)){game.warn();return}
   if(!object&&petCat(ray))return
   if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);if(placing())carry(e);return}
@@ -350,6 +351,7 @@ bind({
  leave(e){if(e.pointerType!=='touch'&&!armed&&!(game.held!=null&&cursor))hide()},
  // Lock the gesture to its starting surface until the finger lifts.
  touchStart(e){
+  if(game.carryingStructure)return true
   if(!placing()||!(moving||game.held!=null||freePick||armed))return null
   const object=hit(e)
   if(!object||object.userData.slot!=null)return false
@@ -363,7 +365,7 @@ bind({
   if(game.active&&!moving)return object?.userData.slot!=null&&!game.guarded(object.userData.slot)||game.held!=null||mode==='move'&&object&&object!==base
   return moving||armed||object&&(mode==='place'||mode==='move'&&object!==base)
  },
- begin(e){const obj=hit(e);if(obj?.userData.slot!=null&&!moving&&(e.pointerType!=='touch'||game.held==null)){game.pick(obj);return}if(mode==='move'&&!moving)act(hit(e)?.userData.p)},
+ begin(e){if(game.carryingStructure)return;const obj=hit(e);if(obj?.userData.slot!=null&&!moving&&(e.pointerType!=='touch'||game.held==null)){game.pick(obj);return}if(mode==='move'&&!moving)act(hit(e)?.userData.p)},
  remove(){
   const p=selected||hovered
   if(p&&!moving){cancel('remove');act(p)}

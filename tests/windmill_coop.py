@@ -1,3 +1,4 @@
+from assembly import drag_structure
 from playwright.sync_api import sync_playwright
 import os, shutil
 with sync_playwright() as pw:
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
  for i,p in enumerate((a,c)):
   p.click('#millAction')
   p.click('#mountBody' if not i else '#mountRotor')
-  p.click('#millAction')
+  drag_structure(p,bool(i))
   for tab in (a,c):
    tab.wait_for_function('n=>document.querySelector("#meter").value===n',arg=1192+i)
  for tab in (a,c):

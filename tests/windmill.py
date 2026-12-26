@@ -1,3 +1,4 @@
+from assembly import drag_structure
 import os, shutil
 from playwright.sync_api import sync_playwright
 
@@ -44,7 +45,7 @@ with sync_playwright() as pw:
         if part=='Body' and os.getenv('SHOT'):p.locator('#basketDialog').screenshot(path='/workspace/yapi-sepeti.png')
         assert p.inner_text('#basketSize')=='0 / 30'
         p.click('#mount'+part)
-        p.click('#millAction')
+        drag_structure(p,part=='Rotor')
         print(part,p.inner_text('#progress'))
     assert p.inner_text('#progress').startswith('4/4')
     p.wait_for_function('a=>angle()!==a',arg=p.evaluate('angle()'))

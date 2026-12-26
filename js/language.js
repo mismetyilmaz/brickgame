@@ -219,6 +219,7 @@ Dönme dolap ayağı|Ferris wheel support
 Sepetten çarkı al|Pick wheel from basket
 Çarkı çalıştır|Start wheel
 Çarkı durdur|Pause wheel
+Hedefe sürükle · İptal|Drag to target · Cancel
 Pervane|Rotor
 Takıldı|Installed
 Sepette|In basket
