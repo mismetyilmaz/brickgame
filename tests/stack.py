@@ -20,12 +20,20 @@ with sync_playwright() as pw:
     p.locator('#modelList button').filter(has_text='Deniz feneri').click()
     p.click('#confirmRule')
     p.click('#basketButton')
+    assert p.is_visible('#basketTip')
+    p.click('#unpack')
+    assert not p.is_visible('#basketTip')
+    p.click('#unpack')
     p.click('#basketList button')
     p.wait_for_selector('#stackCount')
     if os.getenv('SCREEN'):p.screenshot(path=os.environ['SCREEN'])
     for i in range(10,0,-1):
         assert p.inner_text('#stackCount')==str(i)+'×'
         assert p.inner_text('#basketCount')==str(i-1)
+        if i==2:
+            p.click('#basketButton')
+            assert not p.is_visible('#basketTip')
+            p.click('#basketClose')
         if i==9:
             p.set_viewport_size({'width':390,'height':800})
             p.wait_for_selector('#heldCard #stackCount')

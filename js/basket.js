@@ -16,7 +16,7 @@ export function basketUI(describe,action,locked){
  function toggle(on){
   removal=on
   trash.setAttribute('aria-pressed',String(on))
-  el('basketHelp').textContent=on?'Masaya geri göndermek için bir parça seç.':'Bir grup seç. Her yerleştirmede sıradaki parça eline gelir.'
+  el('basketHelp').textContent=on?'Masaya geri göndermek için bir parça seç.':'Eline almak için bir parça seç.'
  }
  el('basketButton').onclick=()=>{
   toggle(false)
@@ -41,6 +41,7 @@ export function basketUI(describe,action,locked){
  }
  return (pieces,ids,missing,held)=>{
   const stock=groups(pieces,ids)
+  el('basketTip').hidden=!Array.from(stock.values()).some(group=>group.ids.length>1)
   el('basketCount').textContent=ids.length
   el('basketSize').textContent=ids.length+' / 30'
   el('pack').hidden=held==null
