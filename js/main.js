@@ -180,14 +180,8 @@ function hit(e,drag=false){
  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-(e.clientY-offset)/innerHeight*2},camera)
  return ray.intersectObjects([base,...game.loose,...Array.from(meshes.values()).filter(m=>m.visible)],false)[0]?.object
 }
-let touched,lastTouch=0
 function hover(e,drag=false){
  const object=hit(e,drag&&placing())
- if(object?.userData.slot!=null&&object!==touched&&performance.now()-lastTouch>130){
-  sound('touch',object.userData.piece)
-  lastTouch=performance.now()
- }
- touched=object
  if(!object||object.userData.slot!=null){
   hide()
   if(placing())carry(e)
