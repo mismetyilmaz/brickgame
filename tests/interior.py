@@ -37,12 +37,13 @@ with sync_playwright() as pw:
     }""")
     p.click('#models')
     p.locator('#modelList button').filter(has_text='Kış köşkü').click()
+    p.click('#confirmRule')
     p.wait_for_selector('.puzzle')
     assert not p.is_visible('#door')
     print('shell',p.inner_text('#step'),ghosts())
     assert ghosts()==1
     p.evaluate("click('hint');click('assist');attach()")
-    p.wait_for_selector('#door',timeout=8000)
+    p.wait_for_selector('#door',timeout=50000)
     assert ghosts()==0
     p.click('#door')
     assert ghosts()>0

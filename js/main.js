@@ -376,16 +376,16 @@ studio.resume()
 sync()
 if(!build.board.length)preview()
 online=lobby({
- chooseModel:game.chooseModel,
+ chooseModel:game.chooseModel,showRule:game.showRule,setRule:game.setRule,
  resume:file=>game.resume(file),
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
- snapshot:()=>({model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size,env:prefs.env}),
- play(room,model,layout,freeSize){
+ snapshot:()=>({rule:game.rule,model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size,env:prefs.env}),
+ play(room,model,layout,freeSize,rule){
   networked=true
   if(game.active)game.exit(true)
   build.board=[];build.past=[];build.future=[]
-  if(model)game.start(model,layout,room)
+  if(model)game.start(model,layout,room,rule)
   else{setSize(freeSize);fitBoard();cancel('place')}
   shared=share(build,room,model?.pieces,{
    tell:report,cancel:message=>cancel('place',message),

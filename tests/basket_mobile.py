@@ -18,6 +18,7 @@ with sync_playwright() as pw:
             m=>m.visible && m.material?.opacity===.52).length""")
     p.click('#models')
     p.locator('#modelList button').filter(has_text='Elma ağacı').click()
+    p.click('#confirmRule')
     layer(1)
     assert ghosts()==5
     p.set_viewport_size({'width':390,'height':760})

@@ -22,6 +22,7 @@ with sync_playwright() as pw:
    }""")
    p.click('#models')
    p.locator('#modelList button').filter(has_text='Kış köşkü').click()
+   p.click('#confirmRule')
    p.wait_for_selector('#door')
    p.click('#online')
   else:p.click('#together')

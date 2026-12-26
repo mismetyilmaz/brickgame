@@ -20,7 +20,9 @@ python -m http.server 8080
 - **Birlikte oyna** ekranında **Oda kur** veya **Odaya katıl** seçeneğini kullanın. Takma adınızı ve renginizi seçin. Davet bağlantısı oda kodunu otomatik doldurur.
 - Model modunda kedi yakındaki boş bir parçayı, yakınında yoksa uzaktaki bir parçayı yanına alır. Herhangi bir oyuncu kediyi sevince kedi uyur ve parça masadaki eski yerine döner. Serbest modda kedi yapınıza dokunmaz. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
 - **Modeller** ile 31 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
-- **Kış köşkü** iki aşamalıdır. İlk eksik katmanın hedeflerine uygun parçaları takın. Dış yapı tamamlanınca kilitlenir ve **İçeri gir** açılır. Dışarıda parçaları sepete ekleyin, içeride sepetten alıp yerleştirin. **Dışarı çık** ile yeniden toplayabilirsiniz. Ortak oyunda herkes kendi görünümünü seçer.
+- Model seçerken **Rahat** yalnızca ilk eksik katmandaki doğru konuma, doğru renk ve yöndeki parçaları kabul eder. **Klasik** modda bağlantı ve çakışma kurallarına uyan parçaları serbestçe yerleştirebilirsiniz. **Tercihimi hatırla** sonraki tek kişilik modellerde seçim ekranını atlar. Ayarlardan tercihi değiştirebilirsiniz. Devam ettiğiniz oyun kendi seçimini korur.
+- Birlikte oynarken oda sahibi bekleme odasında modeli ve yerleştirme kuralını seçer. Başlamış bir yapıyı paylaşırsanız kuralı da aktarılır. Oyun sırasında yalnızca oda sahibi kuralı değiştirebilir. Eski odalara katılmadan önce tüm oyuncular sayfayı yenilemelidir.
+- **Kış köşkü** iki aşamalıdır. İçeri girmek için tüm dış hedefleri tamamlayın. Dış yapı tamamlanınca kilitlenir ve **İçeri gir** açılır. Dışarıda parçaları sepete ekleyin, içeride sepetten alıp yerleştirin. **Dışarı çık** ile yeniden toplayabilirsiniz. Ortak oyunda herkes kendi görünümünü seçer.
 
 - Tek başınıza oynarken **Birlikte → Bu yapıyla oda kur** ile takılı parçaları, model veya serbest tahta boyutunu ve ortamı yeni bir odaya kopyalayın. Oyun doğrudan başlar. Davet bağlantısını veya kodu paylaşın. Tek kişilik kaydınız aynı kalır. Oyun sırasında pencerenin dışına dokunarak oyuna dönebilirsiniz.
 - **Birlikte** ile ad ve renk seçin. Oda kodunu veya davet bağlantısını arkadaşlarınıza verin. Oda sahibi model ve ortam seçer. Tüm oyuncular hazır olduğunda Başlat açılır. Telefonlar arasında localhost bağlantısı paylaşmak yerine Pages bağlantısını kullanın. Bir odada her oyuncu için ayrı bir tarayıcı profili veya cihaz gerekir.
@@ -77,6 +79,8 @@ Bu alanlar istemci yapılandırmasıdır. Yönetici parolası, hizmet hesabı JS
 Authentication → Get started → Sign-in method → Add new provider → Anonymous → Enable → Save yolunu izleyin. CONFIGURATION_NOT_FOUND hatasında Authentication kurulumunu ve projenin doğru seçildiğini kontrol edin. OPERATION_NOT_ALLOWED için Anonymous sağlayıcısını kontrol edin.
 
 ## 3. Realtime Database kurallarını yayımlayın
+
+Oyun başladıktan sonra oda sahibinin kuralı değiştirebilmesi için 10.1 sürümündeki `settings/placement` iznini içeren kuralları yayımlayın. Bekleme odasındaki ilk seçim bu izni gerektirmez.
 
 
 1.000 ve üzeri numaralı model parçaları için 8.2 sürümündeki dört basamaklı parça numarası kuralı gerekir. GitHub Pages bu kuralı Firebase’e otomatik yüklemez.

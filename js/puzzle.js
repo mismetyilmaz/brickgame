@@ -1,3 +1,4 @@
+import {chooseRule,control,preference,rememberRule} from './placement.js'
 import {basketUI} from './basket.js'
 import {catPlay} from './cat-play.js'
 import {label,mark} from './effects.js'
@@ -11,10 +12,33 @@ import {check,matches,same,scatter,arrangement,library,savedPieces} from './mode
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
+ let rule='relaxed'
+ const playRule=control('playRule',async value=>{
+  if(!session){
+   setRule(value)
+   rememberRule(value,el('rememberInGame').checked)
+   return
+  }
+  if(session.uid!==session.owner)return
+  try{await session.setRule(value)}
+  catch{playRule.show(rule,true,true);el('ruleError').textContent='Oyun sırasında değiştirmek için Firebase kurallarını güncelleyin.'}
+ })
+ function showRule(){
+  if(!model)return
+  playRule.show(rule,!session||session.uid===session.owner,!!session)
+  el('rememberPlay').hidden=!!session
+ }
+ function setRule(value){
+  if(!model)return
+  rule=value
+  showRule()
+  if(!session){savedBoard=null;save()}
+ }
+ el('rememberInGame').onchange=e=>rememberRule(rule,e.target.checked)
  let savedBoard,free,model,pieces=[],loose=[],targets=[],layer=-1,firstMissing,levels=[],showMini,goal,source,completed=false,stop
- let inside=false,unlocked=false,stage=[],shell=[],furniture=[],interiorCells=new Set()
+ let inside=false,unlocked=false,stage=[],shell=[],furniture=[],shellCells=new Map()
  const cell=p=>p.x+','+p.y+','+p.z
- const exterior=p=>!!model?.shellCount&&!interiorCells.has(cell(p))
+ const exterior=p=>!!model?.shellCount&&shellCells.has(cell(p))&&matches(p,shellCells.get(cell(p)))
  const door=el('door')
  function stageGuide(){
   stage=unlocked?furniture:shell
@@ -162,12 +186,14 @@ export function puzzle(build,api){
   api.refresh()
  }
  function clear(){
+  el('playRule').hidden=el('rememberPlay').hidden=true
+  el('ruleError').textContent=''
   setView(false)
   door.hidden=true
   el('phase').hidden=true
   unlocked=false
   stage=shell=furniture=[]
-  interiorCells.clear()
+  shellCells.clear()
   basket=[]
   session=null
   mask=''
@@ -202,7 +228,7 @@ export function puzzle(build,api){
   if(!keepSave)try{localStorage.removeItem('pitpit:active')}catch{}
   api.reset()
  }
- function start(data,layout,room){
+ function start(data,layout,room,selectedRule){
   if(!model)free={size,build:{board:build.board,past:build.past,future:build.future},choice:{...api.choice}}
   const old=size
   let slots
@@ -217,10 +243,13 @@ export function puzzle(build,api){
   model=data
   pieces=data.pieces
   session=room
+  rule=selectedRule||(data.shellCount?'relaxed':'classic')
+  el('rememberInGame').checked=!!preference()
   build.board=[];build.past=[];build.future=[]
   try{
    const saved=!layout&&JSON.parse(localStorage.getItem(key()))
    if(saved){
+    if(!selectedRule&&saved.rule)rule=saved.rule
     if(saved.signature===JSON.stringify(pieces)&&saved.mask?.length===Math.ceil(pieces.length/4)&&/^[0-9a-f]+$/.test(saved.mask)){
      mask=saved.mask
      slots=scatter(pieces,size,mask)
@@ -232,6 +261,7 @@ export function puzzle(build,api){
      basket=[...new Set(saved.basket.filter(i=>Number.isInteger(i)&&pieces[i]&&!ids.has(i)))].slice(0,30)
    }
   }catch{}
+  showRule()
   document.body.classList.add('puzzle')
   el('modelMenu').close()
   el('catalog').hidden=true
@@ -241,7 +271,7 @@ export function puzzle(build,api){
   fitBoard()
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
-  interiorCells=new Set(furniture.map(cell))
+  shellCells=new Map(shell.map(p=>[cell(p),p]))
   stageGuide()
   for(const [id,p] of pieces.entries()){
    const m=new T.Mesh(geometry(p.type),paint(p.color)),s=slots[id]
@@ -275,7 +305,7 @@ export function puzzle(build,api){
  function save(){
   if(savedBoard===build.board)return
   try{
-   localStorage.setItem(key(),JSON.stringify({name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
+   localStorage.setItem(key(),JSON.stringify({rule,name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
    localStorage.setItem('pitpit:active',model.file)
    savedBoard=build.board
   }catch{el('instruction').textContent='Model kaydedilemedi.'}
@@ -378,7 +408,7 @@ export function puzzle(build,api){
  el('ghostModel').onchange=update
  el('hint').onclick=()=>{
   unlock()
-  const need=stage.filter(p=>!found(p))
+  const need=stage.filter(p=>!found(p)&&(rule==='classic'||p.y===levels[firstMissing]))
   goal=need.find(p=>p.y===levels[firstMissing]&&game.held!=null&&same(p,pieces[game.held]))||need.find(p=>valid(p,build.board))||need[0]
   if(!goal)return
   if(unlocked&&game.held==null){
@@ -422,7 +452,7 @@ export function puzzle(build,api){
   }
   if(!matches({...goal,r:api.choice.r},goal)){api.tell('Parçayı döndür');return}
   const placed={...goal,id:game.held}
-  if(build.edit(null,placed)){api.landed(placed);api.reset()}
+  if(game.canPlace(placed)&&build.edit(null,placed)){api.landed(placed);api.reset()}
   else api.tell('Hedefi boşalt')
  }
  function rearrange(value){
@@ -484,17 +514,21 @@ export function puzzle(build,api){
    for(const m of items){
     const button=document.createElement('button')
     button.textContent=m.name+' · '+m.level+' · '+m.pieces.length+' parça'
-    button.onclick=()=>{unlock();try{start(m);onPicked?.()}catch(e){list.textContent=e.message}}
+    button.onclick=()=>chooseRule(m,selected=>{
+     unlock()
+     try{start(m,null,null,selected);onPicked?.()}catch(e){list.textContent=e.message}
+    })
     list.append(button)
    }
   }catch{if(resume){api.tell('Model açılamadı');return false}else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
  }
  el('models').onclick=()=>menu()
  const game={
+  showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),
   canEdit:p=>!unlocked||inside&&!exterior(p),
-  canPlace:p=>!model?.shellCount||((!unlocked||inside)&&stage.some(q=>q.y===levels[firstMissing]&&matches(p,q))),
+  canPlace:p=>!model||((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
   canTravel(next){
    if(!unlocked)return true
    if(!inside)return false

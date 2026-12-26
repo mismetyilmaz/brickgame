@@ -4,6 +4,16 @@ Nasıl oynamak istersin?|How would you like to play?
 İstediğin yapıyı özgürce kur.|Build anything you like.
 Model modu|Model mode
 Bir model seç ve katman katman inşa et.|Choose a model and build it layer by layer.
+Nasıl inşa etmek istersin?|How would you like to build?
+Yerleştirme|Placement
+Başla|Start
+Rahat|Relaxed
+Klasik|Classic
+Yalnızca sıradaki katmana doğru parçayı takabilirsin.|Only matching pieces fit on the next layer.
+Parçaları bağlantı olan her yere takabilir, hatalarını kendin düzeltebilirsin.|Build anywhere pieces connect and fix mistakes yourself.
+Tercihimi hatırla|Remember my choice
+Oda sahibi herkes için seçer.|The host chooses for everyone.
+Oyun sırasında değiştirmek için Firebase kurallarını güncelleyin.|Update Firebase rules to change this during play.
 Oyunlarım|My games
 Tek kişilik oyunlarım|Solo games
 Bu tarayıcıda henüz kayıtlı oyun yok.|No games saved in this browser yet.

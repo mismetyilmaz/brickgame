@@ -12,6 +12,7 @@ with sync_playwright() as pw:
  p.click('#begin')
  p.click('#models')
  p.locator('#modelList button').first.click()
+ p.click('#confirmRule')
  p.wait_for_selector('.puzzle')
  def check(w,h):
   dims=p.evaluate("Array.from(document.querySelectorAll('canvas'),c=>[c.width,c.height])")

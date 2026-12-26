@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     p.click('#solo')
     p.click('#soloModel')
     p.locator('#modelList button').filter(has_text='Elma ağacı').click()
+    p.click('#confirmRule')
     p.click('#begin')
     p.evaluate("""async()=>{const {renderer}=await import('./js/scene.js')
         renderer.setPixelRatio(.45); renderer.shadowMap.enabled=false}""")
@@ -55,5 +56,6 @@ with sync_playwright() as pw:
     assert ghosts()>0
     p.click('#models')
     p.locator('#modelList button').filter(has_text='Benekli mantar').click()
+    p.click('#confirmRule')
     layer(1)
     print('layers OK')

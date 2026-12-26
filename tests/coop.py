@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   p.on('console',lambda e:print(name,e.type,e.text[:250]) if e.type in ['warning','error'] and 'GPU' not in e.text else None)
   p.route('**/firebase-config.js',lambda route:route.fulfill(content_type='text/javascript',body="""export const firebaseConfig={apiKey:'demo',projectId:'demo-pitpit',databaseURL:'https://demo-pitpit-default-rtdb.firebaseio.com',appId:'demo',emulator:true}"""))
   p.goto('http://localhost:8080/'+('?room='+code if code else ''))
-  p.evaluate("""async()=>{const {renderer}=await import("./js/scene.js");renderer.setPixelRatio(.35);renderer.shadowMap.enabled=false}""")
+  p.evaluate("""async()=>{const {renderer}=await import("./js/scene.js");renderer.setPixelRatio(.35);renderer.shadowMap.enabled=false;renderer.setAnimationLoop(null)}""")
   p.click('#together')
   p.fill('#nick',name)
   return p
@@ -28,6 +28,8 @@ with sync_playwright() as pw:
  a.wait_for_function("document.querySelectorAll('#players div').length===2")
 
  a.select_option('#roomModel','agac.json')
+ a.click('#roomRule [data-rule=classic]')
+ c.wait_for_selector('#roomRule [data-rule=classic][aria-pressed=true]:disabled')
  a.select_option('#sky','1')
  c.wait_for_function("document.querySelector('#sky').value==='1' && document.querySelector('#roomModel').value==='agac.json'")
  if os.getenv('PITPIT_SCREEN'): a.screenshot(path=os.environ['PITPIT_SCREEN'])
@@ -35,12 +37,20 @@ with sync_playwright() as pw:
  a.wait_for_function("!document.querySelector('#startGame').disabled")
  click(a,'startGame')
  for p in [a,c]:p.wait_for_selector('.puzzle')
+ for p in (a,c):
+  p.wait_for_selector('#playRule [data-rule=classic][aria-pressed=true]',state='attached')
+ assert c.is_disabled('#playRule [data-rule=relaxed]')
+ a.click('#gear')
+ a.click('#playRule [data-rule=relaxed]')
+ c.wait_for_selector('#playRule [data-rule=relaxed][aria-pressed=true]',state='attached')
+ a.click('#done')
  print('started')
  def count(n):
   for p in [a,c]:
    p.wait_for_function("n=>document.querySelector('#meter').value===n",arg=n)
  for i in range(34):
   p=[a,c][i%2]
+  p.wait_for_timeout(350)
   p.evaluate("""()=>{
     const el=id=>document.getElementById(id)
     el('hint').click()

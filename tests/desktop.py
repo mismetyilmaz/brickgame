@@ -15,6 +15,7 @@ with sync_playwright() as pw:
         print(name,'loading')
         p.click('#models')
         p.locator('#modelList button').filter(has_text=name).click()
+        p.click('#confirmRule')
         p.wait_for_function('name=>document.querySelector("#progress").textContent.includes(name)',arg=name)
         p.click('#hint')
         p.click('#assist')

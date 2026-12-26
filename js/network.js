@@ -135,6 +135,7 @@ export async function join(code,profile,events,transfer,expected){
   get connected(){return !closed&&!disconnected},
   ready:value=>set(mySeat+'/ready',value),
   settings:value=>set('settings',value),
+  setRule:value=>set('settings/placement',value),
   start:value=>set('start',value),
   signal:value=>set(cursor,value),
   messages(callback,failed){

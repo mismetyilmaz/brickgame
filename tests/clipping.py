@@ -12,6 +12,7 @@ with sync_playwright() as pw:
         renderer.setPixelRatio(.45); renderer.shadowMap.enabled=false}""")
     p.click('#models')
     p.locator('#modelList button').filter(has_text='Pastel rıhtım').click()
+    p.click('#confirmRule')
     p.wait_for_selector('.puzzle')
     p.evaluate("""async()=>{
       const {renderer,draw,scene,camera:c,controls:o}=await import('./js/scene.js')

@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     assert p.is_visible('#select') and p.is_visible('#guide')
     p.click('#models')
     p.locator('#modelList button').first.click()
+    p.click('#confirmRule')
     p.wait_for_selector('.puzzle')
     assert not p.is_visible('#select') and not p.is_visible('#guide')
     p.evaluate("""async()=>{

@@ -1,3 +1,4 @@
+import {control,encodeModel,decodeModel} from './placement.js'
 import {remember,forget,recent,sweep} from './recent.js'
 import {roomPieces} from './shared.js'
 import {sizes} from './rules.js'
@@ -13,6 +14,19 @@ export function lobby(api){
  const modal=el('lobby'),url=new URL(location.href)
  let room,models=[],playing=false,remote,state,signals={},locks={},incoming=false
  const settings={file:'free',env:0}
+ let roomRule='relaxed',override
+ const picker=control('roomRule',value=>{roomRule=value;sendSettings()})
+ function updatePicker(){
+  if(settings.file==='free')el('roomRule').hidden=true
+  else picker.show(roomRule,room.owner===room.uid,true)
+ }
+ function sendSettings(){
+  if(room.owner!==room.uid||playing)return
+  settings.file=el('roomModel').value
+  settings.env=Number(el('sky').value)
+  updatePicker()
+  safe(room.settings({...settings,file:encodeModel(settings.file,roomRule)}))
+ }
  let inGame=false,showInvite=false
  const invite=url.searchParams.get('room')
  const lastKey='pitpit:lastGame'
@@ -38,6 +52,7 @@ export function lobby(api){
  function roster(people,owner){
   el('eraseRoom').hidden=room.creator!==room.uid||people.length!==1
   const host=room.uid===owner
+  if(playing)api.showRule();else updatePicker()
   el('players').replaceChildren()
   for(const person of people){
    const item=document.createElement('div')
@@ -53,12 +68,19 @@ export function lobby(api){
  }
  function configure(v){
   if(!v)return
-  Object.assign(settings,v)
-  el('roomModel').value=v.file
+  override=v.placement
+  if(playing){if(override)api.setRule(override);return}
+  const {file,rule}=decodeModel(v.file)
+  Object.assign(settings,{file,env:v.env})
+  roomRule=rule||roomRule
+  updatePicker()
+  el('roomModel').value=file
   el('sky').value=v.env
  }
  function start(v){
   if(playing)return
+  const decoded=decodeModel(v.file)
+  v={...v,file:decoded.file}
   Object.assign(settings,{file:v.file,env:v.env})
   const model=models.find(m=>m.file===v.file)
   if(!model&&v.file!=='free'){error('Odadaki model bu cihazda bulunamadı.');return}
@@ -68,7 +90,7 @@ export function lobby(api){
    document.body.classList.add('connected')
    atmosphere(v.env)
    const freeSize=model?14:JSON.parse(v.layout)?.size
-   api.play(room,model,model?readLayout(v.layout):[],sizes.includes(freeSize)?freeSize:14)
+   api.play(room,model,model?readLayout(v.layout):[],sizes.includes(freeSize)?freeSize:14,override||decoded.rule)
    api.locks(locks)
    if(state)api.board(state)
    saveRecent()
@@ -94,8 +116,8 @@ export function lobby(api){
   try{
    let transfer
    if(carry){
-    const {model,board,size,env,basket,arrangement}=api.snapshot()
-    transfer={arrangement,basket:model?basket:[],file:model?.file||'free',env,pieces:roomPieces(board,model),
+    const {model,board,size,env,basket,arrangement,rule}=api.snapshot()
+    transfer={arrangement,basket:model?basket:[],file:encodeModel(model?.file||'free',rule),env,pieces:roomPieces(board,model),
      layout:model?roomLayout(scatter(model.pieces,model.size)):JSON.stringify({size})}
     models=model?[model]:[]
    }
@@ -278,11 +300,11 @@ export function lobby(api){
   catch{prompt(tr('Davet bağlantısı'),url.href)}
  }
  el('ready').onclick=()=>safe(room.ready(!room.seats.find(p=>p.uid===room.uid)?.ready))
- el('roomModel').onchange=el('sky').onchange=()=>safe(room.settings({file:el('roomModel').value,env:Number(el('sky').value)}))
+ el('roomModel').onchange=el('sky').onchange=sendSettings
  el('startGame').onclick=()=>{
   if(room.owner!==room.uid||!room.seats.every(p=>p.ready))return
   const model=models.find(m=>m.file===settings.file)
-  safe(room.start({...settings,layout:roomLayout(model?scatter(model.pieces,model.size):[])}))
+  safe(room.start({...settings,file:encodeModel(settings.file,roomRule),layout:roomLayout(model?scatter(model.pieces,model.size):[])}))
  }
  el('eraseRoom').onclick=async()=>{
   if(!confirm(tr('Oda, yapı ve sohbet kalıcı olarak silinsin mi?')))return

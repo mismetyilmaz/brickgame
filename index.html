@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=100">
+<link rel="stylesheet" href="./style.css?v=101">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=100","./js/language.js":"./js/language.js?v=100","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=100","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=101","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=101","./js/language.js":"./js/language.js?v=101","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=101","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -29,8 +29,15 @@
 <div class="row"><label><input data-opt="rain" type="checkbox">Yağmur</label><label><input data-opt="fire" type="checkbox">Şömine</label></div>
 </fieldset>
 </dialog>
+<dialog id="placementDialog" aria-labelledby="choiceTitle">
+<div class="row"><strong id="choiceTitle">Nasıl inşa etmek istersin?</strong><button id="closePlacement" aria-label="Kapat">×</button></div>
+<p id="chosenModel"></p><div id="soloRule"></div>
+<label><input type="checkbox" id="rememberRule"> Tercihimi hatırla</label>
+<button id="confirmRule">Başla</button>
+</dialog>
 <dialog id="settings">
 <div class="row"><strong>Ayarlar</strong><button id="done" aria-label="Kapat">×</button></div>
+<div id="playRule" hidden></div><label id="rememberPlay" hidden><input type="checkbox" id="rememberInGame"> Tercihimi hatırla</label><output id="ruleError"></output>
 <label>Dil <select data-opt="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
 <label id="lightChoice">Işık <select data-opt="env"><option value="0">Gündüz</option><option value="1">Gün batımı</option><option value="2">Gece</option></select></label>
 
@@ -96,6 +103,7 @@
 <div id="players"></div>
 <div id="waiting">
 <label>Oyun <select id="roomModel"><option value="free">Serbest mod</option></select></label>
+<div id="roomRule" hidden></div>
 <label>Ortam <select id="sky"><option value="0">Gündüz</option><option value="1">Gün batımı</option><option value="2">Gece</option></select></label>
 <p>Herkes hazır olduğunda oda sahibi oyunu başlatabilir.</p>
 <div class="row"><button id="ready">Hazırım</button><button id="startGame">Başlat</button></div>
@@ -171,7 +179,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=100').catch(error=>{
+import('./js/main.js?v=101').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

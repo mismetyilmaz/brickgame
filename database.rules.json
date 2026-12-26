@@ -31,6 +31,10 @@
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128"
         },
         "settings": {
+          "placement": {
+            ".validate": "newData.val() === 'classic' || newData.val() === 'relaxed'",
+            ".write": "auth != null && (root.child('rooms').child($room).child('seats/a/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/b/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/c/uid').val() === auth.uid || root.child('rooms').child($room).child('seats/d/uid').val() === auth.uid) && root.child('rooms').child($room).child('owner').val() === auth.uid && root.child('rooms').child($room).child('start').exists() && newData.exists()"
+          },
           ".validate": "newData.hasChildren(['file', 'env'])",
           "file": {
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"

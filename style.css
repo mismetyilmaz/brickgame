@@ -413,3 +413,14 @@ body:has(#lobby.landing[open]) :is(header,footer,aside,nav,#tips,#info){visibili
 #lobby #soloModes #soloModel{background:#f2e7d7;color:#594235;box-shadow:0 3px 0 #dfceb7;margin-top:16px}
 #modelMenu>.row:first-child{position:sticky;top:-20px;background:#fff9ed;padding:6px 0}
 #modelList button{text-align:left;line-height:1.4;padding-block:8px}
+
+dialog .placement{margin:14px 0;text-align:left}
+dialog .placement button,#lobby .placement button{display:block;text-align:left;margin:8px 0;width:100%;padding:11px 14px;border:2px solid transparent;background:#f3e9dc;border-radius:16px;opacity:1}
+dialog .placement button[aria-pressed=true],#lobby .placement button[aria-pressed=true]{border-color:#367460;background:#e2f1e7;color:#245947}
+.placement button[aria-pressed=true] b:after{content:' ✓'}
+.placement button small{display:block;line-height:1.4;font-size:13px;font-weight:500;margin-top:3px}
+#placementDialog label,#rememberPlay:not([hidden]){display:flex;align-items:center;justify-content:start;gap:8px;min-height:44px}
+#rememberPlay[hidden]{display:none}
+#rememberRule,#rememberInGame{width:19px;height:19px;accent-color:#336e5c}
+#confirmRule{width:100%;color:white;background:#336e5c;margin-top:10px}
+#ruleError:empty{display:none}

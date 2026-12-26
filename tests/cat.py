@@ -12,6 +12,7 @@ with sync_playwright() as pw:
  p.click('#begin')
  p.click('#models')
  p.locator('#modelList button').first.click()
+ p.click('#confirmRule')
  p.wait_for_selector('.puzzle')
  p.evaluate('''async()=>{
  const {scene,camera,animateTable,draw,renderer}=await import('./js/scene.js')

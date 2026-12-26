@@ -55,6 +55,7 @@ with sync_playwright() as pw:
  p.wait_for_selector('#modelList button')
  assert p.locator('#modelList button').count()>=6
  p.locator('#modelList button').first.click()
+ p.click('#confirmRule')
  p.wait_for_selector('.puzzle')
  print(p.inner_text('#progress'))
  for w,h in [(390,844),(844,390)]:
