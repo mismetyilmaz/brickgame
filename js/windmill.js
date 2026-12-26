@@ -4,9 +4,9 @@ import {geometry,position,unit} from './bricks.js'
 import {prefs} from './preferences.js'
 import {portrait} from './guide.js'
 const el=id=>document.getElementById(id)
-function structure(pieces){
+function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
  const root=new T.Group(),dummy=new T.Object3D()
- const mat=new T.MeshStandardMaterial({roughness:.37})
+
  for(const type of new Set(pieces.map(p=>p.type))){
   const rows=pieces.filter(p=>p.type===type)
   const mesh=new T.InstancedMesh(geometry(type),mat,rows.length)
@@ -22,21 +22,35 @@ function structure(pieces){
  root.userData.material=mat
  return root
 }
-export function windmill(pieces,install,refresh){
+export function windmill(pieces,install,refresh,wheel=false){
  const groups=[1,2,3,4].map(n=>pieces.filter(p=>p.phase===n))
  const [tower,blades,joints]=groups
- const body=structure(tower),rotor=structure(blades)
+ const body=structure(tower),rotor=structure(blades.filter(p=>p.pod==null))
+ const cabins=[]
+ if(wheel){
+  for(let i=0;i<8;i++){
+   const cabin=structure(blades.filter(p=>p.pod===i),rotor.userData.material)
+   const pivot=new T.Group()
+   new T.Box3().setFromObject(cabin).getCenter(pivot.position)
+   cabin.position.copy(pivot.position).negate()
+   pivot.add(cabin)
+   rotor.add(pivot)
+   cabins.push(pivot)
+  }
+ }
  const hub=new T.Mesh(new T.CylinderGeometry(.78,.78,1.7,20),new T.MeshStandardMaterial({color:'#935844'}))
  hub.rotation.x=Math.PI/2
- hub.position.set(0,14*3*unit,.64)
- rotor.position.set(0,hub.position.y,1.45)
+ hub.position.set(0,(wheel?15:14)*3*unit,wheel?-1.5:.64)
+ rotor.position.set(0,hub.position.y,wheel?-1:1.45)
  rotor.rotation.order='ZXY'
  rotor.rotation.x=Math.PI/2
- rotor.rotation.z=.65
+ rotor.rotation.z=wheel?0:.65
  rotor.name='Windmill rotor'
  body.name='Windmill tower'
  const nodes=[body,rotor]
  const buttons=[el('mountBody'),el('mountRotor')]
+ buttons[0].querySelector('span').textContent=wheel?'Dönme dolap ayağı':'Değirmen gövdesi'
+ buttons[1].querySelector('span').textContent=wheel?'Çark ve kabinler':'Pervane'
  const pause=el('pauseMill'),action=el('millAction')
  let phase=0,installed=-1,selected=false,paused=prefs.reduced,reduced=prefs.reduced,last=0
  const end=joints.map(p=>pieces.indexOf(p))
@@ -61,8 +75,9 @@ export function windmill(pieces,install,refresh){
   el('builtParts').hidden=phase<2
   action.hidden=phase!==3
   action.textContent=selected?(installed?'Pervaneyi tak':'Gövdeyi yerleştir'):(installed?'Sepetten pervaneyi al':'Sepetten gövdeyi al')
+  if(wheel&&installed)action.textContent=selected?'Çarkı tak':'Sepetten çarkı al'
   pause.hidden=phase!==4
-  pause.textContent=paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
+  pause.textContent=wheel?(paused?'Çarkı çalıştır':'Çarkı durdur'):paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
   renderer.shadowMap.needsUpdate=true
   refresh()
  }
@@ -137,7 +152,9 @@ export function windmill(pieces,install,refresh){
    }
    if(reduced!==prefs.reduced){paused=reduced=prefs.reduced;redraw()}
    if(paused)return false
-   rotor.rotation.z-=dt*.19
+   rotor.rotation.z-=dt*(wheel?.116:.19)
+   // The flat build turns upright around X, so local Y is the axle.
+   for(const pivot of cabins)pivot.rotation.y=-rotor.rotation.z
    return true
   },
   dispose(){
@@ -145,7 +162,7 @@ export function windmill(pieces,install,refresh){
    hub.geometry.dispose();hub.material.dispose()
    for(const node of nodes){
     node.userData.material.dispose()
-    node.children.forEach(m=>m.dispose())
+    node.traverse(m=>{if(m.isInstancedMesh)m.dispose()})
    }
    action.hidden=pause.hidden=el('builtParts').hidden=true
    action.onclick=pause.onclick=null

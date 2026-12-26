@@ -210,6 +210,15 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Panayır dönme dolabı|Carnival Ferris wheel
+Dönme dolap ayağı|Ferris wheel support
+Çark ve kabinler|Wheel and gondolas
+2/4 · Çark|2/4 · Wheel
+4/4 · Park|4/4 · Park
+Çarkı tak|Attach wheel
+Sepetten çarkı al|Pick wheel from basket
+Çarkı çalıştır|Start wheel
+Çarkı durdur|Pause wheel
 Pervane|Rotor
 Takıldı|Installed
 Sepette|In basket

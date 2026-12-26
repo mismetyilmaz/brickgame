@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=106">
+<link rel="stylesheet" href="./style.css?v=107">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/tools.js":"./js/tools.js?v=106","./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=106","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=106","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=106","./js/language.js":"./js/language.js?v=106","./js/models.js":"./js/models.js?v=106","./js/lobby.js":"./js/lobby.js?v=106","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/windmill.js":"./js/windmill.js?v=107","./js/tools.js":"./js/tools.js?v=107","./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=107","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=107","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=107","./js/language.js":"./js/language.js?v=107","./js/models.js":"./js/models.js?v=107","./js/lobby.js":"./js/lobby.js?v=107","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -186,7 +186,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=106').catch(error=>{
+import('./js/main.js?v=107').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

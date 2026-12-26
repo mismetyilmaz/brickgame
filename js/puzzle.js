@@ -18,6 +18,7 @@ export function puzzle(build,api){
  const current=board=>mill?board.filter(p=>active(p.id)&&!mill.assembling):board
  function clearBase(p){
   const {x,z,X,Z}=bounds(p)
+  if(model.living==='wheel')return !(x<21&&X>3&&z<10&&Z>6)&&!(Z>10&&z<15&&bounds(p).Y>7)
   for(let i=x;i<X;i++)for(let j=z;j<Z;j++)if(Math.hypot(i-11.5,j-8.5)<=6.2)return false
   return true
  }
@@ -332,8 +333,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(model.living==='windmill'){
-   mill=windmill(pieces,install,api.refresh)
+  if(['windmill','wheel'].includes(model.living)){
+   mill=windmill(pieces,install,api.refresh,model.living==='wheel')
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -391,7 +392,7 @@ export function puzzle(build,api){
     build.past=[];build.future=[]
     document.body.classList.toggle('assembling',mill.assembling)
     el('phase').hidden=false
-    el('phase').textContent=['','1/4 · Gövde','2/4 · Pervane','3/4 · Birleştirme','4/4 · Bahçe'][mill.phase]
+    el('phase').textContent=['','1/4 · Gövde',model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
     el('tidy').hidden=mill.assembling
     el('all').hidden=mill.assembling
     el('basketDialog').close()
