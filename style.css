@@ -143,13 +143,13 @@ body.puzzle #info{font-size:13px}
 @media(max-height:520px){#tools{max-width:calc(100vw - 390px)}.puzzle #tools,body.puzzle #tools{max-width:calc(100vw - 290px)}header{justify-content:flex-end}}
 .peer span{display:flex;align-items:center;gap:4px;font-size:11px;padding:0}
 .peer svg{width:34px;height:26px}
-#settings label{display:flex;min-height:46px;align-items:center;justify-content:space-between;font-size:14px;gap:5px}
-#settings fieldset{border:1px solid #dfcdb6;padding:7px 12px;border-radius:18px;margin:14px 0}
-#settings legend{padding:0 6px;color:#36735f}
+:is(#settings,#mixer) label{display:flex;min-height:46px;align-items:center;justify-content:space-between;font-size:14px;gap:5px}
+:is(#settings,#mixer) fieldset{border:1px solid #dfcdb6;padding:7px 12px;border-radius:18px;margin:14px 0}
+:is(#settings,#mixer) legend{padding:0 6px;color:#36735f}
 #settings .row{flex-wrap:wrap}
-#settings input{padding:0;accent-color:#397760;cursor:pointer}
-#settings input[type=range]{width:47%;height:44px}
-#settings input[type=checkbox]{width:20px;height:20px}
+:is(#settings,#mixer) input{padding:0;accent-color:#397760;cursor:pointer}
+:is(#settings,#mixer) input[type=range]{width:47%;height:44px}
+:is(#settings,#mixer) input[type=checkbox]{width:20px;height:20px}
 #settings #home{width:100%;margin:0 0 10px}
 #settings #replay,#begin{width:100%;background:#38715f;color:white}
 .connected #settings #lightChoice{display:none}
@@ -314,9 +314,9 @@ body.modelTools #info.notice{
  body.modelTools #tools{
   --toolsTop:max(5px,env(safe-area-inset-top));--actionsTop:calc(var(--toolsTop) + 62px);
   left:max(6px,env(safe-area-inset-left));right:auto;margin:0;
-  width:min(334px,calc(100vw - 211px - env(safe-area-inset-left) - env(safe-area-inset-right)))
+  width:min(334px,calc(100vw - 255px - env(safe-area-inset-left) - env(safe-area-inset-right)))
  }
- body.connected.modelTools #tools{width:min(334px,calc(100vw - 230px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+ body.connected.modelTools #tools{width:min(334px,calc(100vw - 274px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
  .modelTools #heldCard:not([hidden]){width:clamp(58px,19dvh,84px)}
 }
 @media(max-height:520px) and (max-width:510px){
@@ -355,3 +355,19 @@ body.modelTools #info.notice{
 #guideBox #basketButton{flex-shrink:0}
 #tidy{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:6px;background:#e4eee2;color:#296151;font-size:13px}#tidy svg{width:18px}
 #guideBox>.row:first-child{position:sticky;top:-9px;z-index:2;background:#fff9ed;padding:7px 0 4px}
+
+#musicButton.playing,#repeatSong[aria-pressed=true]{color:#276552;background:#d8eddf}
+#mixer{width:min(360px,94vw);padding:16px}
+#mixTitle{font-size:19px}
+#deck{background:#f3e7d5;border-radius:19px;margin-top:12px;padding:12px}
+#deck strong,#tempo{color:#316855}
+#track{width:100%;margin:8px 0;background:#fffaf2;font-size:16px}
+#transport{display:flex;justify-content:center;align-items:center;gap:6px}
+#transport button{padding:0;background:#fffaf2}
+#transport #playSong{background:#38715f;color:white;width:52px;height:52px;border-radius:50%}
+#playSong path{stroke-width:3}
+#transport #repeatSong[aria-pressed=true]{background:#38715f;color:white}
+#mixer fieldset{margin-bottom:0}
+#mixer input[type=range]{width:63%}
+#mixer label{cursor:pointer}
+@media(max-width:440px){.actions #musicButton{position:sticky;right:0;background:#fff9ed}.actions #musicButton.playing{background:#d8eddf}}

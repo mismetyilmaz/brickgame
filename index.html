@@ -3,23 +3,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=92">
+<link rel="stylesheet" href="./style.css?v=94">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=88","./js/language.js":"./js/language.js?v=89","./js/models.js":"./js/models.js?v=89","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=94","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=80","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=88","./js/language.js":"./js/language.js?v=94","./js/models.js":"./js/models.js?v=89","./js/lobby.js":"./js/lobby.js?v=88","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
-<dialog id="settings">
-<div class="row"><strong>Ayarlar</strong><button id="done" aria-label="Kapat">×</button></div>
-<label>Dil <select data-opt="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
-<label id="lightChoice">Işık <select data-opt="env"><option value="0">Gündüz</option><option value="1">Gün batımı</option><option value="2">Gece</option></select></label>
+<dialog id="mixer" aria-labelledby="mixTitle">
+<div class="row"><strong id="mixTitle">Ses ve müzik</strong><button id="mixClose" aria-label="Kapat">×</button></div>
+<div id="deck">
+<div class="row"><strong>Lo-fi</strong><small id="tempo"></small></div>
+<select id="track" aria-label="Çalma listesi"></select>
+<div id="transport">
+<button id="previousSong" aria-label="Önceki parça"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg></button>
+<button id="playSong" aria-label="Oynat"><svg viewBox="0 0 24 24"><path/></svg></button>
+<button id="nextSong" aria-label="Sonraki parça"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg></button>
+<button id="repeatSong" aria-label="Parçayı tekrarla" title="Parçayı tekrarla"><svg viewBox="0 0 24 24"><path d="m14 3 3 3-3 3M4 12v-2q0-4 4-4h9M10 21 7 18l3-3m10-3v2q0 4-4 4H7"/></svg></button>
+</div>
+</div>
 <fieldset><legend>Ses</legend>
 <label>Efektler <input data-opt="effects" type="range" min="0" max="1" step="0.01"></label>
 <label>Müzik <input data-opt="music" type="range" min="0" max="1" step="0.01"></label>
 <label>Ortam <input data-opt="ambient" type="range" min="0" max="1" step="0.01"></label>
-<div class="row"><label><input data-opt="rain" type="checkbox">Yağmur</label><label><input data-opt="fire" type="checkbox">Şömine</label><label><input data-opt="lofi" type="checkbox">Lo-fi</label></div>
+<div class="row"><label><input data-opt="rain" type="checkbox">Yağmur</label><label><input data-opt="fire" type="checkbox">Şömine</label></div>
 </fieldset>
+</dialog>
+<dialog id="settings">
+<div class="row"><strong>Ayarlar</strong><button id="done" aria-label="Kapat">×</button></div>
+<label>Dil <select data-opt="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+<label id="lightChoice">Işık <select data-opt="env"><option value="0">Gündüz</option><option value="1">Gün batımı</option><option value="2">Gece</option></select></label>
+
 <label>Görüntü kalitesi <select data-opt="quality"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label>
 <label>Kamera hızı <input data-opt="speed" type="range" min=".3" max="2" step=".1"></label>
 <label>Titreşim <input data-opt="haptics" type="checkbox"></label>
@@ -91,7 +105,7 @@
 </aside>
 
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect x="3" y="12" width="30" height="21" rx="5" fill="#b65034"/><path d="M8 13V6h7v7m6 0V6h7v7" stroke="#eb7954" stroke-width="3" fill="#eb7954"/><rect x="3" y="10" width="30" height="19" rx="5" fill="#f08056"/><path d="M12 18v2m12-2v2m-9 2q3 4 6 0" stroke="#673927" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Pıt Pıt</div>
-<div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button></div></header>
+<div class="actions"><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button><button id="musicButton" aria-label="Ses ve müzik" title="Ses ve müzik"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button></div></header>
 <nav id="tools" aria-label="Yapı araçları">
 <div id="heldCard" hidden role="status"><canvas width="288" height="288" aria-hidden="true"></canvas><span></span><b></b></div>
 </nav>

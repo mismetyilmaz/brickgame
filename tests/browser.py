@@ -18,10 +18,22 @@ with sync_playwright() as pw:
  p.click('#solo')
  assert p.inner_text('#begin')=='Start building'
  p.click('#skip')
- p.click('#gear')
+ p.click('#musicButton')
  p.check('[data-opt=rain]')
  p.check('[data-opt=fire]')
- p.check('[data-opt=lofi]')
+ assert p.locator('#track option').count()==8
+ p.click('#playSong')
+ assert p.get_attribute('#playSong','aria-label')=='Pause'
+ p.click('#previousSong')
+ assert p.input_value('#track')=='7'
+ p.click('#nextSong')
+ assert p.input_value('#track')=='0'
+ p.select_option('#track','3')
+ p.click('#repeatSong')
+ p.click('#playSong')
+ assert p.get_attribute('#playSong','aria-label')=='Play'
+ p.click('#mixClose')
+ p.click('#gear')
  p.check('[data-opt=symbols]')
  p.select_option('[data-opt=quality]','low')
  p.check('[data-opt=reduced]')

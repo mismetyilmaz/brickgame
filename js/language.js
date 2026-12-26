@@ -25,6 +25,21 @@ Masayı düzenle|Tidy table
 Parçalar toplandı|Pieces gathered
 Masada boş parça yok|No loose pieces on the table
 Masa düzenlenemedi. Firebase kurallarını kontrol edin.|Unable to tidy. Check Firebase rules.
+Ses ve müzik|Sound and music
+Çalma listesi|Playlist
+Oynat|Play
+Duraklat|Pause
+Önceki parça|Previous track
+Sonraki parça|Next track
+Parçayı tekrarla|Repeat track
+İlk tuğla|First brick
+Pencere kenarı|Window seat
+Tarçınlı latte|Cinnamon latte
+Kedi uykusu|Catnap
+Gece vapuru|Night ferry
+Sakura yolu|Cherry blossom path
+Sakin pazar|Quiet Sunday
+Ay ışığı|Moonlight
 Dil|Language
 Işık|Lighting
 Ses|Sound

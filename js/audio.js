@@ -1,4 +1,5 @@
-import {prefs} from './preferences.js'
+import {tracks,step} from './playlist.js'
+import {prefs,store} from './preferences.js'
 import {parts} from './rules.js'
 let ctx,noise,beat=0,clock
 const buses={}
@@ -58,16 +59,51 @@ function note(parent,freq,amp,duration,delay=0,end=freq,attack=.002){
  osc.connect(g).connect(parent)
  osc.start(t);osc.stop(t+duration+.01)
 }
-function playBeat(){
- if(prefs.fire&&Math.random()<.62)hiss(buses.fire,'bandpass',450+Math.random()*2000,.06+Math.random()*.16,.08+Math.random()*.23)
- if(!prefs.lofi)return
- const chord=[[130.81,164.81,196,246.94],[110,130.81,164.81,196],[87.31,130.81,164.81,220],[98,146.83,174.61,220]][Math.floor(beat/8)%4]
- if(beat%8===0)chord.forEach((f,i)=>note(buses.music,f,.10,4.2,i*.042,f*.998,.09))
- if(beat%4===0)note(buses.music,112,.13,.34,0,48)
- if(beat%4===2)hiss(buses.music,'bandpass',1400,.22,.075)
- if(beat%2)hiss(buses.music,'highpass',5600,.075,.029,.026+ctx.currentTime)
- if([1,4,6].includes(beat%8))note(buses.music,2*chord[[1,2,3,2][beat%4]],.057,1.35,.025,2*chord[[1,2,3,2][beat%4]],.025)
- beat++
+let channel,next=0,fireAt=0
+if(!Number.isInteger(prefs.track)||!tracks[prefs.track])prefs.track=0
+function changeChannel(){
+ const now=ctx.currentTime
+ if(channel)channel.gain.setTargetAtTime(0,now,.025)
+ channel=null
+ if(prefs.lofi){
+  channel=ctx.createGain()
+  channel.connect(buses.music)
+  next=now+.025
+ }
+}
+export function playback(index,playing=true){
+ if(index!=null){
+  prefs.track=(index+tracks.length)%tracks.length
+  beat=0
+ }
+ prefs.lofi=playing
+ store()
+ unlock()
+ if(ctx)changeChannel()
+ document.dispatchEvent(new Event('musicchange'))
+}
+function schedule(){
+ const now=ctx.currentTime
+ if(now>=fireAt){
+  fireAt=now+.41
+  if(prefs.fire&&Math.random()<.62)hiss(buses.fire,'bandpass',450+Math.random()*2000,.06+Math.random()*.16,.08+Math.random()*.23)
+ }
+ if(!channel)return
+ const track=tracks[prefs.track]
+ if(beat>=track.drums.length*32){
+  if(now>=next)playback(prefs.repeat?prefs.track:prefs.track+1)
+  return
+ }
+ if(next>now+.12)return
+ const offset=Math.max(0,next-now)
+ step(track,beat++,
+  (f,a,d,t,end,attack)=>note(channel,f,a,d,offset+t,end,attack),
+  (filter,f,d,a,t)=>hiss(channel,filter,f,d,a,now+offset+t))
+ next=Math.max(now,next)+30/track.bpm
+}
+function startClock(){
+ clearInterval(clock)
+ clock=setInterval(schedule,60)
 }
 export function unlock(){
  if(!window.AudioContext)return
@@ -82,7 +118,8 @@ export function unlock(){
   for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
   hiss(buses.fire,'lowpass',155)
   mix()
-  clock=setInterval(playBeat,410)
+  changeChannel()
+  startClock()
  }
  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
 }
@@ -90,7 +127,7 @@ for(const event of ['pointerdown','keydown','click'])addEventListener(event,unlo
 document.addEventListener('visibilitychange',()=>{
  if(!ctx)return
  if(document.hidden){clearInterval(clock);ctx.suspend()}
- else{unlock();clearInterval(clock);clock=setInterval(playBeat,410)}
+ else{unlock();startClock()}
 })
 export function sound(event,piece){
  if(event==='snap'&&prefs.haptics&&navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(9)
