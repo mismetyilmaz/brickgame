@@ -404,3 +404,12 @@ body:has(#lobby.landing[open]) :is(header,footer,aside,nav,#tips,#info){visibili
 #emptyGames{text-align:center}
 #lobby:has(#gamesPage:not([hidden])){touch-action:pan-y;overscroll-behavior:contain}
 #historyRooms[hidden]{display:none}
+
+#soloModes h2{font-size:22px;text-align:center;margin:6px 0 22px;letter-spacing:-.5px}
+#lobby #soloModes .launch{padding:17px 16px;text-align:left;gap:14px}
+#soloModes span{flex:1}
+#soloModes small{display:block;font-size:13px;line-height:1.4;font-weight:500;margin-top:4px}
+#soloModes svg{flex:none}
+#lobby #soloModes #soloModel{background:#f2e7d7;color:#594235;box-shadow:0 3px 0 #dfceb7;margin-top:16px}
+#modelMenu>.row:first-child{position:sticky;top:-20px;background:#fff9ed;padding:6px 0}
+#modelList button{text-align:left;line-height:1.4;padding-block:8px}

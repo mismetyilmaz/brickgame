@@ -7,6 +7,13 @@ with sync_playwright() as pw:
     p.set_default_timeout(50000)
     p.goto(os.getenv('PITPIT_URL','http://localhost:8080/'))
     p.click('#solo')
+    assert not p.is_visible('header') and not p.is_visible('#begin')
+    p.click('#soloModel')
+    p.click('#closeModels')
+    p.click('#backEntry')
+    p.click('#solo')
+    p.click('#soloModel')
+    p.locator('#modelList button').filter(has_text='Elma ağacı').click()
     p.click('#begin')
     p.evaluate("""async()=>{const {renderer}=await import('./js/scene.js')
         renderer.setPixelRatio(.45); renderer.shadowMap.enabled=false}""")
@@ -16,8 +23,6 @@ with sync_playwright() as pw:
     def ghosts():
         return p.evaluate("""async()=> (await import('./js/scene.js')).scene.children.filter(
             m=>m.visible && m.material?.opacity===.52).length""")
-    p.click('#models')
-    p.locator('#modelList button').filter(has_text='Elma ağacı').click()
     layer(1)
     assert ghosts()==5
     for i in range(5):

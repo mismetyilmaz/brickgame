@@ -462,7 +462,9 @@ export function puzzle(build,api){
  el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
  el('closeModels').onclick=()=>el('modelMenu').close()
  let items
- async function menu(resume){
+ let menuId=0
+ async function menu(resume,onPicked){
+  const id=++menuId
   const list=el('modelList')
   if(!resume){
    el('modelMenu').showModal()
@@ -471,6 +473,7 @@ export function puzzle(build,api){
   }
   try{
    items??=await library()
+   if(id!==menuId)return
    if(resume){
     const item=items.find(m=>m.file===resume)
     if(!item)throw Error()
@@ -481,13 +484,14 @@ export function puzzle(build,api){
    for(const m of items){
     const button=document.createElement('button')
     button.textContent=m.name+' · '+m.level+' · '+m.pieces.length+' parça'
-    button.onclick=()=>{unlock();try{start(m)}catch(e){list.textContent=e.message}}
+    button.onclick=()=>{unlock();try{start(m);onPicked?.()}catch(e){list.textContent=e.message}}
     list.append(button)
    }
   }catch{if(resume){api.tell('Model açılamadı');return false}else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
  }
  el('models').onclick=()=>menu()
  const game={
+  chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),
   canEdit:p=>!unlocked||inside&&!exterior(p),
   canPlace:p=>!model?.shellCount||((!unlocked||inside)&&stage.some(q=>q.y===levels[firstMissing]&&matches(p,q))),

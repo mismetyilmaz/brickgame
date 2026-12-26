@@ -6,7 +6,7 @@ with sync_playwright() as pw:
     p = browser.new_page(reduced_motion='reduce',ignore_https_errors=True, viewport={'width':1024,'height':720})
     p.set_default_timeout(50000)
     p.goto(os.getenv('PITPIT_URL','http://localhost:8080/'))
-    p.click('#solo')
+    p.click('#solo'); p.click('#soloFree')
     p.click('#begin')
     p.click('#gear')
     p.select_option('[data-opt=quality]','low')

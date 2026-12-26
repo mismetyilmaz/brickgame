@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  p.goto(url)
  p.click('#quickLang')
  assert p.inner_text('#solo')=='Play solo'
- p.click('#solo')
+ p.click('#solo'); p.click('#soloFree')
  assert p.inner_text('#begin')=='Start building'
  p.click('#skip')
  p.click('#musicButton')
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
  print(p.inner_text('#info'))
  assert 'Piece placed' in p.inner_text('#info')
  p.reload()
- p.click('#solo')
+ p.click('#solo'); p.click('#soloFree')
  p.wait_for_function("document.documentElement.lang==='en'")
  assert p.inner_text('#models')=='Models'
  assert p.locator('#colors span').count()==12

@@ -156,6 +156,7 @@ export function lobby(api){
  }
  function entry(online,guest=false){
   if(incoming)return
+  el('soloModes').hidden=true
   el('gamesPage').hidden=true
   el('multiplayer').append(el('historyRooms'))
   if(online)recent(row=>{
@@ -194,12 +195,19 @@ export function lobby(api){
   modal.close()
  }
  el('solo').onclick=()=>{
+  if(incoming)return
+  el('welcome').hidden=true
+  el('soloModes').hidden=el('backEntry').hidden=false
+  el('soloFree').focus()
+ }
+ el('soloModel').onclick=()=>api.chooseModel(solo)
+ el('soloFree').onclick=()=>{
   try{localStorage.removeItem('pitpit:active')}catch{}
   solo()
  }
  async function resumeSolo(file){
   if(incoming)return
-  if(!file){el('solo').click();return}
+  if(!file){el('soloFree').click();return}
   unlock()
   incoming=true
   const pages=[el('welcome'),el('gamesPage')]

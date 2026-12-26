@@ -376,6 +376,7 @@ studio.resume()
 sync()
 if(!build.board.length)preview()
 online=lobby({
+ chooseModel:game.chooseModel,
  resume:file=>game.resume(file),
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,

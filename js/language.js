@@ -1,5 +1,9 @@
 import {prefs} from './preferences.js'
 const words=new Map(`Ayarlar|Settings
+Nasıl oynamak istersin?|How would you like to play?
+İstediğin yapıyı özgürce kur.|Build anything you like.
+Model modu|Model mode
+Bir model seç ve katman katman inşa et.|Choose a model and build it layer by layer.
 Oyunlarım|My games
 Tek kişilik oyunlarım|Solo games
 Bu tarayıcıda henüz kayıtlı oyun yok.|No games saved in this browser yet.

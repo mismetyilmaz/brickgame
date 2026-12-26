@@ -12,7 +12,7 @@ with sync_playwright() as pw:
   p.goto('http://localhost:8080/'+('?room='+code if code else ''))
   p.evaluate("""async()=>{const {renderer}=await import("./js/scene.js");renderer.setPixelRatio(.35);renderer.shadowMap.enabled=false}""")
   if not code:
-   p.click('#solo')
+   p.click('#solo'); p.click('#soloFree')
    p.click('#begin')
    p.evaluate("""async()=>{
     const {fitModel}=await import('./js/models.js')

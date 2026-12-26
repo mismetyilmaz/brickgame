@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     p.click('#backEntry')
     p.click('#quickLang')
     assert p.inner_text('#solo')=='Play solo'
-    p.click('#solo')
+    p.click('#solo'); p.click('#soloFree')
     p.wait_for_selector('#begin')
     p.set_viewport_size({'width':1280,'height':800})
     p.goto(url+'?room=123456')

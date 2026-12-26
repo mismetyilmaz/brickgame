@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.on('console',lambda e:print(e.text[:300]) if e.type=='error' else None)
  p.add_init_script("""window.purrs=0;const play=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){if(Math.abs(this.buffer?.duration-1.85)<.01)window.purrs++;return play.apply(this,a)}""")
  p.goto(os.getenv('PITPIT_URL','http://localhost:8080/'))
- p.click('#solo')
+ p.click('#solo'); p.click('#soloFree')
  p.click('#begin')
  p.click('#models')
  p.locator('#modelList button').first.click()
