@@ -514,11 +514,8 @@ export function puzzle(build,api){
   }
   step(levels.indexOf(goal.y))
   frame()
-  if(game.held!=null&&same(pieces[game.held],goal)){
-   api.tell(unlocked&&!inside?'Parçayı sepete ekle.':'Elindeki parçayı sarı hedefe yerleştir.')
-   return
-  }
   if(inside){
+   if(game.held!=null&&same(pieces[game.held],goal))return
    if(basket.some(i=>same(pieces[i],goal)))el('basketButton').click()
    else api.tell('Dışarıdan parça getir')
    return
@@ -526,8 +523,7 @@ export function puzzle(build,api){
   if(guarded(source?.userData.slot)){warn();return}
   if(unlocked&&!source){api.tell('Yerleştirmek için içeri gir');return}
   if(!source&&basket.some(i=>same(pieces[i],goal))){el('basketButton').click();return}
-  if(source&&unlocked){api.tell('İşaretli parçayı sepete ekle.');return}
-  api.tell(source?'İşaretli parçayı sarı hedefe yerleştir.':'Yanlış yerdeki parçayı Taşı aracıyla düzelt.')
+  api.tell(source?'Sarı parça ve hedef':'Yanlış parçayı taşı')
  }
  el('assist').onclick=()=>{
   if(!goal)return

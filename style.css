@@ -139,7 +139,6 @@ body.puzzle #info{font-size:13px}
 .ping{font-size:18px;margin-top:-56px}
 .marking canvas{cursor:cell}
 @media(max-width:550px){.brand{display:none}header{justify-content:center}#online{padding:0 3px;font-size:12px}}
-@media(max-width:370px){#help{display:none}}
 @media(max-height:520px){#tools{max-width:calc(100vw - 390px)}.puzzle #tools,body.puzzle #tools{max-width:calc(100vw - 290px)}header{justify-content:flex-end}}
 .peer span{display:flex;align-items:center;gap:4px;font-size:11px;padding:0}
 .peer svg{width:34px;height:26px}
@@ -160,7 +159,7 @@ dialog button:hover,#tools button:hover{filter:brightness(.96)}
 dialog[open]{animation:rise .2s ease-out}
 @keyframes rise{from{transform:translateY(9px);opacity:.4}}
 .reduced *, .reduced *::before{animation:none!important;transition:none!important}
-@media(max-width:440px){#help{display:none}.actions{max-width:97vw;overflow-x:auto;touch-action:pan-x}}
+@media(max-width:440px){.actions{max-width:97vw;overflow-x:auto;touch-action:pan-x}}
 @media(max-width:380px){#files,#models,#online{padding:0 3px;font-size:11px}}
 @media(max-height:520px){#tools{max-width:calc(100vw - 442px)}body.puzzle #tools{max-width:calc(100vw - 334px)}}
 #chatToggle{position:relative}
@@ -445,3 +444,14 @@ dialog .placement button[aria-pressed=true],#lobby .placement button[aria-presse
 .assembling #guideContent,.assembling #instruction{display:none}
 .millFly{position:fixed;pointer-events:none;z-index:10;left:calc(50% - 80px);top:calc(50% - 65px)}
 #modelList strong{margin:12px 0;color:#326953}
+#tips{width:min(390px,94vw);right:max(3vw,env(safe-area-inset-right));top:calc(76px + env(safe-area-inset-top));max-height:calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));z-index:20;font-size:14px;line-height:1.45;padding:14px 18px 18px;overscroll-behavior:contain}
+.helpModes{display:flex;gap:4px}
+.helpModes button{font-size:14px;min-height:44px;padding:0 8px}
+.helpModes [aria-pressed=true]{color:#fff;background:#38715f}
+#closeHelp{margin-left:auto;font-size:22px;min-width:44px}
+#tips strong{display:block;color:#326953;margin:14px 0 6px;font-size:16px}
+#tips p{margin:6px 0 10px}
+#tips dl{display:grid;grid-template-columns:38% 1fr;gap:9px;margin:8px 0}
+#tips dt{font-weight:700}
+#tips dd{margin:0}
+#tips.touch .mouseGuide,#tips:not(.touch) .touchGuide,.puzzle #tips .freeHelp,body:not(.puzzle) #tips .modelHelp,.assembling #tips .pieceHelp,body:not(.assembling) #tips .assemblyHelp{display:none}

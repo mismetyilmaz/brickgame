@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=108">
+<link rel="stylesheet" href="./style.css?v=110">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/windmill.js":"./js/windmill.js?v=108","./js/tools.js":"./js/tools.js?v=108","./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=108","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=108","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=109","./js/language.js":"./js/language.js?v=109","./js/models.js":"./js/models.js?v=108","./js/lobby.js":"./js/lobby.js?v=108","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/windmill.js":"./js/windmill.js?v=110","./js/tools.js":"./js/tools.js?v=110","./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=110","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=110","./js/ui.js":"./js/ui.js?v=110","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=110","./js/language.js":"./js/language.js?v=110","./js/models.js":"./js/models.js?v=110","./js/lobby.js":"./js/lobby.js?v=110","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -128,12 +128,24 @@
 </aside>
 
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect x="3" y="12" width="30" height="21" rx="5" fill="#b65034"/><path d="M8 13V6h7v7m6 0V6h7v7" stroke="#eb7954" stroke-width="3" fill="#eb7954"/><rect x="3" y="10" width="30" height="19" rx="5" fill="#f08056"/><path d="M12 18v2m12-2v2m-9 2q3 4 6 0" stroke="#673927" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Pıt Pıt</div>
-<div class="actions"><button id="goHome" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg></button><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-label="Kontroller">?</button><button id="musicButton" aria-label="Ses ve müzik" title="Ses ve müzik"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button></div></header>
+<div class="actions"><button id="goHome" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg></button><button id="online">Birlikte</button><button id="chatToggle" aria-label="Oda sohbeti" title="Oda sohbeti" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1-1-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></svg><span id="unread" aria-live="polite" hidden></span></button><button id="models">Modeller</button><button id="files" title="Yapılarım">Yapılarım</button><button id="photo" aria-label="Fotoğraf modu"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="gear" aria-label="Ayarlar" title="Ayarlar">⚙</button><button id="help" aria-controls="tips" aria-expanded="false" aria-label="Kontroller">?</button><button id="musicButton" aria-label="Ses ve müzik" title="Ses ve müzik"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button></div></header>
 <nav id="tools" aria-label="Yapı araçları">
 <output id="stackCount" hidden aria-live="polite"></output>
 <div id="heldCard" hidden role="status"><canvas width="288" height="288" aria-hidden="true"></canvas><span></span><b></b></div>
 </nav>
-<div id="tips" hidden>Tak aracında tıkla veya sürükle. Telefonda konuma iki kez dokun ya da seçtiğin parçayı tahtada sürükle. Taşı ile önce parçayı, sonra hedefi seç. Elindeki parçayı sağ tık, R veya ⇧ + tekerlek ile döndür. Esc ile iptal et.<br><br>Kamera için sağ tuşla veya tahta dışında tek parmakla sürükle. Orta tuş, WASD veya iki parmakla kaydır. Tekerlekle ya da kıstırarak yakınlaştır. Ctrl+Z geri alır, Ctrl+Y yineler.</div>
+<div id="tips" hidden>
+<div class="helpModes"><button id="mouseHelp">Bilgisayar</button><button id="touchHelp">Dokunmatik</button><button id="closeHelp" aria-label="Kapat">×</button></div>
+<strong>Parça yerleştirme</strong>
+<p class="assemblyHelp">Yapıyı sepetten seç. Saydam hedefe sürükle ve yeşil olunca bırak.</p>
+<div class="pieceHelp">
+<div class="mouseGuide"><p class="modelHelp">Masadan bir parça seç, sonra tahtada istediğin yere tıkla.</p><p class="freeHelp">Kutudan bir parça seç, sonra tahtaya tıkla.</p>
+<dl><dt>Döndür</dt><dd>Sağ tık veya R</dd><dt>Seçimi bırak</dt><dd>Esc</dd></dl></div>
+<div class="touchGuide"><p><span class="modelHelp">Masadaki parçaya dokun.</span><span class="freeHelp">Kutudan bir parça seç.</span> <span>Tahta üzerinde sürükle ve istediğin yerde bırak. İstersen aynı yere iki kez dokun.</span> <span>Parçayı çevirmek için Döndür düğmesine dokun.</span></p></div>
+<p>Taşı aracını seç. Önce parçayı, sonra yeni yerini seç.</p></div>
+<strong>Kamera</strong>
+<dl class="mouseGuide"><dt>Kamerayı döndür</dt><dd>Sağ tuşu basılı tutup sürükle.</dd><dt>Görünümü kaydır</dt><dd>Orta tuşla sürükle veya WASD kullan.</dd><dt>Yakınlaş / uzaklaş</dt><dd>Fare tekerleğini çevir.</dd></dl>
+<dl class="touchGuide"><dt>Kamerayı döndür</dt><dd>Tahtanın dışında tek parmakla sürükle.</dd><dt>Görünümü kaydır</dt><dd>İki parmakla sürükle.</dd><dt>Yakınlaş / uzaklaş</dt><dd>İki parmağını aç veya kapat.</dd></dl>
+</div>
 <div id="loading">Atölye hazırlanıyor…</div>
 <aside id="catalog" hidden><div class="row"><strong>Parça kutusu</strong><button id="closeCatalog" aria-label="Kapat">×</button></div><div id="recent"></div><div id="groups"></div><div id="cards"></div></aside>
 <dialog id="library"><div class="row"><strong>Yapılarım</strong><button id="closeFiles" aria-label="Kapat">×</button></div>
@@ -143,7 +155,7 @@
 <div id="saved"></div><div class="row"><button id="export">JSON indir</button><button id="fresh">Yeni yapı</button></div><output id="notice"></output></dialog>
 <div id="capture"><button id="shot">PNG indir</button><button id="back">Atölyeye dön</button></div><div id="warning" role="alert"></div>
 <dialog id="modelMenu"><div class="row"><strong>Model seç</strong><button id="closeModels">×</button></div>
-<p>Bir model seç ve katman katman inşa et. Takılırsan “İpucu” düğmesine bas. Sıradaki parça ve yeri sarıyla işaretlenir. Her modelde ilerlemen ayrı kaydedilir.</p>
+<p>Masadan bir parça seç ve tahtaya tak. İpucu, sıradaki parçayı ve hedefini sarıyla gösterir. Önizlemeyi sürükleyerek çevirebilirsin. Her model ayrı kaydedilir.</p>
 <div id="modelList"></div><button id="freeMode">Serbest moda dön</button></dialog>
 <dialog id="basketDialog" aria-labelledby="basketTitle">
 <div class="row"><b id="basketTitle">Sepet</b><b id="basketSize"></b>
@@ -186,7 +198,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=108').catch(error=>{
+import('./js/main.js?v=110').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

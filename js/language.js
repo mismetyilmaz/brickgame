@@ -159,12 +159,35 @@ PNG indir|Save PNG
 Atölyeye dön|Back to workshop
 Model seç|Choose a model
 Serbest moda dön|Return to free build
-Bir model seç ve katman katman inşa et. Takılırsan “İpucu” düğmesine bas. Sıradaki parça ve yeri sarıyla işaretlenir. Her modelde ilerlemen ayrı kaydedilir.|Choose a model and build it layer by layer. Tap Hint to highlight the next piece and its spot in yellow. Progress is saved separately for each model.
+Masadan bir parça seç ve tahtaya tak. İpucu, sıradaki parçayı ve hedefini sarıyla gösterir. Önizlemeyi sürükleyerek çevirebilirsin. Her model ayrı kaydedilir.|Take a brick from the table and place it on the board. Hint highlights the next brick and its target in yellow. Drag the preview to turn it. Each model saves separately.
 Rehberi aç veya kapat|Toggle guide
 Döndürülebilir hedef model|Rotatable model preview
 Önceki kat|Previous layer
 Sonraki kat|Next layer
 Hayalet model|Ghost model
+Kamera|Camera
+Parçayı çevirmek için Döndür düğmesine dokun.|Tap Rotate to turn the piece.
+Bilgisayar|Computer
+Dokunmatik|Touch
+Parça yerleştirme|Placing a piece
+Masadan bir parça seç, sonra tahtada istediğin yere tıkla.|Click a piece on the table, then click its spot on the board.
+Kutudan bir parça seç, sonra tahtaya tıkla.|Choose a piece from the tray, then click the board.
+Sağ tık veya R|Right-click or press R
+Seçimi bırak|Cancel selection
+Kamerayı döndür|Orbit
+Sağ tuşu basılı tutup sürükle.|Hold the right mouse button and drag.
+Görünümü kaydır|Pan
+Orta tuşla sürükle veya WASD kullan.|Drag with the middle mouse button or use WASD.
+Yakınlaş / uzaklaş|Zoom
+Fare tekerleğini çevir.|Scroll the mouse wheel.
+Masadaki parçaya dokun.|Tap a piece on the table.
+Kutudan bir parça seç.|Choose a piece from the tray.
+Tahta üzerinde sürükle ve istediğin yerde bırak. İstersen aynı yere iki kez dokun.|Drag on the board and release to place. Or tap the same spot twice.
+Tahtanın dışında tek parmakla sürükle.|Drag outside the board with one finger.
+İki parmakla sürükle.|Drag with two fingers.
+İki parmağını aç veya kapat.|Spread or pinch two fingers.
+Yapıyı sepetten seç. Saydam hedefe sürükle ve yeşil olunca bırak.|Select the structure in the basket. Drag it onto the translucent target and release when it turns green.
+Taşı aracını seç. Önce parçayı, sonra yeni yerini seç.|Choose Move, then select the piece and its new location.
 İpucu|Hint
 Tüm masa|Full table
 Parçalar|Bricks
@@ -285,11 +308,8 @@ Masadan parça al|Pick up a piece
 Vurgulananı al|Pick highlighted piece
 Hedefe tak|Snap to target
 Yerini düzelt|Reposition
-İşaretli parçayı sarı hedefe yerleştir.|Place the highlighted piece on the yellow target.
-Elindeki parçayı sarı hedefe yerleştir.|Place the piece you’re holding on the yellow target.
-İşaretli parçayı sepete ekle.|Add the highlighted piece to the basket.
-Parçayı sepete ekle.|Add the piece to the basket.
-Yanlış yerdeki parçayı Taşı aracıyla düzelt.|Use Move to reposition the misplaced piece.
+Sarı parça ve hedef|Yellow piece and target
+Yanlış parçayı taşı|Move the misplaced piece
 Bu türün hepsi tahtada|All matching pieces are on the board
 Parçayı döndür|Rotate the piece
 Hedefi boşalt|Clear the target
@@ -356,8 +376,6 @@ Otomatik kayıt yapılamadı. JSON dosyası indirin.|Autosave failed. Download a
 export function tr(value){
  if(prefs.lang!=='en')return value
  if(words.has(value))return words.get(value)
- if(value.startsWith('Tak aracında'))return 'Click or drag to place. On a phone, tap twice or drag the selected brick on the board. Right-click, press R or use Shift + scroll to rotate a held brick. Esc cancels.'
- if(value.startsWith('Kamera için'))return 'Right-drag or swipe outside the board to orbit. Pan with the middle button, WASD or two fingers. Scroll or pinch to zoom. Ctrl+Z undoes, Ctrl+Y redoes.'
  if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
  if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')
  if(value.includes('(auth/'))return 'Sign-in failed. Check Firebase Authentication. '+value.slice(value.indexOf('(auth/'))

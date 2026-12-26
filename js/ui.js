@@ -26,7 +26,27 @@ export function setup(refresh,rotate){
  }
  el('rotate').onclick=rotate
  el('home').onclick=()=>{home();refresh("home")}
- el('help').onclick=()=>el('tips').hidden=!el('tips').hidden
+ const tips=el('tips'),help=el('help')
+ function guide(touch){
+  tips.classList.toggle('touch',touch)
+  el('mouseHelp').setAttribute('aria-pressed',!touch)
+  el('touchHelp').setAttribute('aria-pressed',touch)
+ }
+ guide(matchMedia('(pointer:coarse)').matches)
+ el('mouseHelp').onclick=()=>guide(false)
+ el('touchHelp').onclick=()=>guide(true)
+ help.onclick=()=>{tips.hidden=!tips.hidden}
+ el('closeHelp').onclick=()=>{tips.hidden=true;help.focus()}
+ new MutationObserver(()=>help.setAttribute('aria-expanded',!tips.hidden)).observe(tips,{attributes:true,attributeFilter:['hidden']})
+ document.addEventListener('pointerdown',e=>{
+  if(!tips.hidden&&!tips.contains(e.target)&&!help.contains(e.target))tips.hidden=true
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!tips.hidden&&!document.querySelector('dialog[open]')){
+   e.stopPropagation()
+   el('closeHelp').click()
+  }
+ },true)
  el('loading').hidden=true
 }
 let noticeTimer
