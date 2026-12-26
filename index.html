@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=98">
+<link rel="stylesheet" href="./style.css?v=99">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=98","./js/language.js":"./js/language.js?v=98","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=98","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=88","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=88","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=99","./js/language.js":"./js/language.js?v=99","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=99","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -59,7 +59,15 @@
 <button id="continueGame" class="launch" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>Devam et<small id="lastBuild"></small></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
 <button id="solo" class="launch"><svg viewBox="0 0 24 24"><path d="M7 4.8Q7 3 9 4l11 7q1.5 1 0 2L9 20q-2 1-2-1Z" fill="currentColor" stroke="none"/></svg>Tek başına oyna</button>
 <button id="together" class="launch"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>Birlikte oyna</button>
+<button id="myGames" class="launch"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/></svg>Oyunlarım</button>
 <small id="inviteNote" hidden></small>
+</div>
+<div id="gamesPage" hidden>
+<h2>Oyunlarım</h2>
+<div id="gamesRooms"></div>
+<h3>Tek kişilik oyunlarım</h3>
+<div id="localGames"></div>
+<p id="emptyGames">Bu tarayıcıda henüz kayıtlı oyun yok.</p>
 </div>
 <form id="multiplayer" hidden>
 <h2>Birlikte oyna</h2>
@@ -158,7 +166,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=98').catch(error=>{
+import('./js/main.js?v=99').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

@@ -156,6 +156,8 @@ export function lobby(api){
  }
  function entry(online,guest=false){
   if(incoming)return
+  el('gamesPage').hidden=true
+  el('multiplayer').append(el('historyRooms'))
   if(online)recent(row=>{
    if(incoming)return
    chooseMode(true)
@@ -194,6 +196,63 @@ export function lobby(api){
  el('solo').onclick=()=>{
   try{localStorage.removeItem('pitpit:active')}catch{}
   solo()
+ }
+ async function resumeSolo(file){
+  if(incoming)return
+  if(!file){el('solo').click();return}
+  unlock()
+  incoming=true
+  const pages=[el('welcome'),el('gamesPage')]
+  for(const page of pages)page.inert=true
+  error(tr('Modeller yükleniyor…'))
+  try{
+   if(await api.resume(file)===false){error(tr('Model açılamadı'));return}
+   error('')
+   incoming=false
+   solo()
+  }finally{
+   incoming=false
+   for(const page of pages)page.inert=false
+  }
+ }
+ el('myGames').onclick=()=>{
+  if(incoming)return
+  el('welcome').hidden=true
+  el('gamesPage').hidden=el('backEntry').hidden=false
+  el('gamesRooms').append(el('historyRooms'))
+  recent(row=>{
+   if(incoming)return
+   entry(true,true)
+   el('code').value=row.code
+   if(el('nick').value.trim())enter(false,false,row.created)
+  })
+  const list=el('localGames')
+  list.replaceChildren()
+  function add(file,name,count){
+   const button=document.createElement('button')
+   const title=document.createElement('strong'),info=document.createElement('small'),action=document.createElement('span')
+   title.textContent=name
+   info.textContent=count+' parça'
+   action.textContent='Devam et'
+   button.append(title,info,action)
+   button.onclick=()=>resumeSolo(file)
+   list.append(button)
+  }
+  try{
+   const keys=Object.keys(localStorage).filter(k=>k.startsWith('pitpit:model:'))
+   const active='pitpit:model:'+localStorage.getItem('pitpit:active')
+   keys.sort((a,b)=>Number(b===active)-Number(a===active)||a.localeCompare(b))
+   for(const key of [...keys,'pitpit:v1:auto']){
+    try{
+     const data=JSON.parse(localStorage.getItem(key))
+     if(!Array.isArray(data?.board))continue
+     const file=key==='pitpit:v1:auto'?null:key.slice('pitpit:model:'.length)
+     if(file||data.board.length)add(file,file?data.name||file.replace(/\.json$/,''):'Serbest mod',data.board.length)
+    }catch{}
+   }
+  }catch{error(tr('Tarayıcı kayıtlarına erişilemedi.'))}
+  el('backEntry').focus()
+  modal.scrollTop=0
  }
  el('goHome').onclick=()=>{
   if(room){el('leave').click();return}
@@ -257,16 +316,7 @@ export function lobby(api){
   }else if(data?.board&&(file||data.board.length)){
    el('lastBuild').textContent=(file?data.name||file.replace(/\.json$/,''):'Serbest mod')+' · '+data.board.length+' parça'
    next.hidden=false
-   next.onclick=async()=>{
-    unlock()
-    incoming=true
-    next.disabled=el('solo').disabled=el('together').disabled=true
-    const result=await api.resume()
-    incoming=false
-    next.disabled=el('solo').disabled=el('together').disabled=false
-    if(result===false)return error(tr('Model açılamadı'))
-    solo()
-   }
+   next.onclick=()=>resumeSolo(file)
   }
  }catch{}
  open()

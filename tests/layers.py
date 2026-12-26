@@ -44,7 +44,8 @@ with sync_playwright() as pw:
     p.keyboard.press("Escape")
     assert p.is_visible("#continueGame")
     p.reload()
-    p.click('#continueGame')
+    p.click('#myGames')
+    p.locator('#localGames button').first.click()
     layer(2)
     assert ghosts()>0
     p.click('#models')

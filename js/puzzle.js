@@ -506,7 +506,7 @@ export function puzzle(build,api){
   describe,guarded,warn,locks:data=>visit?.locks(data),
   get loose(){return loose.filter(m=>m.visible)},
   pick,update,save,frame,start,exit,
-  resume(){try{const name=localStorage.getItem('pitpit:active');if(name)return menu(name)}catch{}}
+  resume(file){try{const name=file||localStorage.getItem('pitpit:active');if(name)return menu(name)}catch{}}
  }
  return game
 }

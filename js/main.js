@@ -376,7 +376,7 @@ studio.resume()
 sync()
 if(!build.board.length)preview()
 online=lobby({
- resume:()=>game.resume(),
+ resume:file=>game.resume(file),
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
  snapshot:()=>({model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size,env:prefs.env}),

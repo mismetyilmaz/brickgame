@@ -1,5 +1,8 @@
 import {prefs} from './preferences.js'
 const words=new Map(`Ayarlar|Settings
+Oyunlarım|My games
+Tek kişilik oyunlarım|Solo games
+Bu tarayıcıda henüz kayıtlı oyun yok.|No games saved in this browser yet.
 Ana sayfa|Home
 Oda daveti|Room invitation
 Son odalarım|Recent rooms
