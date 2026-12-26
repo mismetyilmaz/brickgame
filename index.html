@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=103">
+<link rel="stylesheet" href="./style.css?v=104">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=103","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=102","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=102","./js/language.js":"./js/language.js?v=103","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=102","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=104","./js/language.js":"./js/language.js?v=104","./js/models.js":"./js/models.js?v=96","./js/lobby.js":"./js/lobby.js?v=104","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -150,7 +150,6 @@
 <button id="unpack" title="Masaya geri gönder" aria-label="Masaya geri gönder" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
 <button id="basketClose" aria-label="Kapat">✕</button></div>
 <p id="basketHelp"></p><div id="basketList"></div>
-<p id="basketTip" hidden><span aria-hidden="true">💡</span><span>Aynı parçaları tekrar seçmene gerek yok. Yerleştirdikçe sıradaki otomatik gelir.</span></p>
 </dialog>
 <button id="door" hidden>İçeri gir</button>
 <div id="guideBox">
@@ -181,7 +180,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=102').catch(error=>{
+import('./js/main.js?v=104').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

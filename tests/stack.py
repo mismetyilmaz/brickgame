@@ -20,9 +20,9 @@ with sync_playwright() as pw:
     p.locator('#modelList button').filter(has_text='Deniz feneri').click()
     p.click('#confirmRule')
     p.click('#basketButton')
-    assert p.is_visible('#basketTip')
+    assert p.inner_text('#basketHelp')=='Bir grup seç. Her yerleştirmede sıradaki parça eline gelir.'
     p.click('#unpack')
-    assert not p.is_visible('#basketTip')
+    assert not p.locator('#basketTip').count()
     p.click('#unpack')
     p.click('#basketList button')
     p.wait_for_selector('#stackCount')
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         assert p.inner_text('#basketCount')==str(i-1)
         if i==2:
             p.click('#basketButton')
-            assert not p.is_visible('#basketTip')
+            assert p.inner_text('#basketHelp')=='Bir grup seç. Her yerleştirmede sıradaki parça eline gelir.'
             p.click('#basketClose')
         if i==9:
             p.set_viewport_size({'width':390,'height':800})

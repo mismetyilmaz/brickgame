@@ -433,6 +433,3 @@ dialog .placement button[aria-pressed=true],#lobby .placement button[aria-presse
 }
 #heldCard #stackCount:not([hidden]){top:3px;left:auto;right:-8px}
 #stackCount{margin:0}#stackCount[hidden]{display:none}
-
-#basketTip:not([hidden]){display:flex;align-items:flex-start;gap:7px;padding:11px 12px;margin:8px 0 0;border-radius:14px;background:#fff0cb;color:#674922;font-size:13px;text-align:left}
-#basketDialog:has(#unpack[aria-pressed=true]) #basketTip{display:none}
