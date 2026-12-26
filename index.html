@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=104">
+<link rel="stylesheet" href="./style.css?v=106">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=87","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=92","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=104","./js/language.js":"./js/language.js?v=105","./js/models.js":"./js/models.js?v=105","./js/lobby.js":"./js/lobby.js?v=104","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/tools.js":"./js/tools.js?v=106","./js/effects.js":"./js/effects.js?v=105","./js/audio.js":"./js/audio.js?v=94","./js/settings.js":"./js/settings.js?v=94","./js/preferences.js":"./js/preferences.js?v=95","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=104","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=106","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=106","./js/ui.js":"./js/ui.js?v=96","./js/rules.js":"./js/rules.js?v=78","./js/scene.js":"./js/scene.js?v=91","./js/puzzle.js":"./js/puzzle.js?v=106","./js/language.js":"./js/language.js?v=106","./js/models.js":"./js/models.js?v=106","./js/lobby.js":"./js/lobby.js?v=106","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -149,8 +149,13 @@
 <div class="row"><b id="basketTitle">Sepet</b><b id="basketSize"></b>
 <button id="unpack" title="Masaya geri gönder" aria-label="Masaya geri gönder" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
 <button id="basketClose" aria-label="Kapat">✕</button></div>
+<div id="builtParts" hidden><strong>Tamamlanan yapılar</strong>
+<button id="mountBody"><canvas width="160" height="130"></canvas><span>Değirmen gövdesi</span><small></small></button>
+<button id="mountRotor"><canvas width="160" height="130"></canvas><span>Pervane</span><small></small></button>
+<strong>Parçalar</strong></div>
 <p id="basketHelp"></p><div id="basketList"></div>
 </dialog>
+<button id="millAction" hidden></button>
 <button id="door" hidden>İçeri gir</button>
 <div id="guideBox">
 <div class="row"><button id="fold" title="Rehberi aç veya kapat">▤</button><b id="progress"></b><button id="basketButton" title="Sepet"><svg viewBox="0 0 24 24"><path d="M2 10h20l-3 10H5zM6 10l4-7m8 7-4-7M9 14v2m6-2v2"/></svg><span id="basketCount">0</span></button></div>
@@ -165,6 +170,7 @@
 <div id="instruction"></div>
 <div class="row"><button id="hint">İpucu</button><button id="all">Tüm masa</button></div>
 <button id="assist" hidden></button>
+<button id="pauseMill" hidden></button>
 <button id="tidy"><svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5m13-5h-5v5M3 3l5 5m13-5-5 5M3 21l5-5m13 5-5-5"/></svg>Masayı düzenle</button>
 </div>
 <footer>
@@ -180,7 +186,7 @@
 </section>
 </footer>
 <script type="module">
-import('./js/main.js?v=104').catch(error=>{
+import('./js/main.js?v=106').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

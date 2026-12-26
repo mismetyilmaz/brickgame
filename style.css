@@ -433,3 +433,15 @@ dialog .placement button[aria-pressed=true],#lobby .placement button[aria-presse
 }
 #heldCard #stackCount:not([hidden]){top:3px;left:auto;right:-8px}
 #stackCount{margin:0}#stackCount[hidden]{display:none}
+
+#builtParts strong{display:block;font-size:14px;margin:14px 0 7px;color:#326953}
+#builtParts button:not([hidden]){display:flex;align-items:center;gap:9px;width:100%;background:#e2efdf;padding:6px 10px;margin:6px 0;text-align:left}
+#builtParts button:disabled{opacity:.75;background:#efe6d8}
+#builtParts small{margin-left:auto;color:#326953}
+#builtParts canvas{width:64px;height:52px;position:static}
+#millAction:not([hidden]){position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;color:white;background:#326953;padding:0 16px;box-shadow:0 3px 10px #62352644;font-size:14px;white-space:nowrap}
+#pauseMill{width:100%;background:#dfefdf;color:#326953}
+.assembling :is(#guideContent,#instruction,#hint,#tools,#info){visibility:hidden}
+.assembling #guideContent,.assembling #instruction{display:none}
+.millFly{position:fixed;pointer-events:none;z-index:10;left:calc(50% - 80px);top:calc(50% - 65px)}
+#modelList strong{margin:12px 0;color:#326953}

@@ -113,14 +113,15 @@ function sync(message){
  const floating=game.held!=null&&cursor
  hide()
  if(floating)carry(floating)
- const live=new Set(build.board)
+ const visible=game.current(build.board)
+ const live=new Set(visible)
  for(const [p,m] of meshes){
   if(!live.has(p)){
    scene.remove(m)
    meshes.delete(p)
   }
  }
- for(const p of build.board){
+ for(const p of visible){
   if(!meshes.has(p)){
    const m=new T.Mesh(geometry(p.type),paint(p.color))
    m.userData.p=p
@@ -163,7 +164,7 @@ function preview(){
  cursor=null
  heldMesh.visible=false
  armed=null
- const board=moving?build.board.filter(p=>p!==moving):build.board
+ const board=game.current(moving?build.board.filter(p=>p!==moving):build.board)
  candidate=snap(moving?{...moving,r:moveAngle}:choice,game.active?board.filter(game.visible):board,anchor.y,anchor.pointAt)
  if(game.active&&!moving)candidate.id=game.held
  ghost.geometry=geometry(candidate.type)
@@ -236,7 +237,7 @@ function act(p){
    sync('Parça seçildi')
    break
   case 'move':
-   if(!removable(p,build.board)){report('Bu parça destek sağlıyor');return}
+   if(!removable(p,game.current(build.board))){report('Bu parça destek sağlıyor');return}
    shared?.hold(p.id)
    lift(p)
    moving=p
@@ -282,6 +283,7 @@ function release(e,drag,boardDrag){
  if(shared?.busy){report('Hamle kaydediliyor…');return}
  if(!drag){
   const object=hit(e)
+  if(game.mount(e,ray))return
   if(game.guarded(object?.userData.slot)){game.warn();return}
   if(!object&&petCat(ray))return
   if(game.active&&!moving&&object?.userData.slot!=null){game.pick(object);if(placing())carry(e);return}
@@ -406,6 +408,7 @@ online=lobby({
 })
 
 renderer.setAnimationLoop(now=>{
+ if(game.tick(now))dirty=true
  if(!animateTable(now,dirty)&&!dirty)return
  showSelection()
  dirty=twinkle()

@@ -206,6 +206,23 @@ Lacivert|Navy
 Tarçın|Cinnamon
 Nane|Mint
 Petrol mavisi|Petrol blue
+Yaşayan Modeller|Living Models
+Esinti değirmeni|Breeze Windmill
+Değirmen gövdesi|Windmill tower
+Tamamlanan yapılar|Completed builds
+Pervane|Rotor
+Takıldı|Installed
+Sepette|In basket
+1/4 · Gövde|1/4 · Tower
+2/4 · Pervane|2/4 · Rotor
+3/4 · Birleştirme|3/4 · Assembly
+4/4 · Bahçe|4/4 · Garden
+Gövdeyi yerleştir|Place tower
+Pervaneyi tak|Attach rotor
+Sepetten gövdeyi al|Get tower from basket
+Sepetten pervaneyi al|Get rotor from basket
+Pervaneyi çalıştır|Start rotor
+Pervaneyi durdur|Pause rotor
 Mercan akvaryumu|Coral Aquarium
 Şans kedisi|Lucky Cat
 Nostaljik kasetçalar|Vintage Boombox

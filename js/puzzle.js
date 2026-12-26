@@ -1,3 +1,4 @@
+import {windmill} from './windmill.js'
 import {chooseRule,control,preference,rememberRule} from './placement.js'
 import {basketUI} from './basket.js'
 import {catPlay} from './cat-play.js'
@@ -6,12 +7,24 @@ import {palette} from './ui.js'
 import {prefs} from './preferences.js'
 import * as T from 'three'
 import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
-import {size,setSize,parts,valid} from './rules.js'
+import {size,setSize,parts,valid,bounds} from './rules.js'
 import {geometry,paint,position,modelParts,partName} from './bricks.js'
 import {check,matches,same,scatter,arrangement,library,savedPieces} from './models.js'
 import {mini,celebrate,unlock} from './guide.js'
 const el=id=>document.getElementById(id)
 export function puzzle(build,api){
+ let mill
+ const active=id=>!mill||mill.active(id)
+ const current=board=>mill?board.filter(p=>active(p.id)&&!mill.assembling):board
+ function clearBase(p){
+  const {x,z,X,Z}=bounds(p)
+  for(let i=x;i<X;i++)for(let j=z;j<Z;j++)if(Math.hypot(i-11.5,j-8.5)<=6.2)return false
+  return true
+ }
+ function install(p){
+  if(api.busy()||api.locked(p.id)||!active(p.id))return
+  if(build.edit(null,p)){api.landed(p);api.reset()}
+ }
  let rule='relaxed'
  const playRule=control('playRule',async value=>{
   if(!session){
@@ -41,7 +54,7 @@ export function puzzle(build,api){
  const exterior=p=>!!model?.shellCount&&shellCells.has(cell(p))&&matches(p,shellCells.get(cell(p)))
  const door=el('door')
  function stageGuide(){
-  stage=unlocked?furniture:shell
+  stage=mill?.stage||(unlocked?furniture:shell)
   levels=[...new Set(stage.map(p=>p.y))].sort((a,b)=>a-b)
   firstMissing=undefined
   goal=source=null
@@ -103,7 +116,7 @@ export function puzzle(build,api){
   }
   const add=action==='add'
   if(add)id=game.held
-  if(id==null||!pieces[id]||basket.includes(id)===add||guarded(id)||api.locked(id))return false
+  if(id==null||!active(id)||mill?.assembling||!pieces[id]||basket.includes(id)===add||guarded(id)||api.locked(id))return false
   if(add&&basket.length>=30){api.tell('Sepet dolu');return false}
   if(!add&&!group)api.reset()
   const original=pieces
@@ -177,7 +190,7 @@ export function puzzle(build,api){
  const highlight=new T.MeshBasicMaterial({color:0xffdf47,transparent:true,opacity:.82,depthTest:false,depthWrite:false})
  const lit=new T.MeshStandardMaterial({color:0xffed68,emissive:0xffb811,emissiveIntensity:.7})
  const key=()=> 'pitpit:model:'+model.file
- const found=p=>build.board.some(q=>matches(q,p))
+ const found=p=>build.board.some(q=>(!mill||pieces[q.id]?.phase===p.phase)&&matches(q,p))
  const compact=matchMedia('(max-width:900px),(max-height:660px),(pointer:coarse)')
  const guide=el('guideBox'),bar=el('fold').parentElement
  function fold(closed){
@@ -218,6 +231,7 @@ export function puzzle(build,api){
  function frame(){
   stop?.()
   if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
+  if(mill?.assembling){mill.focus();return}
   home()
   if(inside){
    camera.position.set(0,36,14).setLength(camera.position.length())
@@ -228,6 +242,10 @@ export function puzzle(build,api){
   api.refresh()
  }
  function clear(){
+  mill?.dispose()
+  mill=null
+  build.scope=null
+  document.body.classList.remove('assembling')
   el('playRule').hidden=el('rememberPlay').hidden=true
   el('ruleError').textContent=''
   setView(false)
@@ -314,7 +332,12 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  stageGuide()
+  if(model.living==='windmill'){
+   mill=windmill(pieces,install,api.refresh)
+   build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
+   mini(pieces.filter(p=>p.phase===1))
+   mill.setup()
+  }else stageGuide()
   for(const [id,p] of pieces.entries()){
    const m=new T.Mesh(geometry(p.type),paint(p.color)),s=slots[id]
    m.position.set(s.x,-.54,s.z)
@@ -356,11 +379,27 @@ export function puzzle(build,api){
   if(!model)return
   const used=new Set(build.board.map(p=>p.id))
   for(const id of basket)used.add(id)
-  const placed=new Map(build.board.map(p=>[cell(p),p]))
+  const address=(p,phase)=>mill?phase+'/'+cell(p):cell(p)
+  const placed=new Map(build.board.map(p=>[address(p,pieces[p.id]?.phase),p]))
   const missing=new Set(pieces.filter(p=>{
-   const q=placed.get(cell(p))
+   const q=placed.get(address(p,p.phase))
    return !q||!matches(p,q)
   }))
+  if(mill){
+   if(mill.change(missing)){
+    stageGuide()
+    build.past=[];build.future=[]
+    document.body.classList.toggle('assembling',mill.assembling)
+    el('phase').hidden=false
+    el('phase').textContent=['','1/4 · Gövde','2/4 · Pervane','3/4 · Birleştirme','4/4 · Bahçe'][mill.phase]
+    el('tidy').hidden=mill.assembling
+    el('all').hidden=mill.assembling
+    el('basketDialog').close()
+    if(compact.matches)fold(true)
+    for(const [id,m] of loose.entries())m.visible=active(id)&&!used.has(id)&&!mill.assembling
+    frame()
+   }
+  }
   if(model.shellCount){
    const ready=shell.every(p=>!missing.has(p))
    if(ready!==unlocked){
@@ -384,11 +423,11 @@ export function puzzle(build,api){
   }
   if(goal&&!missing.has(goal))goal=source=null
   if(goal&&!inside){
-   const candidates=loose.filter(m=>!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
+   const candidates=loose.filter(m=>active(m.userData.slot)&&!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
    source=candidates.find(m=>!guarded(m.userData.slot)&&!api.locked(m.userData.slot))||candidates.find(m=>guarded(m.userData.slot))
   }
   const complete=done===pieces.length
-  el('progress').textContent=model.name+' · %'+Math.floor(done*100/pieces.length)
+  el('progress').textContent=(mill?el('phase').textContent:model.name)+' · %'+Math.floor(done*100/pieces.length)
   el('meter').max=pieces.length
   el('meter').value=done
   const y=levels[layer]
@@ -399,7 +438,7 @@ export function puzzle(build,api){
    if(badge.parentNode!==parent)parent.append(badge)
    badge.textContent=(1+available().length)+'×'
   }
-  displayBasket(pieces,basket,group.filter(p=>missing.has(p)),game.held)
+  displayBasket(pieces,mill?basket.filter(active):basket,group.filter(p=>missing.has(p)),game.held)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
   el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(p=>!missing.has(p)).length+' / '+group.length+' parça'
   const next=goal&&goal.y===y?goal:group.find(p=>missing.has(p))
@@ -409,13 +448,13 @@ export function puzzle(build,api){
    const p=pieces[id],g=targets[id]
    label(m,p)
    label(g,p)
-   m.visible=!inside&&!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
+   m.visible=active(id)&&!mill?.assembling&&!inside&&!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
    m.material=m===source&&!guarded(id)?lit:paint(p.color)
-   g.visible=(!unlocked||inside)&&missing.has(p)&&(unlocked||id<shell.length)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
+   g.visible=active(id)&&!mill?.assembling&&(!unlocked||inside)&&missing.has(p)&&(unlocked||id<shell.length)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
    g.material=p===goal?highlight:ghostPaint(p.color)
    g.renderOrder=p===goal?4:0
   }
-  el('hint').disabled=complete
+  el('hint').disabled=complete||!!mill?.assembling
   el('assist').hidden=!goal
   if(inside&&goal&&(game.held==null||!same(pieces[game.held],goal)))el('assist').hidden=true
   el('assist').textContent=goal&&game.held!=null&&same(pieces[game.held],goal)?'Hedefe tak':source?'Vurgulananı al':'Yerini düzelt'
@@ -433,7 +472,7 @@ export function puzzle(build,api){
  }
  function pick(m,fromBasket=false,rotation){
   if(api.busy()){api.tell("Hamle kaydediliyor…");return}
-  if(!m||m.userData.slot==null||!fromBasket&&!m.visible)return
+  if(!m||!active(m.userData.slot)||mill?.assembling||m.userData.slot==null||!fromBasket&&!m.visible)return
   unlock()
   const id=m.userData.slot
   if(guarded(id)){warn();return}
@@ -457,7 +496,7 @@ export function puzzle(build,api){
  el('hint').onclick=()=>{
   unlock()
   const need=stage.filter(p=>!found(p)&&(rule==='classic'||p.y===levels[firstMissing]))
-  goal=need.find(p=>p.y===levels[firstMissing]&&game.held!=null&&same(p,pieces[game.held]))||need.find(p=>valid(p,build.board))||need[0]
+  goal=need.find(p=>p.y===levels[firstMissing]&&game.held!=null&&same(p,pieces[game.held]))||need.find(p=>valid(p,current(build.board)))||need[0]
   if(!goal)return
   if(unlocked&&game.held==null){
    const current=need.filter(p=>p.y===levels[firstMissing])
@@ -560,6 +599,11 @@ export function puzzle(build,api){
    }
    list.replaceChildren()
    for(const m of items){
+    if(m.living){
+     const title=document.createElement('strong')
+     title.textContent='Yaşayan Modeller'
+     list.append(title)
+    }
     const button=document.createElement('button')
     button.textContent=m.name+' · '+m.level+' · '+m.pieces.length+' parça'
     button.onclick=()=>chooseRule(m,selected=>{
@@ -572,12 +616,18 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
+  current,tick:now=>mill?.tick(now),mount:(e,ray)=>mill?.mount(e,ray),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),
   canEdit:p=>!unlocked||inside&&!exterior(p),
-  canPlace:p=>!model||((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
+  canPlace:p=>!model||active(p.id)&&!mill?.assembling&&(!mill||mill.phase!==4||clearBase(p))&&((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
   canTravel(next){
+   if(mill){
+    if(mill.assembling)return false
+    if(!Array.isArray(next))return active((next.before||next.after).id)
+    return next.filter(p=>!active(p.id)).length===build.board.filter(p=>!active(p.id)).length
+   }
    if(!unlocked)return true
    if(!inside)return false
    if(!Array.isArray(next))return !exterior(next.before||next.after)

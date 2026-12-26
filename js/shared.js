@@ -48,6 +48,7 @@ export function share(build,room,targets,api){
   const current=board.find(q=>q.id===(before||after).id)
   if(current?.stamp!==before?.stamp)return false
   const copy=new Build()
+  copy.scope=build.scope
   copy.board=board
   return original.call(copy,current,after)&&copy.board
  }

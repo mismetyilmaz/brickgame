@@ -8,9 +8,10 @@ export class Build {
   if(!before&&!after)return false
   if(before&&!this.board.includes(before))return false
   const rest=before?this.board.filter(p=>p!==before):this.board
-  if(after&&!valid(after,rest))return false
+  const local=this.scope?this.scope(rest,before||after):rest
+  if(after&&!valid(after,local))return false
   if(before&&(!after||before.r!==after.r||before.x!==after.x||before.z!==after.z||before.y!==after.y)){
-   if(!removable(null,after?[...rest,after]:rest))return false
+   if(!removable(null,after?[...local,after]:local))return false
   }
   this.past.push(this.board)
   this.future=[]

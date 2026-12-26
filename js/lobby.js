@@ -137,7 +137,7 @@ export function lobby(api){
    el('room').hidden=false
    el('roomId').textContent='Oda '+room.code
    if(!carry)try{models=await library()}catch{error('Model listesi yüklenemedi.')}
-   for(const m of models)el('roomModel').add(new Option(m.name,m.file))
+   for(const m of models)el('roomModel').add(new Option(m.living?'Yaşayan Modeller · '+m.name:m.name,m.file))
    room.listen()
    error('')
   }catch(e){

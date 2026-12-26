@@ -11,6 +11,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(model.living)build.scope=(board,p)=>board.filter(q=>pieces[q.id].phase===pieces[p.id].phase)
  if(["mercan.json","sans.json","radyo.json"].includes(file)){
   assert(pieces.length>=1500)
   assert(pieces.every((p,i)=>p.x<=21&&p.z<=21&&(!i||pieces[i-1].y<=p.y)))
@@ -37,7 +38,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   assert(Math.min(x,z,size-X,size-Z)>=2,file)
   const a=slots[id]
   assert(Math.abs(a.x)>size/2+a.w/2||Math.abs(a.z)>size/2+a.d/2)
-  for(const b of slots.slice(0,id))assert(Math.abs(a.x-b.x)>(a.w+b.w)/2||Math.abs(a.z-b.z)>(a.d+b.d)/2)
+  for(const [j,b] of slots.slice(0,id).entries())if(pieces[j].phase===pieces[id].phase)assert(Math.abs(a.x-b.x)>(a.w+b.w)/2||Math.abs(a.z-b.z)>(a.d+b.d)/2)
   assert(build.edit(null,{...p,id}))
   assert(matches(p,{...p,id}))
  }
@@ -52,7 +53,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   for(const [id,a] of tidy.entries()){
    assert.equal(a.r,slots[id].r)
    assert(Math.abs(a.x)>size/2+a.w/2||Math.abs(a.z)>size/2+a.d/2)
-   for(const b of tidy.slice(0,id))assert(Math.abs(a.x-b.x)>(a.w+b.w)/2||Math.abs(a.z-b.z)>(a.d+b.d)/2)
+   for(const [j,b] of tidy.slice(0,id).entries())if(pieces[j].phase===pieces[id].phase)assert(Math.abs(a.x-b.x)>(a.w+b.w)/2||Math.abs(a.z-b.z)>(a.d+b.d)/2)
   }
  }
  console.log(model.name,pieces.length,size+'×'+size,layout.length,'✓')

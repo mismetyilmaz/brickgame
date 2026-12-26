@@ -7,6 +7,12 @@ export function matches(a,b){
 }
 export function check(model){
  if(model.shellCount!=null&&(!Number.isInteger(model.shellCount)||model.shellCount<1||model.shellCount>=model.pieces.length))throw Error('Geçersiz dış yapı')
+ if(model.living==='windmill'){
+  const phases=[1,2,3,4].map(n=>model.pieces.filter(p=>p.phase===n))
+  if(phases[2].length!==2||phases.flat().some((p,i)=>p!==model.pieces[i])||phases.flat().length!==model.pieces.length)throw Error('Geçersiz kademe')
+  for(const pieces of phases)check({...model,living:null,pieces})
+  return model.pieces
+ }
  const board=[]
  if(!model.name||!model.pieces?.length||model.size!==size)throw Error('Model biçimi geçersiz')
  for(const p of model.pieces){
@@ -43,12 +49,23 @@ export function arrangement(pieces,ids){
  return Array.from(mask,n=>n.toString(16)).join('')
 }
 export function scatter(pieces,boardSize=size,mask=''){
+ if(pieces[0]?.phase){
+  const result=[]
+  for(const phase of [1,2,3,4]){
+   const group=pieces.filter(p=>p.phase===phase)
+   result.push(...spread(group,boardSize,mask,result.length))
+  }
+  return result
+ }
+ return spread(pieces,boardSize,mask,0)
+}
+function spread(pieces,boardSize,mask,offset){
  const slots=[],result=[]
  let seed=12345+pieces.length
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  const order=pieces.map((p,id)=>{
   const r=Math.floor(random()*4),{X,Z}=bounds({...p,r,x:0,z:0})
-  return {id,r,w:X,d:Z,rank:X*Z+random()+((parseInt(mask[id>>2],16)&(1<<(id%4)))?32:0)}
+  return {id,r,w:X,d:Z,rank:X*Z+random()+((parseInt(mask[(offset+id)>>2],16)&(1<<((offset+id)%4)))?32:0)}
  }).sort((a,b)=>b.rank-a.rank)
  const area=order.reduce((sum,p)=>sum+(p.w+.5)*(p.d+.5),boardSize**2)
  const radius=Math.max(32,Math.ceil(Math.sqrt(area)*.57))
@@ -83,7 +100,7 @@ export function roomLayout(slots){
 export function readLayout(json){
  return JSON.parse(json).map(s=>Array.isArray(s)?{x:s[0]/100,z:s[1]/100,r:s[2]}:s)
 }
-const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus','otel','kurabiye','jeton','kosk','mercan','sans','radyo']
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus','otel','kurabiye','jeton','kosk','mercan','sans','radyo','esinti']
 export async function library(){
  const files=new Set(defaults.map(n=>n+'.json'))
  const folder=new URL('../models/',import.meta.url)

@@ -99,3 +99,19 @@ export function drawHeld(canvas,p,r){
  view.updateProjectionMatrix()
  surface.render(world,view)
 }
+
+export function portrait(root,canvas){
+ const world=new T.Scene()
+ const light=new T.DirectionalLight(0xfff4dd,2)
+ light.position.set(5,12,9)
+ world.add(root,light,new T.HemisphereLight(0xffffff,0xffdebc,2))
+ const box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3())
+ const h=box.getSize(new T.Vector3()).length()*.49
+ const cam=new T.OrthographicCamera(-h*1.23,h*1.23,h,-h,.1,120)
+ cam.position.set(14,12,44).add(center)
+ cam.lookAt(center)
+ renderer.render(world,cam)
+ canvas.getContext('2d').drawImage(renderer.domElement,0,0,canvas.width,canvas.height)
+ world.remove(root)
+ redraw()
+}
