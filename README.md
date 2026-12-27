@@ -85,6 +85,8 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
+Tıkır tıkır oyuncak fabrikası 64×64 tahtada yedi kademeden oluşur. Motor, dişli takımı, bant, robotlar ve paketleme bölümü tamamlandıkça çalışmaya başlar. Ortak oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Fabrikaya özel sınırlar başlangıç düzeni için 70.000, yeniden düzenleme kaydı için 1.006 karakterdir.
+
 Şeker ışıkları lunaparkı 64×64 tahtada sekiz kademeden oluşur. Oyuncaklar tamamlanınca çalışır. Hareketi azalt ayarıyla mekanizmalar durur. Birlikte oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Yalnızca lunaparkta başlangıç düzeni 90.000, yeniden düzenleme kaydı 1.256 karaktere kadar çıkabilir.
 
 Sonbahar Ekspresi ile birlikte oynamadan önce bu sürümdeki `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. 64×64 tahta için x ve z en fazla 63, başlangıç düzeni 54.000 ve yeniden düzenleme kaydı 801 karakter olabilir. Eski oda kayıtları korunur.

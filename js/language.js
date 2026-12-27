@@ -264,6 +264,14 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Tıkır tıkır oyuncak fabrikası|Tick-Tock Toy Factory
+1/7 · Buhar motoru|1/7 · Steam engine
+2/7 · Dişli kutusu|2/7 · Gearbox
+3/7 · Taşıma bandı|3/7 · Conveyor belt
+4/7 · Montaj robotları|4/7 · Assembly robots
+5/7 · Paketleme|5/7 · Packaging
+6/7 · Fabrika binası|6/7 · Factory building
+7/7 · Sevkiyat bahçesi|7/7 · Shipping yard
 Şeker ışıkları lunaparkı|Sugar Lights Funfair
 1/8 · Hız treni|1/8 · Roller coaster
 2/8 · Atlıkarınca|2/8 · Carousel
