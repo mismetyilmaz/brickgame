@@ -45,7 +45,12 @@ with sync_playwright() as pw:
     p.click('#basketButton')
     p.click('#basketList button')
     assert p.inner_text('#basketCount')=='0'
-    assert p.is_visible('#pack')
+    assert p.is_hidden('#pack')
+    p.click('#putBack')
+    assert p.inner_text('#basketCount')=='1'
+    p.click('#basketButton')
+    p.click('#basketList button')
+    assert p.is_hidden('#pack')
     print('mobile OK')
     def check_selection():
         assert p.is_visible('#heldCard canvas')

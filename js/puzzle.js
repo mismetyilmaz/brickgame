@@ -83,7 +83,7 @@ export function puzzle(build,api){
  let basket=[],session,mask=''
  // Only the current piece leaves the shared basket. Snapshot the initial group
  // so newly collected pieces never extend a player's selection.
- let stack=null
+ let stack=null,heldFromBasket=false
  const badge=el('stackCount')
  function available(){
   return stack.ids.filter(id=>basket.includes(id)&&!api.locked(id))
@@ -94,6 +94,7 @@ export function puzzle(build,api){
    stack.r=placed.r
    if(!session)queueMicrotask(advanceStack)
   }else stack=null
+  heldFromBasket=false
   game.held=null
   badge.hidden=true
  }
@@ -128,7 +129,7 @@ export function puzzle(build,api){
    try{await api.pack(id,action)}catch(e){
     if(group&&e.message==='changed')return false
     if(group)stack=null
-    if(add)api.reset()
+    if(add&&(!heldFromBasket||e.message==="changed"))api.reset()
     const message=e.message==='full'?'Sepet dolu':e.message==='changed'?'Parça artık burada değil':e.message==='offline'?'Bağlantı yok':'Sepet güncellenemedi. Firebase kurallarını kontrol edin.'
     api.tell(message)
     el('basketHelp').textContent=message
@@ -456,7 +457,7 @@ export function puzzle(build,api){
    strip.dataset.layer=layerKey
    strip.scrollLeft=0
   }
-  displayBasket(pieces,mill?basket.filter(active):basket,group.filter(p=>missing.has(p)),game.held)
+  displayBasket(pieces,mill?basket.filter(active):basket,group.filter(p=>missing.has(p)),heldFromBasket?null:game.held)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length
   el('instruction').textContent=complete?'Tamamlandı ✨':group.filter(p=>!missing.has(p)).length+' / '+group.length+' parça'
   const next=goal&&goal.y===y?goal:group.find(p=>missing.has(p))
@@ -498,6 +499,7 @@ export function puzzle(build,api){
   if(guarded(id)){warn();return}
   if(!fromBasket)api.reset()
   game.held=id
+  heldFromBasket=fromBasket
   api.take(id)
   const p=pieces[id]
   api.lift(p)
@@ -639,6 +641,7 @@ export function puzzle(build,api){
  el('models').onclick=()=>menu()
  const game={
   current,tick:now=>mill?.tick(now),get carryingStructure(){return mill?.carrying},moveStructure:e=>mill?.move(e),mount:(e,drag)=>mill?.mount(e,drag),
+  get heldFromBasket(){return heldFromBasket},returnToBasket:()=>basketAction("add"),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),

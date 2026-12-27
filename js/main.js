@@ -65,6 +65,7 @@ function showSelection(){
 }
 putBack.onclick=()=>{
  if(shared?.busy)return
+ if(game.heldFromBasket)return game.returnToBasket()
  cancel(game.active?'place':'select')
 }
 let cursor

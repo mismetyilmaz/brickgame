@@ -46,7 +46,7 @@ with sync_playwright() as pw:
  c.wait_for_function("document.querySelector('#basketCount').textContent==='1'")
  c.click('#hint')
  c.click('#basketList button')
- c.wait_for_selector('#pack')
+ c.wait_for_selector('#putBack')
  c.evaluate("""()=>{
   const el=id=>document.getElementById(id)
   for(let i=0;i<4&&!el('assist').hidden;i++){

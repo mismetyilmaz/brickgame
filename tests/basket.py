@@ -77,7 +77,7 @@ with sync_playwright() as pw:
  if not c.is_visible('#basketDialog'):c.click('#basketButton')
  c.click('#basketList button')
  count(0)
- c.wait_for_selector('#pack',timeout=7000)
+ c.wait_for_selector('#putBack',timeout=7000)
  place(c)
  for p in (a,c):p.wait_for_function("document.querySelector('#meter').value===6",timeout=15000)
  print('placed')

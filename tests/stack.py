@@ -28,6 +28,12 @@ with sync_playwright() as pw:
     p.wait_for_selector('#stackCount')
     if os.getenv('SCREEN'):p.screenshot(path=os.environ['SCREEN'])
     for i in range(10,0,-1):
+        assert p.is_hidden('#pack')
+        if i==9:
+            p.click('#putBack')
+            assert p.inner_text('#basketCount')=='9'
+            p.click('#basketButton')
+            p.click('#basketList button')
         assert p.inner_text('#stackCount')==str(i)+'×'
         assert p.inner_text('#basketCount')==str(i-1)
         if i==2:
