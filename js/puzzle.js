@@ -89,6 +89,8 @@ export function puzzle(build,api){
  let visit,borrowed=null,extent
  let basket=[],session,mask=''
  // Only the piece in hand is reserved. Read the shared stock on each update.
+ // Firebase reports the basket removal before the hand takes ownership.
+ let taking=null
  let stack=null,heldFromBasket=false
  const badge=el('stackCount')
  function available(){
@@ -140,7 +142,13 @@ export function puzzle(build,api){
   if(!add&&!group)api.reset()
   const original=pieces
   if(session){
+   const transfer=action==='take'?{id,pieces}:null
+   if(transfer)taking=transfer
    try{await api.pack(id,action)}catch(e){
+    if(transfer&&taking===transfer){
+     taking=null
+     if(original===pieces)update()
+    }
     if(group&&e.message==='changed')return false
     if(group)stack=null
     if(add&&(!heldFromBasket||e.message==="changed"))api.reset()
@@ -149,13 +157,15 @@ export function puzzle(build,api){
     el('basketHelp').textContent=message
     return false
    }
+   if(taking===transfer)taking=null
   }else{
    basket=add?[...basket,id]:basket.filter(n=>n!==id)
    savedBoard=null
    save()
   }
   if(add&&unlocked)goal=source=null
-  if(original!==pieces||group&&stack!==group)return false
+  if(original!==pieces)return false
+  if(group&&stack!==group){update();return false}
   if(action==='take'){
    stack=group||{piece:pieces[id]}
    pick(loose[id],true,group?.r)
@@ -400,6 +410,7 @@ export function puzzle(build,api){
   if(!model)return
   const used=new Set(build.board.map(p=>p.id))
   for(const id of basket)used.add(id)
+  if(taking?.pieces===pieces)used.add(taking.id)
   const address=(p,phase)=>mill?phase+'/'+cell(p):cell(p)
   const placed=new Map(build.board.map(p=>[address(p,pieces[p.id]?.phase),p]))
   const missing=new Set(pieces.filter(p=>{
