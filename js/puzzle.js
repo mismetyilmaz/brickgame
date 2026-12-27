@@ -85,12 +85,11 @@ export function puzzle(build,api){
  }
  let visit,borrowed=null,extent
  let basket=[],session,mask=''
- // Only the current piece leaves the shared basket. Snapshot the initial group
- // so newly collected pieces never extend a player's selection.
+ // Only the piece in hand is reserved. Read the shared stock on each update.
  let stack=null,heldFromBasket=false
  const badge=el('stackCount')
  function available(){
-  return stack.ids.filter(id=>basket.includes(id)&&!api.locked(id))
+  return basket.filter(id=>id!==game.held&&active(id)&&same(stack.piece,pieces[id])&&!api.locked(id))
  }
  function releaseHand(placed){
   if(stack&&game.held!=null&&placed?.id===game.held){
@@ -137,7 +136,6 @@ export function puzzle(build,api){
   }
   if(!add&&!group)api.reset()
   const original=pieces
-  const ids=action==='take'&&!group?basket.filter(i=>i!==id&&same(pieces[id],pieces[i])&&!api.locked(i)):[]
   if(session){
    try{await api.pack(id,action)}catch(e){
     if(group&&e.message==='changed')return false
@@ -156,8 +154,7 @@ export function puzzle(build,api){
   if(add&&unlocked)goal=source=null
   if(original!==pieces||group&&stack!==group)return false
   if(action==='take'){
-   stack=group||(ids.length?{ids}:null)
-   if(group)group.ids=group.ids.filter(i=>i!==id)
+   stack=group||{piece:pieces[id]}
    pick(loose[id],true,group?.r)
    if(compact.matches)fold(true)
    if(e)api.floatPicked(e)
