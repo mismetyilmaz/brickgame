@@ -205,6 +205,8 @@ export function puzzle(build,api){
   const mobile=model&&compact.matches
   const parent=mobile?document.querySelector('footer'):guide
   parent.prepend(bar)
+  if(mobile)el('meter').before(el('progress'))
+  else el('fold').after(el('progress'))
   document.body.classList.toggle('modelTools',!!mobile)
   if(stack)(mobile?el("heldCard"):el("putBack")).append(badge)
   if(mobile){
@@ -433,6 +435,11 @@ export function puzzle(build,api){
   }
   const complete=done===pieces.length
   el('progress').textContent=(mill?el('phase').textContent:model.name)+' · %'+Math.floor(done*100/pieces.length)
+  const percent=Math.floor(done*100/pieces.length)
+  const indicator=el('mobilePercent')
+  indicator.textContent='%'+percent
+  indicator.title=el('progress').textContent
+  indicator.style.setProperty('--done',percent+'%')
   el('meter').max=pieces.length
   el('meter').value=done
   const y=levels[layer]
@@ -442,6 +449,12 @@ export function puzzle(build,api){
    const parent=document.body.classList.contains('modelTools')?el('heldCard'):el('putBack')
    if(badge.parentNode!==parent)parent.append(badge)
    badge.textContent=(1+available().length)+'×'
+  }
+  const strip=el('layerStrip')
+  const layerKey=model.name+'|'+el('phase').textContent+'|'+layer
+  if(strip.dataset.layer!==layerKey){
+   strip.dataset.layer=layerKey
+   strip.scrollLeft=0
   }
   displayBasket(pieces,mill?basket.filter(active):basket,group.filter(p=>missing.has(p)),game.held)
   el('step').textContent=layer<0?'Tüm model':'Kat '+(layer+1)+' / '+levels.length

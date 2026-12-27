@@ -10,6 +10,9 @@ with sync_playwright() as pw:
     p.click('#begin')
     p.evaluate("""async()=>{const {renderer}=await import('./js/scene.js')
         renderer.setPixelRatio(.45); renderer.shadowMap.enabled=false}""")
+    def check_strip():
+        assert p.is_visible("#layerStrip") and p.is_visible("#mobilePercent")
+        assert p.locator("#layerStrip strong").all_text_contents()==["×"+s.split(" / ")[0] for s in p.locator("#needs strong").all_text_contents()]
     def layer(number):
         p.wait_for_function("""n=>document.querySelector('#step').textContent.startsWith('Kat '+n+' /')""",arg=number)
         assert p.is_checked('#ghostModel')
@@ -22,11 +25,13 @@ with sync_playwright() as pw:
     layer(1)
     assert ghosts()==5
     p.set_viewport_size({'width':390,'height':760})
+    check_strip()
     p.click('#fold')
     assert p.locator('#needs strong').count()
     print(p.inner_text('#needs'))
     p.click('#hint')
     p.click('#assist')
+    check_strip()
     p.click('#fold')
     for key in ['putBack','rotate','pack','basketButton']:
         print(key,p.locator('#'+key).bounding_box())
@@ -49,6 +54,7 @@ with sync_playwright() as pw:
     p.click('#rotate')
     p.wait_for_function("r=>document.querySelector('#heldCard b').textContent===r+'°'",arg=(before+90)%360)
     check_selection()
+    check_strip()
     p.click('#fold')
     p.click('#tidy')
     check_selection()

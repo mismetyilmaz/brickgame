@@ -47,6 +47,8 @@ export function basketUI(describe,action,locked){
   el('basketButton').setAttribute('aria-label',tr('Sepet')+' '+ids.length)
   const needs=el('needs')
   const required=groups(missing,missing.keys())
+  const strip=el('layerStrip')
+  const items=[]
   needs.replaceChildren()
   needs.parentElement.hidden=!required.size
   for(const [key,{p,ids}] of required){
@@ -54,7 +56,13 @@ export function basketUI(describe,action,locked){
    const row=item('div',p,ids.length+' / '+n)
    row.classList.toggle('enough',n>=ids.length)
    needs.append(row)
+   const chip=row.cloneNode(true)
+   chip.title=chip.textContent
+   chip.querySelector('strong').textContent='×'+ids.length
+   items.push(chip)
   }
+  if(!items.length)items.push(el('progress').textContent)
+  strip.replaceChildren(...items)
   render=()=>{
    list.replaceChildren()
    trash.disabled=!ids.length
