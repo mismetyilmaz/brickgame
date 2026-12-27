@@ -399,7 +399,7 @@ online=lobby({
  resume:file=>game.resume(file),
  tell:report,
  held:()=>moving?{...moving,r:moveAngle}:game.held!=null||(!game.active&&mode==='place')?choice:null,
- snapshot:()=>({rule:game.rule,model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size,env:prefs.env}),
+ snapshot:()=>({rule:game.rule,model:game.model,basket:game.basket,arrangement:game.arrangement,board:build.board,size}),
  play(room,model,layout,freeSize,rule){
   networked=true
   if(game.active)game.exit(true)

@@ -46,7 +46,8 @@ Masayı düzenle|Tidy table
 Parçalar toplandı|Pieces gathered
 Masada boş parça yok|No loose pieces on the table
 Masa düzenlenemedi. Firebase kurallarını kontrol edin.|Unable to tidy. Check Firebase rules.
-Ses ve müzik|Sound and music
+Atölyeni kişiselleştir|Personalize your workshop
+Bu tercihler yalnızca senin ekranında geçerli.|These preferences only affect your game.
 Çalma listesi|Playlist
 Oynat|Play
 Duraklat|Pause

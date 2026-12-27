@@ -27,7 +27,19 @@ export function settings(refresh){
  el('previousSong').onclick=()=>playback(prefs.track-1)
  el('nextSong').onclick=()=>playback(prefs.track+1)
  el('repeatSong').onclick=()=>{prefs.repeat=!prefs.repeat;store();showTrack()}
- el('musicButton').onclick=()=>mixer.showModal()
+ const lights=el('lightChoice').querySelectorAll('button')
+ function showLight(){
+  for(const b of lights)b.setAttribute('aria-pressed',Number(b.dataset.light)===prefs.env)
+ }
+ for(const b of lights)b.onclick=()=>{
+  prefs.env=Number(b.dataset.light)
+  showLight()
+  atmosphere(prefs.env)
+  store()
+  refresh('env')
+ }
+ showLight()
+ el('musicButton').onclick=()=>{mixer.showModal();mixer.scrollTop=0}
  el('mixClose').onclick=()=>mixer.close()
  mixer.onclick=e=>{
   const b=mixer.getBoundingClientRect()
@@ -52,10 +64,13 @@ export function settings(refresh){
   const k=input.dataset.opt,check=input.type==='checkbox'
   if(check)input.checked=prefs[k]
   else input.value=prefs[k]
+  const volume=input.parentElement.querySelector('.volume')
+  function showVolume(){if(volume)volume.textContent=Math.round(prefs[k]*100)+'%'}
+  showVolume()
   input.oninput=()=>{
    prefs[k]=check?input.checked:typeof prefs[k]==='number'?Number(input.value):input.value
+   showVolume()
    store()
-   if(k==='env'&&!document.body.classList.contains('connected'))atmosphere(prefs.env)
    if(k==='speed'||k==='quality')graphics()
    if(k==='symbols')symbols()
    if(k==='lang')translate()

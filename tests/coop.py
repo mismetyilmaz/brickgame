@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('console',lambda e:print(name,e.type,e.text[:250]) if e.type in ['warning','error'] and 'GPU' not in e.text else None)
   p.route('**/firebase-config.js',lambda route:route.fulfill(content_type='text/javascript',body="""export const firebaseConfig={apiKey:'demo',projectId:'demo-pitpit',databaseURL:'https://demo-pitpit-default-rtdb.firebaseio.com',appId:'demo',emulator:true}"""))
-  p.goto('http://localhost:8080/'+('?room='+code if code else ''))
+  p.goto(os.getenv('PITPIT_URL','http://localhost:8080/')+('?room='+code if code else ''))
   p.evaluate("""async()=>{const {renderer}=await import("./js/scene.js");renderer.setPixelRatio(.35);renderer.shadowMap.enabled=false;renderer.setAnimationLoop(null)}""")
   if not code:p.click('#together')
   p.fill('#nick',name)
@@ -30,8 +30,8 @@ with sync_playwright() as pw:
  a.select_option('#roomModel','agac.json')
  a.click('#roomRule [data-rule=classic]')
  c.wait_for_selector('#roomRule [data-rule=classic][aria-pressed=true]:disabled')
- a.select_option('#sky','1')
- c.wait_for_function("document.querySelector('#sky').value==='1' && document.querySelector('#roomModel').value==='agac.json'")
+ assert not a.locator('#sky').count()
+ c.wait_for_function("document.querySelector('#roomModel').value==='agac.json'")
  if os.getenv('PITPIT_SCREEN'): a.screenshot(path=os.environ['PITPIT_SCREEN'])
  for p in [a,c]:click(p,'ready')
  a.wait_for_function("!document.querySelector('#startGame').disabled")
@@ -44,6 +44,14 @@ with sync_playwright() as pw:
  a.click('#playRule [data-rule=relaxed]')
  c.wait_for_selector('#playRule [data-rule=relaxed][aria-pressed=true]',state='attached')
  a.click('#done')
+ for player,light in [(a,2),(c,1)]:
+  player.click('#musicButton')
+  player.click(f'[data-light="{light}"]')
+  assert player.is_visible('#personalNote')
+  player.click('#mixClose')
+ for player,light in [(a,2),(c,1)]:
+  assert player.evaluate("async()=> (await import('./js/scene.js')).scene.userData.environment")==light
+  assert player.evaluate("JSON.parse(localStorage['pitpit:settings']).env")==light
  print('started')
  def count(n):
   for p in [a,c]:

@@ -8,11 +8,11 @@ import {join} from './network.js'
 import {library,scatter,roomLayout,readLayout} from './models.js'
 import {unlock} from './guide.js'
 import {peers} from './peers.js'
-import {atmosphere} from './scene.js'
 const el=id=>document.getElementById(id)
 export function lobby(api){
  const modal=el('lobby'),url=new URL(location.href)
  let room,models=[],playing=false,remote,state,signals={},locks={},incoming=false
+ // Keep the legacy env field for existing room rules. Lighting is local.
  const settings={file:'free',env:0}
  let roomRule='relaxed',override
  const picker=control('roomRule',value=>{roomRule=value;sendSettings()})
@@ -23,7 +23,6 @@ export function lobby(api){
  function sendSettings(){
   if(room.owner!==room.uid||playing)return
   settings.file=el('roomModel').value
-  settings.env=Number(el('sky').value)
   updatePicker()
   safe(room.settings({...settings,file:encodeModel(settings.file,roomRule)}))
  }
@@ -61,7 +60,7 @@ export function lobby(api){
    el('players').append(item)
   }
   el('ready').textContent=people.find(p=>p.uid===room.uid)?.ready?'Hazır değilim':'Hazırım'
-  el('roomModel').disabled=el('sky').disabled=!host
+  el('roomModel').disabled=!host
   el('startGame').hidden=!host
   el('startGame').disabled=!people.every(p=>p.ready)
   el('online').textContent=room.code+' · '+people.length+'/4'
@@ -75,7 +74,6 @@ export function lobby(api){
   roomRule=rule||roomRule
   updatePicker()
   el('roomModel').value=file
-  el('sky').value=v.env
  }
  function roomReady(){
   modal.classList.remove('resuming')
@@ -99,7 +97,6 @@ export function lobby(api){
    launch()
    playing=true
    document.body.classList.add('connected')
-   atmosphere(v.env)
    const freeSize=model?14:JSON.parse(v.layout)?.size
    api.play(room,model,model?readLayout(v.layout):[],sizes.includes(freeSize)?freeSize:14,override||decoded.rule)
    api.locks(locks)
@@ -133,8 +130,8 @@ export function lobby(api){
   try{
    let transfer
    if(carry){
-    const {model,board,size,env,basket,arrangement,rule}=api.snapshot()
-    transfer={arrangement,basket:model?basket:[],file:encodeModel(model?.file||'free',rule),env,pieces:roomPieces(board,model),
+    const {model,board,size,basket,arrangement,rule}=api.snapshot()
+    transfer={arrangement,basket:model?basket:[],file:encodeModel(model?.file||'free',rule),env:0,pieces:roomPieces(board,model),
      layout:model?roomLayout(scatter(model.pieces,model.size)):JSON.stringify({size})}
     models=model?[model]:[]
    }
@@ -319,7 +316,7 @@ export function lobby(api){
   catch{prompt(tr('Davet bağlantısı'),url.href)}
  }
  el('ready').onclick=()=>safe(room.ready(!room.seats.find(p=>p.uid===room.uid)?.ready))
- el('roomModel').onchange=el('sky').onchange=sendSettings
+ el('roomModel').onchange=sendSettings
  el('startGame').onclick=()=>{
   if(room.owner!==room.uid||!room.seats.every(p=>p.ready))return
   const model=models.find(m=>m.file===settings.file)

@@ -28,8 +28,8 @@ with sync_playwright() as pw:
  a.wait_for_function("document.querySelectorAll('#players div').length===2")
 
  a.select_option('#roomModel','agac.json')
- a.select_option('#sky','1')
- c.wait_for_function("document.querySelector('#sky').value==='1' && document.querySelector('#roomModel').value==='agac.json'")
+ assert not a.locator('#sky').count()
+ c.wait_for_function("document.querySelector('#roomModel').value==='agac.json'")
  if os.getenv('PITPIT_SCREEN'): a.screenshot(path=os.environ['PITPIT_SCREEN'])
  for p in [a,c]:click(p,'ready')
  a.wait_for_function("!document.querySelector('#startGame').disabled")
