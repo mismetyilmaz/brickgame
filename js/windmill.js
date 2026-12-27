@@ -249,7 +249,7 @@ export function windmill(pieces,install,refresh,kind='windmill'){
     refresh()
    }
    if(phase!==4)return false
-   const fade=!!el('putBack').offsetWidth
+   const fade=!clock&&!!el('putBack').offsetWidth
    const mat=rotor.userData.material
    if(mat.transparent!==fade){
     mat.transparent=fade;mat.opacity=fade?.24:1;mat.depthWrite=!fade;mat.needsUpdate=true
