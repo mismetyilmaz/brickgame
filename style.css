@@ -472,3 +472,13 @@ body.modelTools footer{width:min(95vw,600px);column-gap:5px}
 .modelTools .actions #musicButton{position:static}
 .modelTools #guideBox #progress{display:block;text-align:center;font-size:14px}
 @media(max-width:340px){.modelTools #mobilePercent{width:32px;height:32px;font-size:10px;margin:0}}
+
+#lobby.resuming > :not(#roomLoading){display:none}
+#roomLoading{text-align:center;padding-top:12px}
+#roomLoading strong{display:block;font-size:20px;color:#336e5c;margin:12px 0}
+#roomLoading div{display:flex;justify-content:center;gap:6px;padding:9px 0 20px}
+#roomLoading i{width:13px;height:11px;border-radius:3px;background:#da704b;box-shadow:inset 0 -3px #0002}
+#roomLoading i:nth-child(2){background:#edb54d;animation-delay:.15s}
+#roomLoading i:last-child{background:#46806b;animation-delay:.3s}
+@keyframes resumeBounce{40%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){#roomLoading i{animation:resumeBounce 1s ease-in-out infinite}}

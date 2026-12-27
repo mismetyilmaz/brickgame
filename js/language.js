@@ -19,6 +19,7 @@ Oyunlarım|My games
 Tek kişilik oyunlarım|Solo games
 Bu tarayıcıda henüz kayıtlı oyun yok.|No games saved in this browser yet.
 Ana sayfa|Home
+Oyununa dönülüyor…|Returning to your game…
 Oda daveti|Room invitation
 Son odalarım|Recent rooms
 Son gördüğün ilerleme · Son etkinlik · Oyuncular|Last seen progress · Last active · Players

@@ -77,6 +77,20 @@ export function lobby(api){
   el('roomModel').value=file
   el('sky').value=v.env
  }
+ function roomReady(){
+  modal.classList.remove('resuming')
+  el('roomLoading').hidden=true
+ }
+ el('cancelResume').onclick=()=>el('goHome').click()
+ function resumeRoom(row){
+  if(incoming||room)return
+  el('code').value=row.code
+  if(!el('nick').value.trim()||!/^\d{6}$/.test(row.code))return entry(true,true)
+  modal.classList.add('resuming')
+  el('roomLoading').hidden=false
+  el('cancelResume').focus()
+  enter(false,false,row.created)
+ }
  function start(v){
   if(playing)return
   const decoded=decodeModel(v.file)
@@ -122,7 +136,7 @@ export function lobby(api){
     models=model?[model]:[]
    }
    room=await join(code,{name,color},{
-    error,roster,settings:configure,start,
+    error,roster,settings:configure,start,roomReady,
     board:v=>{state=v;if(playing){api.board(v);saveRecent()}},
     locks:v=>{locks=v;if(playing)api.locks(v)},
     signals:v=>{signals=v;remote?.signals(v)},
@@ -138,9 +152,16 @@ export function lobby(api){
    el('roomId').textContent='Oda '+room.code
    if(!carry)try{models=await library()}catch{error('Model listesi yüklenemedi.')}
    for(const m of models)el('roomModel').add(new Option(m.living?'Yaşayan Modeller · '+m.name:m.name,m.file))
-   room.listen()
    error('')
+   room.listen()
   }catch(e){
+   if(modal.classList.contains('resuming')){
+    roomReady()
+    if(!room){
+     incoming=false
+     entry(false)
+    }
+   }
    sessionStorage.removeItem(storage)
    if(e.code?.startsWith('auth/')){
     const messages={
@@ -250,12 +271,7 @@ export function lobby(api){
   el('welcome').hidden=true
   el('gamesPage').hidden=el('backEntry').hidden=false
   el('gamesRooms').append(el('historyRooms'))
-  recent(row=>{
-   if(incoming)return
-   entry(true,true)
-   el('code').value=row.code
-   if(el('nick').value.trim())enter(false,false,row.created)
-  })
+  recent(resumeRoom)
   const list=el('localGames')
   list.replaceChildren()
   function add(file,name,count){
@@ -338,11 +354,7 @@ export function lobby(api){
   if(row&&row.code===last&&profile){
    el('lastBuild').textContent=row.title+' · '+row.code
    next.hidden=false
-   next.onclick=()=>{
-    entry(true,true)
-    el('code').value=row.code
-    enter(false,false,row.created)
-   }
+   next.onclick=()=>resumeRoom(row)
   }else if(data?.board&&(file||data.board.length)){
    el('lastBuild').textContent=(file?data.name||file.replace(/\.json$/,''):'Serbest mod')+' · '+data.board.length+' parça'
    next.hidden=false

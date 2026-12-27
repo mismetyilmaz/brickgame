@@ -40,7 +40,7 @@ export async function join(code,profile,events,transfer,expected){
  const get=async k=>(await d.get(path(k))).val()
  const set=(k,v)=>d.set(path(k),v)
  const cleanups=[]
- const watch=(k,fn)=>cleanups.push(d.onValue(path(k),s=>fn(s.val()),()=>{}))
+ const watch=(k,fn,onError=()=>{})=>cleanups.push(d.onValue(path(k),s=>fn(s.val()),onError))
  let seat='a',closed=false,disconnected=false,alone=false,owner,seats={},locks={},queue=Promise.resolve()
  const existing=await get('created').catch(e=>{
   if(/permission.denied/i.test(e.code||e.message))return false
@@ -235,7 +235,9 @@ export async function join(code,profile,events,transfer,expected){
    watch('settings',events.settings)
    watch('locks',value=>{locks=value||{};events.locks(locks)})
    watch('board',v=>{if(v)events.board(v)})
-   watch('start',v=>{if(v)events.start(v)})
+   watch('start',v=>{
+    try{if(v)events.start(v)}finally{events.roomReady?.()}
+   },()=>{events.error('Oda bilgileri okunamadı.');events.roomReady?.()})
    watch('signals',v=>events.signals(v||{}))
    watch('reactions',v=>events.reactions(v||{}))
    cleanups.push(d.onValue(d.ref(db,'.info/connected'),s=>{

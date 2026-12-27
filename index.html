@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pıt Pıt • Tuğla Atölyesi</title>
-<link rel="stylesheet" href="./style.css?v=119">
+<link rel="stylesheet" href="./style.css?v=126">
 <link rel="icon" href="data:,">
 <script type="importmap">
-{"imports":{"./js/marble.js":"./js/marble.js?v=125","./js/marble-route.js":"./js/marble-route.js?v=125","./js/sky.js":"./js/sky.js?v=124b","./js/factory.js":"./js/factory.js?v=123","./js/park.js":"./js/park.js?v=122","./js/performance.js":"./js/performance.js?v=118","./js/train.js":"./js/train.js?v=113","./js/bricks.js":"./js/bricks.js?v=116","./js/windmill.js":"./js/windmill.js?v=116","./js/tools.js":"./js/tools.js?v=113","./js/effects.js":"./js/effects.js?v=116","./js/audio.js":"./js/audio.js?v=125","./js/settings.js":"./js/settings.js?v=116","./js/preferences.js":"./js/preferences.js?v=117","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=120","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=113","./js/network.js":"./js/network.js?v=104","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=124","./js/ui.js":"./js/ui.js?v=114","./js/rules.js":"./js/rules.js?v=113","./js/scene.js":"./js/scene.js?v=116","./js/puzzle.js":"./js/puzzle.js?v=125","./js/language.js":"./js/language.js?v=125","./js/models.js":"./js/models.js?v=125","./js/lobby.js":"./js/lobby.js?v=113","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"./js/marble.js":"./js/marble.js?v=125","./js/marble-route.js":"./js/marble-route.js?v=125","./js/sky.js":"./js/sky.js?v=124b","./js/factory.js":"./js/factory.js?v=123","./js/park.js":"./js/park.js?v=122","./js/performance.js":"./js/performance.js?v=118","./js/train.js":"./js/train.js?v=113","./js/bricks.js":"./js/bricks.js?v=116","./js/windmill.js":"./js/windmill.js?v=116","./js/tools.js":"./js/tools.js?v=113","./js/effects.js":"./js/effects.js?v=116","./js/audio.js":"./js/audio.js?v=125","./js/settings.js":"./js/settings.js?v=116","./js/preferences.js":"./js/preferences.js?v=117","./js/room.js":"./js/room.js?v=91","./js/basket.js":"./js/basket.js?v=120","./js/input.js":"./js/input.js?v=83","./js/shared.js":"./js/shared.js?v=113","./js/network.js":"./js/network.js?v=126","./js/cat-play.js":"./js/cat-play.js?v=82","./js/guide.js":"./js/guide.js?v=124","./js/ui.js":"./js/ui.js?v=114","./js/rules.js":"./js/rules.js?v=113","./js/scene.js":"./js/scene.js?v=116","./js/puzzle.js":"./js/puzzle.js?v=125","./js/language.js":"./js/language.js?v=126","./js/models.js":"./js/models.js?v=125","./js/lobby.js":"./js/lobby.js?v=126","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <body>
 <canvas aria-label="Tuğla tahtası"></canvas>
@@ -59,6 +59,12 @@
 <button id="begin">Başlayalım</button>
 </dialog>
 <dialog class="landing" id="lobby" aria-label="Pıt Pıt">
+<div id="roomLoading" hidden>
+<img src="./assets/welcome.svg" alt="" width="180" height="90">
+<strong role="status">Oyununa dönülüyor…</strong>
+<div aria-hidden="true"><i></i><i></i><i></i></div>
+<button id="cancelResume" class="secondary">Ana sayfa</button>
+</div>
 <div id="entry">
 <div class="entryTop"><button id="backEntry" hidden aria-label="Geri dön"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="quickLang">English</button></div>
 <div id="welcome">
