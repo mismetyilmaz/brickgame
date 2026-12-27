@@ -13,7 +13,7 @@ let apiUid,shared,online,networked=false,locked={}
 import {puzzle} from './puzzle.js'
 import {workshop} from './workshop.js'
 import * as T from 'three'
-import {camera,scene,renderer,draw,base} from './scene.js'
+import {camera,controls,scene,renderer,draw,base} from './scene.js'
 import {snap,valid,bounds,size,removable} from './rules.js'
 import {geometry,paint,position,unit} from './bricks.js'
 import {setup,choice,report,toolbar,matchPart} from './ui.js'
@@ -426,6 +426,8 @@ online=lobby({
 const due=frameGate()
 const coarse=matchMedia('(pointer:coarse)')
 let activeUntil=0
+let cameraMoved=false
+controls.addEventListener("change",()=>{cameraMoved=true;interact();dirty=true})
 function interact(){activeUntil=performance.now()+320}
 for(const event of ['pointerdown','pointermove','wheel','keydown']){
  renderer.domElement.ownerDocument.addEventListener(event,interact,{passive:true,capture:true})
@@ -441,7 +443,8 @@ renderer.setAnimationLoop(now=>{
   meter.textContent=rendered.length+' FPS'
   refreshAt=now+250
  }
- if(!due(now,coarse.matches,now<activeUntil,prefs.quality,document.hidden))return
+ if(!due(now,coarse.matches,now<activeUntil,prefs.quality,document.hidden,cameraMoved))return
+ cameraMoved=false
  if(game.tick(now))dirty=true
  if(!animateTable(now,dirty)&&!dirty)return
  showSelection()

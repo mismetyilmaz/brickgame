@@ -109,7 +109,7 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 
 ### Grafik ayarları
 
-Etkileşim sırasında Dengeli (varsayılan) her cihazda 60 FPS, Yüksek masaüstünde 120 ve dokunmatik ana işaretçili cihazlarda 60 FPS, Ekonomik ise her cihazda 30 FPS ile sınırlıdır. Boşta sınır Ekonomik için 20, diğerlerinde 30 FPS olur. Gizli sekmede ana sahne çizimi durur. Ayarlardaki isteğe bağlı FPS göstergesi son bir saniyede çizilen ana sahne karelerini sayar. Durağan sahnelerde, ekran yenileme hızı düşükken veya yük altında daha düşük değerler normaldir.
+Etkileşim sırasında Dengeli (varsayılan) her cihazda 60 FPS, Yüksek masaüstünde yalnızca kamera hareket ederken 120 FPS, fare hareketi ve parça sürükleme sırasında ya da mobilde 60 FPS, Ekonomik ise her cihazda 30 FPS ile sınırlıdır. Boşta sınır Ekonomik için 20, diğerlerinde 30 FPS olur. Gizli sekmede ana sahne çizimi durur. Ayarlardaki isteğe bağlı FPS göstergesi son bir saniyede çizilen ana sahne karelerini sayar. Durağan sahnelerde, ekran yenileme hızı düşükken veya yük altında daha düşük değerler normaldir.
 
 ## 5. Yeni model ekleme
 
