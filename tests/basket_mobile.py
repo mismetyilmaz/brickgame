@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         renderer.setPixelRatio(.45); renderer.shadowMap.enabled=false}""")
     def check_strip():
         assert p.is_visible("#layerStrip") and p.is_visible("#mobilePercent")
-        assert p.locator("#layerStrip strong").all_text_contents()==["×"+s.split(" / ")[0] for s in p.locator("#needs strong").all_text_contents()]
+        assert p.locator("#layerStrip strong").all_text_contents()==p.locator("#needs strong").all_text_contents()
     def layer(number):
         p.wait_for_function("""n=>document.querySelector('#step').textContent.startsWith('Kat '+n+' /')""",arg=number)
         assert p.is_checked('#ghostModel')
@@ -37,6 +37,8 @@ with sync_playwright() as pw:
         print(key,p.locator('#'+key).bounding_box())
     p.click('#pack',timeout=3500)
     assert p.inner_text('#basketCount')=='1'
+    check_strip()
+    assert any(s.endswith(" / 1") for s in p.locator("#layerStrip strong").all_text_contents())
     p.reload()
     p.click('#continueGame')
     p.wait_for_function("document.querySelector('#basketCount').textContent==='1'",timeout=15000)

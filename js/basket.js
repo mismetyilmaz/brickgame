@@ -58,7 +58,6 @@ export function basketUI(describe,action,locked){
    needs.append(row)
    const chip=row.cloneNode(true)
    chip.title=chip.textContent
-   chip.querySelector('strong').textContent='×'+ids.length
    items.push(chip)
   }
   if(!items.length)items.push(el('progress').textContent)
