@@ -11,6 +11,11 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(model.living==="clock"){
+  const bricks=pieces.filter(p=>p.phase!==3)
+  assert(bricks.filter(p=>[6,7,8,15,16,17].includes(p.type)).length>bricks.length/2)
+  assert(!bricks.some(p=>p.type===0))
+ }
  if(model.living)build.scope=(board,p)=>board.filter(q=>pieces[q.id].phase===pieces[p.id].phase)
  if(["mercan.json","sans.json","radyo.json"].includes(file)){
   assert(pieces.length>=1500)

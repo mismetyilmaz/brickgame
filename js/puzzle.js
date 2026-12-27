@@ -18,6 +18,7 @@ export function puzzle(build,api){
  const current=board=>mill?board.filter(p=>active(p.id)&&!mill.assembling):board
  function clearBase(p){
   const {x,z,X,Z}=bounds(p)
+  if(model.living==='clock')return x>=19||X<=5||z>=14
   if(model.living==='wheel')return !(x<21&&X>3&&z<10&&Z>6)&&!(Z>10&&z<15&&bounds(p).Y>7)
   for(let i=x;i<X;i++)for(let j=z;j<Z;j++)if(Math.hypot(i-11.5,j-8.5)<=6.2)return false
   return true
@@ -232,7 +233,7 @@ export function puzzle(build,api){
  function frame(){
   stop?.()
   if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
-  if(mill?.assembling){mill.focus();return}
+  if(mill?.assembling||model?.living==='clock'&&mill?.phase===4&&!loose.some(m=>m.visible)){mill.focus();return}
   home()
   if(inside){
    camera.position.set(0,36,14).setLength(camera.position.length())
@@ -333,8 +334,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel'].includes(model.living)){
-   mill=windmill(pieces,install,api.refresh,model.living==='wheel')
+  if(['windmill','wheel','clock'].includes(model.living)){
+   mill=windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -392,7 +393,7 @@ export function puzzle(build,api){
     build.past=[];build.future=[]
     document.body.classList.toggle('assembling',mill.assembling)
     el('phase').hidden=false
-    el('phase').textContent=['','1/4 · Gövde',model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
+    el('phase').textContent=['','1/4 · Gövde',model.living==='clock'?'2/4 · Kadran':model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='clock'?'4/4 · Meydan':model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
     el('tidy').hidden=mill.assembling
     el('all').hidden=mill.assembling
     el('basketDialog').close()

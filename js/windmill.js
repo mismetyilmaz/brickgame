@@ -24,10 +24,30 @@ function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
  root.userData.material=mat
  return root
 }
-export function windmill(pieces,install,refresh,wheel=false){
+export function windmill(pieces,install,refresh,kind='windmill'){
+ const wheel=kind==='wheel',clock=kind==='clock'
  const groups=[1,2,3,4].map(n=>pieces.filter(p=>p.phase===n))
  const [tower,blades,joints]=groups
- const body=structure(tower),rotor=structure(blades.filter(p=>p.pod==null))
+ const body=structure(tower),rotor=structure(blades.filter(p=>p.pod==null&&!p.hand))
+ const hands=[]
+ if(clock){
+  for(const name of ['hour','minute']){
+   const pivot=new T.Group()
+   pivot.name=name
+   const hand=structure(blades.filter(p=>p.hand===name),rotor.userData.material)
+   // Centre the common stud on the axle before turning the dial upright.
+   hand.position.set(.5,0,.5)
+   pivot.add(hand)
+   hands.push(pivot)
+   rotor.add(pivot)
+  }
+ }
+ let minutes=610
+ function showTime(){
+  hands[0].rotation.y=-minutes*Math.PI/360
+  hands[1].rotation.y=Math.PI/2-minutes*Math.PI/30
+ }
+ if(clock)showTime()
  const cabins=[]
  if(wheel){
   for(let i=0;i<8;i++){
@@ -42,17 +62,17 @@ export function windmill(pieces,install,refresh,wheel=false){
  }
  const hub=new T.Mesh(new T.CylinderGeometry(.78,.78,wheel?1.7:2.65,20),new T.MeshStandardMaterial({color:'#935844'}))
  hub.rotation.x=Math.PI/2
- hub.position.set(0,(wheel?15:14)*3*unit,wheel?-1.5:3.05)
- rotor.position.set(0,hub.position.y,wheel?-1:4.25)
+ hub.position.set(0,(clock?17:wheel?15:14)*3*unit,clock?1.15:wheel?-1.5:3.05)
+ rotor.position.set(0,hub.position.y,clock?2.45:wheel?-1:4.25)
  rotor.rotation.order='ZXY'
  rotor.rotation.x=Math.PI/2
- rotor.rotation.z=wheel?0:.65
+ rotor.rotation.z=wheel||clock?0:.65
  rotor.name='Windmill rotor'
  body.name='Windmill tower'
  const nodes=[body,rotor]
  const buttons=[el('mountBody'),el('mountRotor')]
- buttons[0].querySelector('span').textContent=wheel?'Dönme dolap ayağı':'Değirmen gövdesi'
- buttons[1].querySelector('span').textContent=wheel?'Çark ve kabinler':'Pervane'
+ buttons[0].querySelector('span').textContent=clock?'Saat kulesi':wheel?'Dönme dolap ayağı':'Değirmen gövdesi'
+ buttons[1].querySelector('span').textContent=clock?'Saat kadranı':wheel?'Çark ve kabinler':'Pervane'
  const pause=el('pauseMill'),action=el('millAction')
  let phase=0,installed=-1,selected=false,paused=prefs.reduced,reduced=prefs.reduced,last=0
  const end=joints.map(p=>pieces.indexOf(p))
@@ -142,9 +162,9 @@ export function windmill(pieces,install,refresh,wheel=false){
   })
   el('builtParts').hidden=phase<2
   action.hidden=phase!==3
-  action.textContent=selected?'Hedefe sürükle · İptal':installed?(wheel?'Sepetten çarkı al':'Sepetten pervaneyi al'):'Sepetten gövdeyi al'
+  action.textContent=selected?'Hedefe sürükle · İptal':installed?(clock?'Sepetten kadranı al':wheel?'Sepetten çarkı al':'Sepetten pervaneyi al'):'Sepetten gövdeyi al'
   pause.hidden=phase!==4
-  pause.textContent=wheel?(paused?'Çarkı çalıştır':'Çarkı durdur'):paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
+  pause.textContent=clock?(paused?'Saati çalıştır':'Saati durdur'):wheel?(paused?'Çarkı çalıştır':'Çarkı durdur'):paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
   renderer.shadowMap.needsUpdate=true
   refresh()
  }
@@ -166,10 +186,10 @@ export function windmill(pieces,install,refresh,wheel=false){
  }
  pause.onclick=()=>{paused=!paused;redraw()}
  function focus(){
-  controls.target.set(0,10,-1)
+  controls.target.set(0,clock?17:10,-1)
   camera.position.set(13,36,48)
   controls.update()
-  camera.zoom=Math.min(camera.top/19,camera.right/16)
+  camera.zoom=Math.min(camera.top/(clock?26:19),camera.right/16)
   camera.updateProjectionMatrix()
   refresh()
  }
@@ -237,6 +257,11 @@ export function windmill(pieces,install,refresh,wheel=false){
    }
    if(reduced!==prefs.reduced){paused=reduced=prefs.reduced;redraw()}
    if(paused)return false
+   if(clock){
+    minutes=(minutes+dt*2)%720
+    showTime()
+    return true
+   }
    rotor.rotation.z-=dt*(wheel?.116:.19)
    // The flat build turns upright around X, so local Y is the axle.
    for(const pivot of cabins)pivot.rotation.y=-rotor.rotation.z

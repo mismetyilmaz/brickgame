@@ -233,6 +233,14 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Kehribar saat meydanı|Amber Clock Square
+Saat kulesi|Clock tower
+Saat kadranı|Clock face
+2/4 · Kadran|2/4 · Clock face
+4/4 · Meydan|4/4 · Square
+Sepetten kadranı al|Pick the clock face from the basket
+Saati çalıştır|Start clock
+Saati durdur|Pause clock
 Panayır dönme dolabı|Carnival Ferris wheel
 Dönme dolap ayağı|Ferris wheel support
 Çark ve kabinler|Wheel and gondolas
