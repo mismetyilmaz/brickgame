@@ -186,7 +186,7 @@ Tahta üzerinde sürükle ve istediğin yerde bırak. İstersen aynı yere iki k
 Tahtanın dışında tek parmakla sürükle.|Drag outside the board with one finger.
 İki parmakla sürükle.|Drag with two fingers.
 İki parmağını aç veya kapat.|Spread or pinch two fingers.
-Yapıyı sepetten seç. Saydam hedefe sürükle ve yeşil olunca bırak.|Select the structure in the basket. Drag it onto the translucent target and release when it turns green.
+Gövdeyi sepetten alıp tahtadaki halkaya sürükle. Ardından dönen parçayı gövdenin üzerindeki mile getir. Halka yeşile dönünce bırak.|Drag the base from the basket to the ring on the board. Then guide the rotating part onto the axle. Release when the ring turns green.
 Taşı aracını seç. Önce parçayı, sonra yeni yerini seç.|Choose Move, then select the piece and its new location.
 İpucu|Hint
 Tüm masa|Full table

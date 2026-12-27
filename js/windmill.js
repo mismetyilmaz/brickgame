@@ -2,6 +2,8 @@ import * as T from 'three'
 import {scene,camera,controls,renderer} from './scene.js'
 import {geometry,position,unit} from './bricks.js'
 import {prefs} from './preferences.js'
+import {size} from './rules.js'
+import {sound} from './audio.js'
 import {portrait} from './guide.js'
 const el=id=>document.getElementById(id)
 function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
@@ -54,10 +56,20 @@ export function windmill(pieces,install,refresh,wheel=false){
  const pause=el('pauseMill'),action=el('millAction')
  let phase=0,installed=-1,selected=false,paused=prefs.reduced,reduced=prefs.reduced,last=0
  const end=joints.map(p=>pieces.indexOf(p))
- let preview,center
+ // Grab the footprint on the board, then the spindle on the built support.
+ const footprint=new T.Box3().setFromObject(body).getCenter(new T.Vector3())
+ footprint.y=0
+ const ground=new T.Plane(new T.Vector3(0,1,0),0)
+ const facade=new T.Plane(new T.Vector3(0,0,1),-rotor.position.z)
+ const ray=new T.Raycaster(),point=new T.Vector3()
+ const pin=new T.Mesh(new T.RingGeometry(.72,1,40),new T.MeshBasicMaterial({
+  color:0xffda73,depthTest:false,transparent:true,side:T.DoubleSide
+ }))
+ pin.renderOrder=20
+ let preview,settling
  function clearPreview(){
   if(!preview)return
-  scene.remove(preview)
+  scene.remove(preview,pin)
   preview.traverse(m=>{if(m.isInstancedMesh)m.dispose()})
   preview.userData.material.dispose()
   preview=null
@@ -65,23 +77,47 @@ export function windmill(pieces,install,refresh,wheel=false){
  function pickStructure(){
   clearPreview()
   const target=nodes[installed]
-  center=new T.Box3().setFromObject(target).getCenter(new T.Vector3())
+  pin.position.copy(installed?rotor.position:footprint)
+  pin.rotation.x=installed?0:-Math.PI/2
+  pin.material.color.setHex(0xffda73)
+  scene.add(pin)
+  sound('lift',joints[installed])
   preview=target.clone()
   const material=new T.MeshStandardMaterial({transparent:true,opacity:.86,roughness:.4})
   preview.userData.material=material
   preview.traverse(m=>{if(m.isInstancedMesh)m.material=material})
   scene.add(preview)
-  const right=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion)
-  preview.position.addScaledVector(right,-.42*camera.right/camera.zoom)
+  preview.position.x-=wheel?3:5
+  if(installed)preview.position.z+=.45
+  else preview.position.y=.24
+  preview.name='Assembly preview'
  }
- // Move in the plane through the assembly centre parallel to the screen.
  function aim(e){
-  const projected=center.clone().project(camera)
-  const x=e.clientX/innerWidth*2-1,y=1-e.clientY/innerHeight*2
-  const distance=Math.hypot((x-projected.x)*innerWidth/2,(y-projected.y)*innerHeight/2)
-  const snap=distance<=Math.max(40,Math.min(innerWidth,innerHeight)*.115)
-  preview.position.copy(nodes[installed].position)
-  if(!snap)preview.position.add(new T.Vector3(x,y,projected.z).unproject(camera).sub(center))
+  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera)
+  const pos=preview.position
+  const tolerance=T.MathUtils.clamp(24*(camera.top-camera.bottom)/(camera.zoom*innerHeight),1,2.2)
+  let snap=false
+  if(!installed){
+   if(!ray.ray.intersectPlane(ground,point))return false
+   const limit=size/2
+   // Keep the offset between the footprint centre and the board origin.
+   pos.set(Math.round(T.MathUtils.clamp(point.x,-limit,limit)-footprint.x),.24,
+           Math.round(T.MathUtils.clamp(point.z,-limit,limit)-footprint.z))
+   snap=point.distanceTo(footprint)<=tolerance
+  }else{
+   // Use the actual front bricks for height and lateral alignment. Bridge
+   // openings in the frame with the vertical plane through the spindle.
+   const contact=ray.intersectObject(body,true)[0]
+   if(contact)point.copy(contact.point)
+   else if(!ray.ray.intersectPlane(facade,point))return false
+   const axle=rotor.position
+   const dx=Math.round(T.MathUtils.clamp(point.x,-size/2,size/2))
+   const dy=Math.round((point.y-axle.y)/(3*unit))*3*unit
+   pos.set(dx,T.MathUtils.clamp(axle.y+dy,11,26),Math.max(axle.z+.35,point.z+.45))
+   snap=ray.ray.distanceToPoint(axle)<=tolerance
+  }
+  if(snap)pos.copy(nodes[installed].position)
+  pin.material.color.setHex(snap?0x77ffac:0xffda73)
   preview.userData.material.emissive.setHex(snap?0x207548:0)
   refresh()
   return snap
@@ -131,7 +167,7 @@ export function windmill(pieces,install,refresh,wheel=false){
  pause.onclick=()=>{paused=!paused;redraw()}
  function focus(){
   controls.target.set(0,10,-1)
-  camera.position.set(13,19,48)
+  camera.position.set(13,36,48)
   controls.update()
   camera.zoom=Math.min(camera.top/19,camera.right/16)
   camera.updateProjectionMatrix()
@@ -146,7 +182,7 @@ export function windmill(pieces,install,refresh,wheel=false){
   move(e){if(preview)aim(e)},
   mount(e,drag){
    if(phase!==3)return false
-   if(preview&&drag&&aim(e))install({...joints[installed],id:end[installed]})
+   if(preview&&(drag||e.pointerType==='mouse')&&aim(e))install({...joints[installed],id:end[installed]})
    return true
   },
   change(missing){
@@ -165,6 +201,9 @@ export function windmill(pieces,install,refresh,wheel=false){
     const b=el('basketButton').getBoundingClientRect()
     fly.animate([{transform:'scale(1.2)'},{transform:'translate('+(b.x+b.width/2-innerWidth/2)+'px,'+(b.y+b.height/2-innerHeight/2)+'px) scale(.15)'}],{duration:820,easing:'ease-in-out'}).onfinish=()=>fly.remove()
    }
+   if(phase===3&&count===installed+1&&!prefs.reduced){
+    settling={node:nodes[installed],axis:installed?'z':'y',start:performance.now()}
+   }
    clearPreview()
    phase=next;installed=count;selected=false
    el('basketDialog').close()
@@ -180,6 +219,15 @@ export function windmill(pieces,install,refresh,wheel=false){
   tick(now){
    const dt=Math.min(.1,(now-last)/1000)
    last=now
+   if(settling){
+    const {node,axis,start}=settling
+    const t=T.MathUtils.clamp((now-start)/210,0,1)
+    node.scale[axis]=1-.045*Math.sin(t*Math.PI*2)*(1-t)
+    if(t<1)return true
+    node.scale[axis]=1
+    settling=null
+    refresh()
+   }
    if(phase!==4)return false
    const fade=!!el('putBack').offsetWidth
    const mat=rotor.userData.material

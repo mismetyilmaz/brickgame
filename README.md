@@ -107,6 +107,8 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 
 ## 5. Yeni model ekleme
 
+Yeni modellerde geniş yüzeyleri ve taşıyıcıları mümkün olduğunca 2×6, 2×4, 2×3 ve uzun tuğlalarla kurun. Katmanların ek yerlerini kaydırın. 1×1 parçaları küçük ayrıntılar, kıvrımlar ve büyük parçanın sığmadığı yerler için ayırın. Parça sayısını artırmak için blokları bölmeyin.
+
 [Elma ağacı](models/agac.json) gibi bir örneği kopyalayın. models klasörüne benzersiz, küçük harfli bir JSON dosyası ekleyin. Başlangıç tahta ölçüsü 14'tür. Oyun tüm katmanlardaki parçaların dönüşlerini ve kapladıkları alanı ölçer. Dört kenarda en az iki sıra boş çıkıntı kalması için gerektiğinde tahtayı simetrik olarak büyütür. JSON dosyasına ayrıca boşluk eklemeniz gerekmez. Aşağıdaki kısa örnek veri biçimini gösterir. Katalog testine girmek için modeli seçtiğiniz zorluk aralığına tamamlayın.
 
 ```json

@@ -182,7 +182,7 @@ function hit(e,drag=false){
  return ray.intersectObjects([base,...game.loose,...Array.from(meshes.values()).filter(m=>m.visible)],false)[0]?.object
 }
 function hover(e,drag=false){
- if(game.carryingStructure){if(e.buttons||e.pointerType==='touch')game.moveStructure(e);return}
+ if(game.carryingStructure){game.moveStructure(e);return}
  const object=hit(e,drag&&placing())
  if(!object||object.userData.slot!=null){
   hide()
