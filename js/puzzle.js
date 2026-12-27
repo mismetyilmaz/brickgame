@@ -401,11 +401,12 @@ export function puzzle(build,api){
    if(mill.change(missing)){
     stageGuide()
     build.past=[];build.future=[]
-    document.body.classList.toggle('assembling',mill.assembling)
+    const assembling=mill.assembling===true
+    document.body.classList.toggle('assembling',assembling)
     el('phase').hidden=false
     el('phase').textContent=mill.label||['','1/4 · Gövde',model.living==='clock'?'2/4 · Kadran':model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='clock'?'4/4 · Meydan':model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
-    el('tidy').hidden=mill.assembling
-    el('all').hidden=mill.assembling
+    el('tidy').hidden=assembling
+    el('all').hidden=assembling
     el('basketDialog').close()
     if(compact.matches)fold(true)
     for(const [id,m] of loose.entries())m.visible=active(id)&&!used.has(id)&&!mill.assembling
