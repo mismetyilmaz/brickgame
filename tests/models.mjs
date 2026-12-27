@@ -11,6 +11,12 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(model.living==="sky"){
+  assert(pieces.length>=4000 && pieces.length<=5000)
+  assert(pieces.filter(p=>[6,7,8].includes(p.type)).length>pieces.length*.75)
+  const castle=pieces.filter(p=>p.phase<=4).map(p=>p.phase===1?p:{...p,z:p.z-(p.phase===4?20:36),y:p.y+33})
+  check({...model,living:null,pieces:castle})
+ }
  if(model.living==="factory"){
   assert(pieces.length>=4000 && pieces.length<=5000)
   assert(pieces.filter(p=>[6,7,8].includes(p.type)).length>pieces.length*.75)
@@ -49,10 +55,10 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   check({...model,living:null,pieces:pieces.filter(p=>[4,6,7,8].includes(p.phase))})
  }
  const layout=roomLayout(slots)
- assert(layout.length<=(model.living==="factory"?70000:model.living==="park"?90000:model.living==="train"?54000:42000))
+ assert(layout.length<=(model.living==="sky"?70000:model.living==="factory"?70000:model.living==="park"?90000:model.living==="train"?54000:42000))
  assert.deepEqual(readLayout(layout),slots.map(({x,z,r})=>({x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})))
  const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600],Efsane:[700,900],Başyapıt:[1000,2400]})[model.level]
- assert(pieces.length>=min&&pieces.length<=(model.living==="factory"?5000:model.living==="park"?6000:model.living==="train"?3203:max))
+ assert(pieces.length>=min&&pieces.length<=(model.living==="sky"?5000:model.living==="factory"?5000:model.living==="park"?6000:model.living==="train"?3203:max))
  for(const [id,p] of pieces.entries()){
   const {x,z,X,Z}=bounds(p)
   assert(Math.min(x,z,size-X,size-Z)>=2,file)
@@ -66,7 +72,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  for(const fraction of [.1,.5]){
   const ids=pieces.map((_,i)=>i).filter(i=>i%Math.round(1/fraction)===0)
   const mask=arrangement(pieces,ids)
-  assert(mask.length<=(model.living==="factory"?1006:model.living==="park"?1256:model.living==="train"?801:600))
+  assert(mask.length<=(model.living==="sky"?1015:model.living==="factory"?1006:model.living==="park"?1256:model.living==="train"?801:600))
   const tidy=scatter(pieces,size,mask)
   const extent=arr=>Math.max(...ids.map(i=>Math.max(Math.abs(arr[i].x),Math.abs(arr[i].z))))
   if(pieces.length>=1000)assert(extent(tidy)<extent(slots))

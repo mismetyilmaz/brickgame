@@ -264,6 +264,14 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Gökyüzündeki şato|Castle in the Sky
+1/7 · Pervaneli ada|1/7 · Propeller island
+2/7 · Ay sarayı|2/7 · Moon palace
+3/7 · Dört gök kulesi|3/7 · Four sky towers
+4/7 · Şelale kapısı|4/7 · Waterfall gate
+5/7 · Asma bahçeler|5/7 · Hanging gardens
+6/7 · Bulut zeplini|6/7 · Cloud airship
+7/7 · Gökyüzü iskelesi|7/7 · Sky harbour
 Tıkır tıkır oyuncak fabrikası|Tick-Tock Toy Factory
 1/7 · Buhar motoru|1/7 · Steam engine
 2/7 · Dişli kutusu|2/7 · Gearbox
