@@ -135,6 +135,7 @@ for(let i=0;i<22;i++){
  leaf.rotation.set(-.25-i*.042,a,0)
 }
 export function draw(){
+ if(scene.userData.dive)return scene.userData.dive()
  // Orthographic framing depends on zoom, not orbit distance. Keep both ends
  // of the visible tabletop inside the depth range even at the lowest tilt.
  const tilt=controls.maxPolarAngle

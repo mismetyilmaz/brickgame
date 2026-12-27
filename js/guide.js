@@ -55,7 +55,7 @@ export {unlock} from './audio.js'
 export function celebrate(pieces,refresh,kind){
  melody()
  if(prefs.reduced)return
- const height=kind==="tree"?72:kind==="sky"?60:Math.max(...pieces.map(p=>bounds(p).Y))*unit
+ const height=kind==='aquarium'?60:kind==="tree"?72:kind==="sky"?60:Math.max(...pieces.map(p=>bounds(p).Y))*unit
  const glow=new T.PointLight(0xffe2a2,0,45)
  glow.position.set(3,height+3,4)
  scene.add(glow)
@@ -71,10 +71,10 @@ export function celebrate(pieces,refresh,kind){
   if(prefs.reduced)return stop()
   const t=Math.min(1,(now-start)/11000),a=t*Math.PI*2+.5
   glow.intensity=100*Math.sin(Math.PI*t)
-  controls.target.set(0,height*.5,kind==="sky"?-4:0)
+  controls.target.set(0,height*.5,kind==='aquarium'?-9:kind==="sky"?-4:0)
   camera.position.set(32*Math.sin(a),height*.5+17,32*Math.cos(a))
   camera.zoom=Math.min(2,(camera.top-camera.bottom)/Math.max(16,height+6),(camera.right-camera.left)/18)
-  if(kind==="sky"||kind==="tree")camera.zoom=Math.min((camera.top-camera.bottom)/90,(camera.right-camera.left)/100)
+  if(kind==="aquarium"||kind==="sky"||kind==="tree")camera.zoom=Math.min((camera.top-camera.bottom)/90,(camera.right-camera.left)/100)
   camera.updateProjectionMatrix()
   controls.update()
   refresh()

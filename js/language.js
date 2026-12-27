@@ -266,6 +266,25 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Okyanus Akvaryumu|Ocean Aquarium
+1/9 · Kum ve kayalıklar|1/9 · Sand and rocks
+2/9 · Mercan bahçesi|2/9 · Coral garden
+3/9 · Tropikal balıklar|3/9 · Tropical fish
+4/9 · Batık korsan gemisi|4/9 · Pirate shipwreck
+5/9 · Deniz kaplumbağaları|5/9 · Sea turtles
+6/9 · Denizanaları|6/9 · Jellyfish
+7/9 · Mavi balina|7/9 · Blue whale
+8/9 · Araştırma istasyonu|8/9 · Research station
+9/9 · Cam akvaryum|9/9 · Glass aquarium
+Dalış yap|Dive in
+Dalış modu|Dive mode
+Yüzeye çık|Surface
+Balığı izle|Follow fish
+Bakmak için sürükle. Yüzmek için basılı tut.|Drag to look around. Hold to swim.
+↓ Geri|↓ Back
+↑ İleri|↑ Forward
+Akışı durdur|Pause currents
+Akışı başlat|Resume currents
 Dev Yaşam Ağacı|Great Tree of Life
 1/8 · Kökler ve dallar|1/8 · Roots and branches
 2/8 · Sepetli asansörler|2/8 · Basket lifts

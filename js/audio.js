@@ -1,6 +1,7 @@
 import {tracks,step} from './playlist.js'
 import {prefs,store} from './preferences.js'
 import {parts} from './rules.js'
+let lowpass,seaSound
 let ctx,noise,beat=0,clock
 const buses={}
 function bus(name,parent){
@@ -105,13 +106,30 @@ function startClock(){
  clearInterval(clock)
  clock=setInterval(schedule,60)
 }
+export function submerge(on){
+ if(!ctx)return
+ if(on&&!seaSound){
+  seaSound=ctx.createGain()
+  seaSound.gain.value=0
+  seaSound.connect(buses.ambient)
+  hiss(seaSound,'lowpass',360,0,.68)
+  hiss(seaSound,'bandpass',510,0,.15)
+ }
+ lowpass.frequency.setTargetAtTime(on?760:22000,ctx.currentTime,.13)
+ seaSound?.gain.setTargetAtTime(on?1:0,ctx.currentTime,.16)
+}
 export function unlock(){
  if(!window.AudioContext)return
  if(!ctx){
   ctx=new AudioContext()
   const limiter=ctx.createDynamicsCompressor()
   limiter.connect(ctx.destination)
-  for(const k of ['effects','music','ambient'])bus(k,limiter)
+  lowpass=ctx.createBiquadFilter()
+  lowpass.type='lowpass'
+  lowpass.frequency.value=22000
+  lowpass.connect(limiter)
+  bus('music',lowpass)
+  for(const k of ['effects','ambient'])bus(k,limiter)
   for(const k of ['rain','fire'])bus(k,buses.ambient)
   noise=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate)
   const a=noise.getChannelData(0)

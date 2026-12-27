@@ -85,6 +85,8 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
+Okyanus Akvaryumu 6.133 parçadan ve dokuz kademeden oluşur. Canlıları tahtanın önünde kurun. Her canlı tamamlandığında suya girer. İlk kademeden sonra rehberdeki **Dalış yap** düğmesi açılır. Sürükleyerek bakın, ileri veya geri düğmesini basılı tutarak yüzün. **Balığı izle** ile sıradaki balığı takip edin, sürükleyerek takibi bırakın. **Yüzeye çık** ile masaya dönün. Dalış yalnızca kendi ekranınızı etkiler. Oda açmadan önce güncel veritabanı kurallarını yayımlayın.
+
 Dev Yaşam Ağacı 5.847 parça ve sekiz kademeden oluşur. Gövdeyi kurunca kuşlar ve kelebekler görünür. İkinci kademeden sonra iki asansör çalışmaya başlar. Evleri, asma köprüleri ve yaprakları tahtanın önünde kurun. Tamamlandıkça ağaçtaki yerlerine taşınırlar. Gece ortamında ateş böcekleri ve ışıklı sarmaşıklar görünür. Rehberdeki **Hareketi durdur** düğmesi yalnızca kendi ekranınızdaki hareketi duraklatır. Birlikte oynamak için güncel veritabanı kurallarını yayımlayın.
 
 Alpler Teleferik Kasabası 5.438 parçadan ve sekiz kademeden oluşur. Beşinci kademede her kabin tamamlandığında hatta çıkar. Rehberde **Kabini izle** ile kamerayı kabine bağlayabilir ve **Takibi bırak** ile önceki bakış açınıza dönebilirsiniz. **Teleferiği durdur** düğmesi yerel hareketi duraklatır. Ortak oyun için güncel kuralları yayımlayın.
