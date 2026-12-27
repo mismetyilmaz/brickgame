@@ -175,3 +175,9 @@ firebase emulators:start --only auth,database --project demo-pitpit
 Ardından `node tests/rooms.mjs` ve `python tests/coop.py` çalıştırın. Bu testler yerel demo projesini kullanır. İkinci test iki bağımsız oturumda aynı modeli tamamlar.
 
 Sohbeti sınamak için emülatörler ve yerel sunucu açıkken `python tests/chat.py` çalıştırın. İki tarayıcı oturumu ile mesaj iletimini, sayaçları ve mesajların düz metin olarak gösterilmesini kontrol eder.
+
+### 15 Temmuz Şehitler Köprüsü
+
+1.073 parçayı yedi aşamada kurun. Önce deniz ve kıyıları, ardından çelik kuleleri yapın. Düz olarak hazırladığınız kablolar ve askılar aşama sonunda kulelere gerilir. Altı şeritli yolu tamamlayınca trafik başlar. Koruları ve sahil evlerini eklerken rehberden trafiği durdurup başlatabilirsiniz. Hareket azaltma açıkken araçlar sabit kalır.
+
+Model [Boğaziçi Köprüsü](https://en.wikipedia.org/wiki/Bosphorus_Bridge) üzerindeki 1.074 metrelik ana açıklığı 60 birimlik yolda 42 birim olarak temsil eder. Kule yüksekliği, yol genişliği ve kıyılar oyun için stilize edilmiştir. Birlikte oynamak için bogazici.json koordinatlarını destekleyen database.rules.json sürümünü yayımlayın.

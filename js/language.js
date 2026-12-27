@@ -266,6 +266,16 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+15 Temmuz Şehitler Köprüsü|15 July Martyrs Bridge
+1/7 · İstanbul Boğazı|1/7 · Bosphorus
+2/7 · Ortaköy ve Beylerbeyi|2/7 · Ortaköy and Beylerbeyi
+3/7 · Çelik kuleler|3/7 · Steel towers
+4/7 · Ana kablolar ve askılar|4/7 · Main cables and hangers
+5/7 · Altı şeritli yol|5/7 · Six-lane roadway
+6/7 · Boğaz koruları|6/7 · Woodland
+7/7 · Sahil evleri|7/7 · Waterfront homes
+Trafiği durdur|Pause traffic
+Trafiği başlat|Resume traffic
 Okyanus Akvaryumu|Ocean Aquarium
 1/9 · Kum ve kayalıklar|1/9 · Sand and rocks
 2/9 · Mercan bahçesi|2/9 · Coral garden
