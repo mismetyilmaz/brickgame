@@ -1,3 +1,4 @@
+import {marble} from './marble.js'
 import {sky} from './sky.js'
 import {factory} from './factory.js'
 import {park} from './park.js'
@@ -343,8 +344,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train','park','factory','sky'].includes(model.living)){
-   mill=model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park','factory','sky','marble'].includes(model.living)){
+   mill=model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()

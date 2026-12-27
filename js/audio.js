@@ -186,3 +186,18 @@ export function railway(whistle=false){
   hiss(buses.effects,'lowpass',880,.22,.016)
  }
 }
+
+// Short, gently detuned glass and metal impacts on the existing effects bus.
+export function marbleHit(key=-1){
+ if(!ctx||ctx.state!=='running'||!prefs.effects||document.hidden)return
+ const v=.85+Math.random()*.25
+ if(key<0){
+  note(buses.effects,760*v,.023,.055,0,430*v)
+  note(buses.effects,1480*v,.009,.065)
+  return
+ }
+ const f=[523.25,659.26,783.99,880,1046.5,880,659.26][key]*(.998+.004*Math.random())
+ note(buses.effects,f,.039*v,.78)
+ note(buses.effects,f*2.76,.009*v,.24)
+ note(buses.effects,f*4.12,.003*v,.09)
+}

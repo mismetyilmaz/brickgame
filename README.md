@@ -85,6 +85,8 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
+Melodi bilye parkurunda ilk yedi aşama tamamlandıkça raylar uzar. Geçici toplama kabına ulaşan bilyeler asansörde yeniden başlar. Son parça takıldığında dönüş rayları huniyi asansöre bağlar. Rehberdeki **Bilyeleri durdur** düğmesi hareket ve temas seslerini duraklatır. Ses seviyesi efekt ayarını izler. Birlikte oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Bu modelde başlangıç düzeni 70.000, yeniden düzenleme kaydı 1.016 karakterle sınırlıdır.
+
 Gökyüzündeki şato 4.060 parçadan ve yedi kademeden oluşur. Pervaneli adadan sonra bölümleri tahtanın önünde kurun. Tamamlanan bölümler otomatik olarak yerlerine taşınır. Son aşamada zeplin uçarken iskeleyi kurabilirsiniz. Birlikte oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Şatoda başlangıç düzeni en fazla 70.000, yeniden düzenleme kaydı 1.015 karakterdir.
 
 Tıkır tıkır oyuncak fabrikası 64×64 tahtada yedi kademeden oluşur. Motor, dişli takımı, bant, robotlar ve paketleme bölümü tamamlandıkça çalışmaya başlar. Ortak oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Fabrikaya özel sınırlar başlangıç düzeni için 70.000, yeniden düzenleme kaydı için 1.006 karakterdir.

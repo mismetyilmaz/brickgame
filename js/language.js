@@ -264,6 +264,17 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Melodi bilye parkuru|Melody Marble Run
+1/8 · Spiral asansör|1/8 · Spiral lift
+2/8 · Bal rengi viyadük|2/8 · Honey viaduct
+3/8 · Çift makas|3/8 · Twin switch
+4/8 · Tahterevalli|4/8 · Seesaw
+5/8 · Çan tüneli|5/8 · Bell tunnel
+6/8 · Nota köprüsü|6/8 · Chime bridge
+7/8 · Girdap hunisi|7/8 · Whirlpool funnel
+8/8 · Dönüş hattı|8/8 · Return track
+Bilyeleri durdur|Pause marbles
+Bilyeleri çalıştır|Resume marbles
 Gökyüzündeki şato|Castle in the Sky
 1/7 · Pervaneli ada|1/7 · Propeller island
 2/7 · Ay sarayı|2/7 · Moon palace
