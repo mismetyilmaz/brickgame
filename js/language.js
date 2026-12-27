@@ -265,6 +265,17 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Dev Yaşam Ağacı|Great Tree of Life
+1/8 · Kökler ve dallar|1/8 · Roots and branches
+2/8 · Sepetli asansörler|2/8 · Basket lifts
+3/8 · Kızıl çatı|3/8 · Crimson roof
+4/8 · Zümrüt çatı|4/8 · Emerald roof
+5/8 · Asma köprüler|5/8 · Rope bridges
+6/8 · Yaprak denizi|6/8 · Sea of leaves
+7/8 · Ağacın tacı|7/8 · Tree crown
+8/8 · Çiçek bahçesi|8/8 · Flower garden
+Hareketi durdur|Pause motion
+Hareketi başlat|Resume motion
 Alpler Teleferik Kasabası|Alpine Cable Car Village
 1/8 · Karlı zirveler|1/8 · Snowy peaks
 2/8 · Vadi istasyonu|2/8 · Valley station
