@@ -6,6 +6,11 @@ export function matches(a,b){
  (p.kind==='Eğim'?a.r===b.r:p.w===p.d||a.r%2===b.r%2)
 }
 export function check(model){
+ if(model.living==='park'){
+  for(let n=1;n<=8;n++)check({...model,living:null,pieces:model.pieces.filter(p=>p.phase===n)})
+  if(model.pieces.some((p,i)=>!Number.isInteger(p.phase)||p.phase<1||p.phase>8||i&&p.phase<model.pieces[i-1].phase))throw Error('Geçersiz kademe')
+  return model.pieces
+ }
  if(model.shellCount!=null&&(!Number.isInteger(model.shellCount)||model.shellCount<1||model.shellCount>=model.pieces.length))throw Error('Geçersiz dış yapı')
  if(['windmill','wheel','clock','train'].includes(model.living)){
   const train=model.living==='train'
@@ -101,7 +106,7 @@ export function roomLayout(slots){
 export function readLayout(json){
  return JSON.parse(json).map(s=>Array.isArray(s)?{x:s[0]/100,z:s[1]/100,r:s[2]}:s)
 }
-const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus','otel','kurabiye','jeton','kosk','mercan','sans','radyo','esinti','panayir','kehribar','sonbahar']
+const defaults=['agac','mantar','ev','yelkenli','fener','kafe','kale','pagoda','lokomotif','balon','saat','dag','atlikarinca','tekir','kanal','penguen','pasta','sera','kopru','kutuphane','gozlemevi','degirmen','vapur','sakura','saray','rihtim','baykus','otel','kurabiye','jeton','kosk','mercan','sans','radyo','esinti','panayir','kehribar','sonbahar','lunapark']
 export async function library(){
  const files=new Set(defaults.map(n=>n+'.json'))
  const folder=new URL('../models/',import.meta.url)

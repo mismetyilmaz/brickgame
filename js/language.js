@@ -264,6 +264,15 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Şeker ışıkları lunaparkı|Sugar Lights Funfair
+1/8 · Hız treni|1/8 · Roller coaster
+2/8 · Atlıkarınca|2/8 · Carousel
+3/8 · Korsan gondolu|3/8 · Pirate ship
+4/8 · Fincanlar|4/8 · Teacups
+5/8 · Çarpışan arabalar|5/8 · Bumper cars
+6/8 · Seyir kulesi|6/8 · Observation tower
+7/8 · Şato kapısı|7/8 · Castle gate
+8/8 · Işıklı gezinti yolu|8/8 · Lantern walk
 Sonbahar Ekspresi|Autumn Express
 Lokomotif|Locomotive
 Yolcu vagonu|Passenger car

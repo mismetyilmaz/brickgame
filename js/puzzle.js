@@ -1,3 +1,4 @@
+import {park} from './park.js'
 import {train} from './train.js'
 import {windmill} from './windmill.js'
 import {chooseRule,control,preference,rememberRule} from './placement.js'
@@ -340,8 +341,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train'].includes(model.living)){
-   mill=model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park'].includes(model.living)){
+   mill=model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -371,7 +372,7 @@ export function puzzle(build,api){
    if(session===room&&value!==mask)rearrange(value)
   })
   el('ghostModel').checked=true
-  completed=pieces.every(found)
+  completed=build.board.length===pieces.length&&pieces.every(found)
   frame()
   api.reset()
  }
@@ -640,7 +641,7 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
-  current,tick:now=>mill?.tick(now),get carryingStructure(){return mill?.carrying},moveStructure:e=>mill?.move(e),mount:(e,drag)=>mill?.mount(e,drag),
+  current,tick:now=>mill?.tick(now),get carryingStructure(){return mill?.carrying},moveStructure:e=>mill?.move?.(e),mount:(e,drag)=>mill?.mount?.(e,drag),
   get heldFromBasket(){return heldFromBasket},returnToBasket:()=>basketAction("add"),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
