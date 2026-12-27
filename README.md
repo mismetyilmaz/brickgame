@@ -109,7 +109,7 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 
 ### Grafik ayarları
 
-Dengeli varsayılan profildir. Masaüstünde etkileşim sırasında en fazla 60, boşta ve dokunmatik cihazlarda en fazla 30 kare/saniye çizilir. Yüksek aynı sınırlarla daha yüksek çözünürlük ve masaüstünde daha ayrıntılı gölgeler sunar. Ekonomik etkileşim sırasında 30, boşta 20 kare/saniye ile sınırlıdır. Sekme gizlendiğinde ana sahne çizimi durur.
+Etkileşim sırasında Dengeli (varsayılan) her cihazda 60 FPS, Yüksek masaüstünde 120 ve dokunmatik ana işaretçili cihazlarda 60 FPS, Ekonomik ise her cihazda 30 FPS ile sınırlıdır. Boşta sınır Ekonomik için 20, diğerlerinde 30 FPS olur. Gizli sekmede ana sahne çizimi durur. Ayarlardaki isteğe bağlı FPS göstergesi son bir saniyede çizilen ana sahne karelerini sayar. Durağan sahnelerde, ekran yenileme hızı düşükken veya yük altında daha düşük değerler normaldir.
 
 ## 5. Yeni model ekleme
 

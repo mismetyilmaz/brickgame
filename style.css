@@ -457,3 +457,6 @@ dialog .placement button[aria-pressed=true],#lobby .placement button[aria-presse
 #tips.touch .mouseGuide,#tips:not(.touch) .touchGuide,.puzzle #tips .freeHelp,body:not(.puzzle) #tips .modelHelp,.assembling #tips .pieceHelp,body:not(.assembling) #tips .assemblyHelp{display:none}
 #followTrain{width:100%;background:#326953;color:white}
 .trainGame #tips .regularHelp,body:not(.trainGame) #tips .trainHelp{display:none}
+
+#fpsMeter{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));pointer-events:none;background:#fff9edec;color:#306657;border-radius:16px;padding:5px 10px;font:bold 13px system-ui;font-variant-numeric:tabular-nums;z-index:4}
+.photo #fpsMeter,body:has(#lobby.landing[open]) #fpsMeter{display:none}

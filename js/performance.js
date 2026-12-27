@@ -3,7 +3,7 @@ export function frameGate(){
  let next=0,previous=0
  return (now,mobile,active,quality,hidden)=>{
   if(hidden){next=previous=0;return false}
-  const fps=quality==='low'?(active?30:20):mobile||!active?30:60
+  const fps=quality==='low'?(active?30:20):!active?30:quality==='high'&&!mobile?120:60
   const interval=1000/fps
   if(previous!==interval)next=0
   previous=interval

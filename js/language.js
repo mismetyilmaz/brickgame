@@ -84,6 +84,7 @@ Otomatik|Auto
 Düşük|Low
 Ekonomik|Economy
 Dengeli|Balanced
+FPS göstergesi|Show FPS
 Yüksek|High
 Kamera hızı|Camera speed
 Titreşim|Vibration

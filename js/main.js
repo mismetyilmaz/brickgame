@@ -372,7 +372,18 @@ bind({
   if(p&&!moving){cancel('remove');act(p)}
  }
 })
+const meter=document.getElementById('fpsMeter')
+const rendered=[]
+let refreshAt=0
+function resetMeter(){
+ meter.hidden=!prefs.showFps
+ meter.textContent='– FPS'
+ rendered.length=0
+ refreshAt=performance.now()+1000
+}
+resetMeter()
 settings(key=>{
+ if(key==='showFps')resetMeter()
  if(key==='symbols'){
   batch(meshes)
   game.update()
@@ -420,10 +431,16 @@ for(const event of ['pointerdown','pointermove','wheel','keydown']){
  renderer.domElement.ownerDocument.addEventListener(event,interact,{passive:true,capture:true})
 }
 document.addEventListener('visibilitychange',()=>{
+ resetMeter()
  due(0,false,false,prefs.quality,true)
  dirty=true
 })
 renderer.setAnimationLoop(now=>{
+ if(prefs.showFps&&now>=refreshAt){
+  while(rendered.length&&rendered[0]<now-1000)rendered.shift()
+  meter.textContent=rendered.length+' FPS'
+  refreshAt=now+250
+ }
  if(!due(now,coarse.matches,now<activeUntil,prefs.quality,document.hidden))return
  if(game.tick(now))dirty=true
  if(!animateTable(now,dirty)&&!dirty)return
@@ -445,4 +462,5 @@ renderer.setAnimationLoop(now=>{
  }
  if(settled)batch(meshes)
  draw()
+ if(prefs.showFps)rendered.push(now)
 })
