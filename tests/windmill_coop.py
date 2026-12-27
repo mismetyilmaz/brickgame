@@ -26,7 +26,7 @@ with sync_playwright() as pw:
    p.click('#confirmRule')
    p.wait_for_selector('#millAction')
    p.click('#online')
-  else:p.click('#together')
+  else:assert p.input_value('#code')==code
   p.fill('#nick',name)
   return p
  a=player('Ada')

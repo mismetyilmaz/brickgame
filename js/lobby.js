@@ -28,7 +28,7 @@ export function lobby(api){
   safe(room.settings({...settings,file:encodeModel(settings.file,roomRule)}))
  }
  let inGame=false,showInvite=false
- const invite=url.searchParams.get('room')
+ const invite=/^\d{6}$/.test(url.searchParams.get('room'))?url.searchParams.get('room'):null
  const lastKey='pitpit:lastGame'
  function rememberMode(mode){
   try{localStorage.setItem(lastKey,mode)}catch{}
@@ -86,10 +86,7 @@ export function lobby(api){
   if(incoming||room)return
   el('code').value=row.code
   if(!el('nick').value.trim()||!/^\d{6}$/.test(row.code))return entry(true,true)
-  modal.classList.add('resuming')
-  el('roomLoading').hidden=false
-  el('cancelResume').focus()
-  enter(false,false,row.created)
+  enter(false,false,row.created,true)
  }
  function start(v){
   if(playing)return
@@ -118,7 +115,7 @@ export function lobby(api){
    showInvite=false
   }catch(e){error('Oyun açılamadı. '+e.message)}
  }
- async function enter(create,carry=false,expected){
+ async function enter(create,carry=false,expected,resume=false){
   if(incoming||room)return
   const code=create?'':el('code').value.trim()
   const name=el('nick').value.trim(),color=el('avatar').value
@@ -126,6 +123,12 @@ export function lobby(api){
   if(!create&&!/^\d{6}$/.test(code))return error('Altı rakamlı oda kodunu yazın.')
   unlock()
   incoming=true
+  if(!create||carry){
+   modal.classList.add('resuming')
+   el('roomLoading').hidden=false
+   el('roomLoading').querySelector('strong').textContent=tr(resume?'Oyununa dönülüyor…':carry?'Oda hazırlanıyor…':'Bağlanılıyor…')
+   el('cancelResume').focus()
+  }
   error('Bağlanılıyor…')
   try{
    let transfer
@@ -157,7 +160,7 @@ export function lobby(api){
   }catch(e){
    if(modal.classList.contains('resuming')){
     roomReady()
-    if(!room){
+    if(resume&&!room){
      incoming=false
      entry(false)
     }
@@ -361,6 +364,7 @@ export function lobby(api){
    next.onclick=()=>resumeSolo(file)
   }
  }catch{}
+ if(invite)entry(true,true)
  open()
  return {push:()=>remote?.push()}
 }

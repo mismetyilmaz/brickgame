@@ -28,7 +28,6 @@ with sync_playwright() as pw:
     p.wait_for_selector('#begin')
     p.set_viewport_size({'width':1280,'height':800})
     p.goto(url+'?room=123456')
-    p.click('#together')
     p.wait_for_selector('#code')
     assert p.input_value('#code')=='123456' and p.is_visible('#joinRoom')
     p.click('#hostMode')

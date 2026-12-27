@@ -23,7 +23,7 @@ with sync_playwright() as pw:
    p.mouse.click(10,300)
    assert not p.is_visible('#lobby')
    p.click('#online')
-  else:p.click('#together')
+  else:assert p.input_value('#code')==code
   p.fill('#nick',name)
   return p
  def place(p):

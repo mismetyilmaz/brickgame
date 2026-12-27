@@ -126,6 +126,15 @@ export function puzzle(build,api){
   if(add)id=game.held
   if(id==null||!active(id)||mill?.assembling||!pieces[id]||basket.includes(id)===add||guarded(id)||api.locked(id))return false
   if(add&&basket.length>=30){api.tell('Sepet dolu');return false}
+  // Return a borrowed piece before giving up its lock or starting another stack.
+  if(!add&&!group&&heldFromBasket){
+   if(basket.length>=30){
+    el('basketHelp').textContent='Sepet dolu'
+    return false
+   }
+   if(!await basketAction('add'))return false
+   return basketAction(action,id,e)
+  }
   if(!add&&!group)api.reset()
   const original=pieces
   const ids=action==='take'&&!group?basket.filter(i=>i!==id&&same(pieces[id],pieces[i])&&!api.locked(i)):[]
