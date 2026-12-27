@@ -2,16 +2,26 @@ import * as T from 'three'
 import {geometry,paint,position,unit} from './bricks.js'
 import {bounds} from './rules.js'
 import {camera,controls,scene} from './scene.js'
-let renderer,angle=.55,redraw
+let renderer,angle=.55,redraw,pending=false
+function queueMini(){
+ if(pending)return
+ pending=true
+ requestAnimationFrame(()=>{
+  pending=false
+  if(!document.hidden&&renderer.domElement.getClientRects().length)redraw()
+ })
+}
+document.addEventListener("visibilitychange",()=>{if(renderer&&!document.hidden)queueMini()})
 export function mini(pieces){
  const canvas=document.getElementById('mini')
  if(!renderer){
   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
   // Keep the small guide sharp even when it starts inside a collapsed panel.
   renderer.setDrawingBufferSize(320,260,Math.min(devicePixelRatio,3))
+  new ResizeObserver(queueMini).observe(canvas)
   canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
   canvas.onpointermove=e=>{
-   if(canvas.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;redraw()}
+   if(canvas.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;queueMini()}
   }
  }
  const world=new T.Scene(),light=new T.DirectionalLight(0xfff5df,2)
@@ -31,9 +41,12 @@ export function mini(pieces){
   cam.lookAt(center)
   renderer.render(world,cam)
  }
+ let shown
  return layer=>{
+  if(layer===shown)return
+  shown=layer
   models.forEach((m,i)=>{m.visible=pieces[i].y<=layer})
-  redraw()
+  queueMini()
  }
 }
 import {prefs} from './preferences.js'
@@ -86,8 +99,11 @@ export function drawHeld(canvas,p,r){
   held={surface,world,brick,view:new T.OrthographicCamera(-1,1,1,-1,.1,50)}
  }
  const {surface,world,brick,view}=held
- brick.geometry=geometry(p.type)
- brick.material=paint(p.color)
+ const shape=geometry(p.type),color=paint(p.color)
+ if(held.ready&&brick.geometry===shape&&brick.material===color&&brick.rotation.y===r*Math.PI/2&&1-Math.abs(view.quaternion.dot(camera.quaternion))<1e-7)return
+ held.ready=true
+ brick.geometry=shape
+ brick.material=color
  brick.rotation.y=r*Math.PI/2
  const box=new T.Box3().setFromObject(brick)
  const center=box.getCenter(new T.Vector3())
@@ -113,5 +129,5 @@ export function portrait(root,canvas){
  renderer.render(world,cam)
  canvas.getContext('2d').drawImage(renderer.domElement,0,0,canvas.width,canvas.height)
  world.remove(root)
- redraw()
+ queueMini()
 }

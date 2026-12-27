@@ -107,6 +107,10 @@ Kilitler Firebase transaction ile alınır. Hamleler sürüm ve değişen parça
 4. Actions bölümünde Pages dağıtımının tamamlanmasını bekleyin. https://KULLANICI.github.io/DEPO/ adresini açın. Güncellemelerde aynı dala gönderilen dosyalar otomatik yayımlanır.
 5. Bir cihazda oda açın. Başka bir cihazda davet bağlantısını açıp katılın. Her iki tarafta Hazırım seçin. Bir parçayı takınca diğer tarafta da göründüğünü kontrol edin.
 
+### Grafik ayarları
+
+Dengeli varsayılan profildir. Masaüstünde etkileşim sırasında en fazla 60, boşta ve dokunmatik cihazlarda en fazla 30 kare/saniye çizilir. Yüksek aynı sınırlarla daha yüksek çözünürlük ve masaüstünde daha ayrıntılı gölgeler sunar. Ekonomik etkileşim sırasında 30, boşta 20 kare/saniye ile sınırlıdır. Sekme gizlendiğinde ana sahne çizimi durur.
+
 ## 5. Yeni model ekleme
 
 Yeni modellerde geniş yüzeyleri ve taşıyıcıları mümkün olduğunca 2×6, 2×4, 2×3 ve uzun tuğlalarla kurun. Katmanların ek yerlerini kaydırın. 1×1 parçaları küçük ayrıntılar, kıvrımlar ve büyük parçanın sığmadığı yerler için ayırın. Parça sayısını artırmak için blokları bölmeyin.

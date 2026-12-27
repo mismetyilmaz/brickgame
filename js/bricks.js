@@ -8,6 +8,10 @@ export function paint(color){
  if(!paints.has(color))paints.set(color,new T.MeshStandardMaterial({color,roughness:.34}))
  return paints.get(color)
 }
+// Stud bases sit inside the supporting plastic. Only the wall, bevel and cap show.
+export function stud(radius,height){
+ return new T.LatheGeometry([[radius,0],[radius,height-.02],[radius-.012,height],[0,height]].map(p=>new T.Vector2(...p)),16).toNonIndexed()
+}
 export function cylinder(radius,height){
  const points=[[0,0],[radius,0],[radius,height-.025],[radius-.008,height-.008],[radius-.025,height],[0,height]]
  return new T.LatheGeometry(points.map(v=>new T.Vector2(...v)),20).toNonIndexed()
@@ -22,8 +26,8 @@ function profile(type){
  return entry&&styles[type]===entry[0]?entry:null
 }
 export const partName=type=>profile(type)?.[1]||parts[type].kind
-export function geometry(type){
- const variant=profile(type)?.[0],key=(size===64?'rail-':'')+(variant||type)
+export function geometry(type,covered=false){
+ const variant=profile(type)?.[0],key=(size===64?'rail-':'')+(variant||type)+(covered?"-covered":"")
  if(cache.has(key))return cache.get(key)
  const {kind,w,d,h}=parts[type],height=h*unit-.023
  let body=new RoundedBoxGeometry(w-.04,height,d-.04,size===64?1:2,.065).translate(0,height/2,0)
@@ -62,9 +66,9 @@ export function geometry(type){
   shapes[0]=new RoundedBoxGeometry(1.96,.16,.96,1,.045).translate(0,.08,0)
   for(let i=-3;i<=3;i++)shapes.push(new RoundedBoxGeometry(.16,.15,.88,1,.04).translate(i*.28,.22,0))
  }
- if(kind!=='Karo')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
+ if(!covered&&kind!=='Karo')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
-  shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):cylinder(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
+  shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):stud(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }
  const g=mergeGeometries(shapes)
  cache.set(key,g)

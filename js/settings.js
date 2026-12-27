@@ -61,7 +61,7 @@ export function settings(refresh){
    if(k==='lang')translate()
    document.body.classList.toggle('reduced',prefs.reduced)
    if(mixer.contains(input))mix()
-   else refresh()
+   else refresh(k)
   }
   if(k==='effects')input.onchange=()=>sound('lift',{type:3})
  }

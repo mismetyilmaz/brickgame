@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  p.click('#confirmRule')
  p.wait_for_selector('.puzzle')
  def check(w,h):
-  dims=p.evaluate("Array.from(document.querySelectorAll('canvas'),c=>[c.width,c.height])")
+  dims=p.evaluate("Array.from(document.querySelectorAll('body > canvas, #mini'),c=>[c.width,c.height])")
   print(dims)
   assert dims==[[w,h],[960,780]]
  check(975,2110)

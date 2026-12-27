@@ -1,3 +1,4 @@
+import {frameGate} from './performance.js'
 import {drawHeld} from './guide.js'
 import {thumbnail} from './catalog.js'
 import {settings} from './settings.js'
@@ -51,7 +52,7 @@ function showSelection(){
  if(!active){lastIcon='';return}
  const p=moving||choice,r=moving?moveAngle:p.r
  const key=[compact,p.type,p.color,r,prefs.symbols].join('/')
- if(compact&&(lastIcon!==key||1-Math.abs(lastView.dot(camera.quaternion))>1e-9)){
+ if(compact&&(lastIcon!==key||1-Math.abs(lastView.dot(camera.quaternion))>1e-7)){
   drawHeld(heldCard.querySelector('canvas'),p,r)
   lastView.copy(camera.quaternion)
  }
@@ -319,7 +320,7 @@ const studio=workshop(build,()=>{
  preview()
 })
 const game=puzzle(build,{
- choice,landed,lift,floatPicked,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true;renderer.shadowMap.needsUpdate=true},tell:report,reset:()=>{
+ choice,landed,lift,floatPicked,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
  }
@@ -371,9 +372,11 @@ bind({
   if(p&&!moving){cancel('remove');act(p)}
  }
 })
-settings(()=>{
- batch(meshes)
- game.update()
+settings(key=>{
+ if(key==='symbols'){
+  batch(meshes)
+  game.update()
+ }
  dirty=true
 })
 studio.resume()
@@ -409,7 +412,19 @@ online=lobby({
  }
 })
 
+const due=frameGate()
+const coarse=matchMedia('(pointer:coarse)')
+let activeUntil=0
+function interact(){activeUntil=performance.now()+320}
+for(const event of ['pointerdown','pointermove','wheel','keydown']){
+ renderer.domElement.ownerDocument.addEventListener(event,interact,{passive:true,capture:true})
+}
+document.addEventListener('visibilitychange',()=>{
+ due(0,false,false,prefs.quality,true)
+ dirty=true
+})
 renderer.setAnimationLoop(now=>{
+ if(!due(now,coarse.matches,now<activeUntil,prefs.quality,document.hidden))return
  if(game.tick(now))dirty=true
  if(!animateTable(now,dirty)&&!dirty)return
  showSelection()

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {scene,camera,controls,renderer} from './scene.js'
 import {geometry,position,unit} from './bricks.js'
 import {prefs} from './preferences.js'
+import {coveredTops} from './coverage.js'
 import {size} from './rules.js'
 import {sound} from './audio.js'
 import {portrait} from './guide.js'
@@ -9,9 +10,14 @@ const el=id=>document.getElementById(id)
 export function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
  const root=new T.Group(),dummy=new T.Object3D()
 
- for(const type of new Set(pieces.map(p=>p.type))){
-  const rows=pieces.filter(p=>p.type===type)
-  const mesh=new T.InstancedMesh(geometry(type),mat,rows.length)
+ const covered=coveredTops(pieces),groups=new Map()
+ for(const piece of pieces){
+  const shape=geometry(piece.type,covered(piece))
+  if(!groups.has(shape))groups.set(shape,[])
+  groups.get(shape).push(piece)
+ }
+ for(const [shape,rows] of groups){
+  const mesh=new T.InstancedMesh(shape,mat,rows.length)
   rows.forEach((p,i)=>{
    position(dummy,p)
    dummy.updateMatrix()
@@ -165,7 +171,6 @@ export function windmill(pieces,install,refresh,kind='windmill'){
   action.textContent=selected?'Hedefe sürükle · İptal':installed?(clock?'Sepetten kadranı al':wheel?'Sepetten çarkı al':'Sepetten pervaneyi al'):'Sepetten gövdeyi al'
   pause.hidden=phase!==4
   pause.textContent=clock?(paused?'Saati çalıştır':'Saati durdur'):wheel?(paused?'Çarkı çalıştır':'Çarkı durdur'):paused?'Pervaneyi çalıştır':'Pervaneyi durdur'
-  renderer.shadowMap.needsUpdate=true
   refresh()
  }
  buttons.forEach((b,i)=>{
@@ -225,6 +230,7 @@ export function windmill(pieces,install,refresh,kind='windmill'){
     settling={node:nodes[installed],axis:installed?'z':'y',start:performance.now()}
    }
    clearPreview()
+   renderer.shadowMap.needsUpdate=true
    phase=next;installed=count;selected=false
    el('basketDialog').close()
    redraw()

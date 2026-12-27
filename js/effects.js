@@ -2,7 +2,8 @@ import * as T from 'three'
 import {scene,renderer} from './scene.js'
 import {prefs} from './preferences.js'
 import {parts} from './rules.js'
-import {unit} from './bricks.js'
+import {coveredTops} from './coverage.js'
+import {geometry,unit} from './bricks.js'
 import {mark} from './colors.js'
 export {mark}
 const textures=new Map()
@@ -69,9 +70,27 @@ export function twinkle(){
 
 // Keep separate hit targets but batch settled bricks by shared geometry.
 const pools=new Map(),plastic=new T.MeshStandardMaterial({roughness:.34})
+const stateOf=m=>(m.visible?1:0)+(m.userData.start===undefined?0:2)
+let lastSymbols
+const lastBatch=new Map()
 export function batch(meshes){
+ // Selecting a tool or changing a hint doesn't change the placed geometry.
+ let changed=lastSymbols!==prefs.symbols||meshes.size!==lastBatch.size
+ if(!changed)for(const m of meshes.values()){
+  if(lastBatch.get(m)!==stateOf(m)){
+   changed=true
+   break
+  }
+ }
+ if(!changed)return
+ lastSymbols=prefs.symbols
+ lastBatch.clear()
+ for(const m of meshes.values())lastBatch.set(m,stateOf(m))
  for(const pool of pools.values()){pool.count=0;pool.visible=false}
  const groups=new Map()
+ const covered=meshes.size>=32&&!prefs.symbols
+  ?coveredTops(Array.from(meshes).filter(([,m])=>m.visible&&m.userData.start===undefined).map(([p])=>p))
+  :null
  for(const [p,m] of meshes){
   label(m,p)
   if(meshes.size<32||prefs.symbols||m.userData.start!==undefined){
@@ -81,14 +100,16 @@ export function batch(meshes){
   m.removeFromParent()
   m.updateMatrixWorld()
   if(!m.visible)continue
-  if(!groups.has(p.type))groups.set(p.type,[])
-  groups.get(p.type).push(m)
+  const key=p.type+(covered(p)?64:0)
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(m)
  }
  for(const [type,list] of groups){
+  const shape=type>=64?geometry(type-64,true):list[0].geometry
   let pool=pools.get(type)
-  if(!pool||pool.geometry!==list[0].geometry||pool.instanceMatrix.count<list.length){
+  if(!pool||pool.geometry!==shape||pool.instanceMatrix.count<list.length){
    if(pool){pool.removeFromParent();pool.dispose()}
-   pool=new T.InstancedMesh(list[0].geometry,plastic,2**Math.ceil(Math.log2(list.length)))
+   pool=new T.InstancedMesh(shape,plastic,2**Math.ceil(Math.log2(list.length)))
    pool.castShadow=pool.receiveShadow=true
    pools.set(type,pool)
    scene.add(pool)

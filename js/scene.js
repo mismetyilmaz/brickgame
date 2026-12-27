@@ -5,13 +5,13 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {size} from './rules.js'
-import {paint,cylinder} from './bricks.js'
+import {paint,cylinder,stud} from './bricks.js'
 export const renderer=new T.WebGLRenderer({antialias:true,canvas:document.querySelector('canvas')})
 const mobile=matchMedia('(pointer:coarse)').matches
 // Budget the full frame separately from shadow quality on high-density phones.
 function resolution(w,h){
  if(prefs.quality==='low')return Math.min(devicePixelRatio,1.1)
- if(!mobile)return Math.min(devicePixelRatio,1.8)
+ if(!mobile)return Math.min(devicePixelRatio,prefs.quality==='high'?1.8:1.5)
  const high=prefs.quality==='high'
  const budget=high?4200000:2100000
  return Math.min(devicePixelRatio,high?3:2.5,Math.max(1,Math.sqrt(budget/(w*h))))
@@ -100,7 +100,7 @@ function layout(){
 }
 const sage=paint('#a0c8ad')
 export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
-const smallStud=cylinder(.285,.15),wideStud=new T.CylinderGeometry(.275,.285,.15,12).translate(0,.075,0)
+const smallStud=stud(.285,.15),wideStud=new T.CylinderGeometry(.275,.285,.15,12).translate(0,.075,0)
 const studs=new T.InstancedMesh(smallStud,sage,64*64)
 studs.castShadow=studs.receiveShadow=true
 scene.add(studs)
@@ -155,6 +155,7 @@ export function fitBoard(){
  base.geometry=new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21)
  baseShadow.scale.setScalar(size/14)
  studs.geometry=size===64?wideStud:smallStud
+ renderer.shadowMap.needsUpdate=true
  studs.count=size*size
  const mid=(size-1)/2
  for(let i=0;i<studs.count;i++){
@@ -190,13 +191,16 @@ export function atmosphere(index){
  sun.intensity=power
 }
 
+let lastQuality
 export function graphics(){
  const low=prefs.quality==='low'||prefs.quality==='auto'&&mobile
  controls.rotateSpeed=prefs.speed
  controls.zoomSpeed=.75*prefs.speed
  controls.panSpeed=prefs.speed
+ if(lastQuality===prefs.quality)return
+ lastQuality=prefs.quality
  if(renderer.getPixelRatio()!==resolution(innerWidth,innerHeight))resize()
- const pixels=low?768:2048
+ const pixels=low?768:prefs.quality==='high'?2048:1536
  if(sun.shadow.mapSize.x!==pixels){
   sun.shadow.map?.dispose()
   sun.shadow.map=null

@@ -7,7 +7,7 @@ import {label,mark} from './effects.js'
 import {colorName} from './colors.js'
 import {prefs} from './preferences.js'
 import * as T from 'three'
-import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
+import {renderer,friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
 import {size,setSize,parts,valid,bounds} from './rules.js'
 import {geometry,paint,position,modelParts,partName} from './bricks.js'
 import {check,matches,same,scatter,arrangement,library,savedPieces} from './models.js'
@@ -331,6 +331,7 @@ export function puzzle(build,api){
   el('catalog').hidden=true
   el('tips').hidden=true
   layoutGuide()
+  renderer.shadowMap.needsUpdate=true
   modelTable(true,slots)
   fitBoard()
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
@@ -452,7 +453,9 @@ export function puzzle(build,api){
    const p=pieces[id],g=targets[id]
    label(m,p)
    label(g,p)
+   const wasVisible=m.visible
    m.visible=active(id)&&!mill?.assembling&&!inside&&!used.has(id)&&id!==game.held&&(guarded(id)||!api.locked(id))
+   if(wasVisible!==m.visible)renderer.shadowMap.needsUpdate=true
    m.material=m===source&&!guarded(id)?lit:paint(p.color)
    g.visible=active(id)&&!mill?.assembling&&(!unlocked||inside)&&missing.has(p)&&(unlocked||id<shell.length)&&(p===goal||el('ghostModel').checked&&(layer<0||p.y===y))
    g.material=p===goal?highlight:ghostPaint(p.color)
@@ -561,6 +564,7 @@ export function puzzle(build,api){
    const p=parts[pieces[borrowed].type]
    friends.borrow(loose[borrowed],p.w,p.d)
   }
+  renderer.shadowMap.needsUpdate=true
   modelTable(true,slots)
   api.refresh()
  }

@@ -82,6 +82,8 @@ Yağmur|Rain
 Görüntü kalitesi|Graphics
 Otomatik|Auto
 Düşük|Low
+Ekonomik|Economy
+Dengeli|Balanced
 Yüksek|High
 Kamera hızı|Camera speed
 Titreşim|Vibration
