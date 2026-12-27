@@ -181,3 +181,7 @@ Sohbeti sınamak için emülatörler ve yerel sunucu açıkken `python tests/cha
 1.073 parçayı yedi aşamada kurun. Önce deniz ve kıyıları, ardından çelik kuleleri yapın. Düz olarak hazırladığınız kablolar ve askılar aşama sonunda kulelere gerilir. Altı şeritli yolu tamamlayınca trafik başlar. Koruları ve sahil evlerini eklerken rehberden trafiği durdurup başlatabilirsiniz. Hareket azaltma açıkken araçlar sabit kalır.
 
 Model [Boğaziçi Köprüsü](https://en.wikipedia.org/wiki/Bosphorus_Bridge) üzerindeki 1.074 metrelik ana açıklığı 60 birimlik yolda 42 birim olarak temsil eder. Kule yüksekliği, yol genişliği ve kıyılar oyun için stilize edilmiştir. Birlikte oynamak için bogazici.json koordinatlarını destekleyen database.rules.json sürümünü yayımlayın.
+
+### Güneş Kanatları
+
+4.232 parçalık çift kanatlı uçağı ve havalimanını yedi aşamada kurun. İlk üç aşamada gövde ve kokpit, kanatlar ve kuyruk, ardından pervane ve tekerlekler tamamlanır. Takımlar otomatik birleşir. Kalkıştan sonra pist, terminal, hangarlar ve kontrol kulesini inşa edin. Rehberden uçuşu durdurabilir veya uçağı takip edebilirsiniz. Kedi uçağı izler, sevilince uyur. Kule bittiğinde uçak piste iner. Hareket azaltma açıkken uçuş ve iniş sabit pozlarla temsil edilir. Birlikte oynarken ucak.json için güncel database.rules.json kurallarını yayımlayın.

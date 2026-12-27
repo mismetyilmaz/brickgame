@@ -137,7 +137,7 @@ function kitten(root){
  for(const x of [.3,.81,1.28])oval(tip,stripe,x,.019,.046,.176,.318,.32)
  oval(tip,cream,1.65,.09,-.05,.414,.3,.31)
  combine(tip);combine(root)
- return (t,nuzzle,awake,reach,blink)=>{
+ return (t,nuzzle,awake,reach,blink,gaze=0,yaw=0,pitch=0)=>{
   eyes.visible=awake>.24&&blink<.92
   eyes.scale.y=Math.max(.04,awake*(1-blink))
   lids.visible=!eyes.visible
@@ -145,8 +145,8 @@ function kitten(root){
   arm.scale.x=.48+.56*reach
   arm.position.set(1.28+.49*reach,.39+paw.position.y*.55,1.17+.14*reach)
 
-  head.rotation.x=-.49+.39*awake
-  head.rotation.y=-.22+.96*awake+.11*reach
+  head.rotation.x=T.MathUtils.lerp(-.49+.39*awake,pitch,gaze)
+  head.rotation.y=T.MathUtils.lerp(-.22+.96*awake+.11*reach,yaw,gaze)
   const breath=Math.sin(t*1.86+.22*Math.sin(t*.69))
   chest.scale.y=1+.043*breath
   chest.scale.z=1+.018*breath
@@ -274,9 +274,18 @@ export function companions(scene,camera){
   play=handler
   settling=false;weight=1;time=-nap()
  }
+ let plane=null,watching=false,gaze=0,yaw=0,pitch=0
+ const aim=new T.Vector3()
+ function watchPlane(target){
+  if(target===plane)return
+  plane=target
+  watching=!!target
+  if(!target)time=-nap()
+ }
  function pet(ray){
   if(!ray.intersectObject(cat,true).some(hit=>hit.object.material===matte))return false
   const now=performance.now()
+  watching=false
   if(held)play.pet()
   else if(time>=0)settling=true
   else if(time>-5)time=-nap()
@@ -324,10 +333,19 @@ export function companions(scene,camera){
    if(!off&&held&&before<at&&time>=at)sound('touch',{type:1})
   }
   pose(off?0:push*fade)
-  breathe(t,nuzzle,off&&held?1:awake,off?0:reach*fade,off?0:blink)
+  const look=plane&&watching&&!held&&!off
+  gaze=off?0:T.MathUtils.damp(gaze,look?1:0,4,dt)
+  if(look){
+   cat.worldToLocal(aim.copy(plane.position))
+   aim.x-=.96;aim.y-=1.69;aim.z-=.43
+   const a=Math.atan2(aim.x,aim.z)
+   yaw=T.MathUtils.damp(yaw,T.MathUtils.clamp(a<-.8?a+2*Math.PI:a,-.8,2.33),5,dt)
+   pitch=T.MathUtils.damp(pitch,-Math.atan2(aim.y,Math.hypot(aim.x,aim.z)),5,dt)
+  }
+  breathe(t,nuzzle,Math.max(gaze,off&&held?1:awake),off?0:reach*fade,off?0:blink,gaze,yaw,pitch)
   steam(t)
   return true
  }
  animate(0,true)
- return {place,animate,pet,connect,borrow}
+ return {place,animate,pet,connect,borrow,watchPlane}
 }

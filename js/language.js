@@ -266,6 +266,17 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Güneş Kanatları|Sunshine Wings
+1/7 · Gövde ve kokpit|1/7 · Fuselage and cockpit
+2/7 · Çift kanat ve kuyruk|2/7 · Wings and tail
+3/7 · Pervane ve tekerlekler|3/7 · Propeller and wheels
+4/7 · İniş pisti|4/7 · Runway
+5/7 · Yolcu terminali|5/7 · Passenger terminal
+6/7 · Hangarlar|6/7 · Hangars
+7/7 · Kontrol kulesi|7/7 · Control tower
+Uçağı izle|Follow plane
+Uçuşu durdur|Pause flight
+Uçuşu sürdür|Resume flight
 15 Temmuz Şehitler Köprüsü|15 July Martyrs Bridge
 1/7 · İstanbul Boğazı|1/7 · Bosphorus
 2/7 · Ortaköy ve Beylerbeyi|2/7 · Ortaköy and Beylerbeyi

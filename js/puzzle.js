@@ -1,3 +1,4 @@
+import {flight} from './flight.js'
 import {bridge} from './bridge.js'
 import {ocean} from './ocean.js'
 import {tree} from './tree.js'
@@ -194,7 +195,7 @@ export function puzzle(build,api){
   friends.connect({
    pet:visit.pet,
    wake(point,scale){
-    if(api.busy()||completed||borrowed!=null)return
+    if(model?.living==='flight'||api.busy()||completed||borrowed!=null)return
     const available=loose.filter(m=>m.visible&&!api.locked(m.userData.slot)&&m.userData.slot!==game.held)
     if(!available.length)return
     const distance=m=>m.position.distanceToSquared(point)
@@ -364,8 +365,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge'].includes(model.living)){
-   mill=model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge','flight'].includes(model.living)){
+   mill=model.living==='flight'?flight(pieces,api.refresh):model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
