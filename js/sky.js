@@ -38,9 +38,10 @@ export function sky(pieces){
   return m
  }
  function blocks(parent,rows,x=0,z=0){
-  const windows=rows.filter(p=>p.color==='#78bce7'&&p.phase!==4)
+  const isWindow=p=>p.color==='#78bce7'&&p.phase>=2&&p.phase<=4&&p.y>0
+  const windows=rows.filter(isWindow)
   if(windows.length)add(parent,structure(windows,glass),x,0,z)
-  const m=structure(rows.filter(p=>!windows.includes(p)))
+  const m=structure(rows.filter(p=>!isWindow(p)))
   own(m.userData.material)
   add(parent,m,x,0,z)
  }
