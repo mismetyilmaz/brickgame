@@ -85,6 +85,8 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
+Alpler Teleferik Kasabası 5.438 parçadan ve sekiz kademeden oluşur. Beşinci kademede her kabin tamamlandığında hatta çıkar. Rehberde **Kabini izle** ile kamerayı kabine bağlayabilir ve **Takibi bırak** ile önceki bakış açınıza dönebilirsiniz. **Teleferiği durdur** düğmesi yerel hareketi duraklatır. Ortak oyun için güncel kuralları yayımlayın.
+
 Melodi bilye parkurunda ilk yedi aşama tamamlandıkça raylar uzar. Geçici toplama kabına ulaşan bilyeler asansörde yeniden başlar. Son parça takıldığında dönüş rayları huniyi asansöre bağlar. Rehberdeki **Bilyeleri durdur** düğmesi hareket ve temas seslerini duraklatır. Ses seviyesi efekt ayarını izler. Birlikte oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Bu modelde başlangıç düzeni 70.000, yeniden düzenleme kaydı 1.016 karakterle sınırlıdır.
 
 Gökyüzündeki şato 4.060 parçadan ve yedi kademeden oluşur. Pervaneli adadan sonra bölümleri tahtanın önünde kurun. Tamamlanan bölümler otomatik olarak yerlerine taşınır. Son aşamada zeplin uçarken iskeleyi kurabilirsiniz. Birlikte oyun için güncel `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. Şatoda başlangıç düzeni en fazla 70.000, yeniden düzenleme kaydı 1.015 karakterdir.

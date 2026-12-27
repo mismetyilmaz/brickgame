@@ -1,3 +1,4 @@
+import {alps} from './alps.js'
 import {marble} from './marble.js'
 import {sky} from './sky.js'
 import {factory} from './factory.js'
@@ -350,8 +351,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train','park','factory','sky','marble'].includes(model.living)){
-   mill=model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps'].includes(model.living)){
+   mill=model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -655,7 +656,7 @@ export function puzzle(build,api){
   get heldFromBasket(){return heldFromBasket},returnToBasket:()=>basketAction("add"),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},
   chooseModel:onPicked=>menu(null,onPicked),
-  visible:p=>!inside||p.y===0||!exterior(p),
+  visible:p=>!mill?.moving?.(p)&&(!inside||p.y===0||!exterior(p)),
   canEdit:p=>!unlocked||inside&&!exterior(p),
   canPlace:p=>!model||active(p.id)&&!mill?.assembling&&(mill?.clear?mill.clear(p):!mill||mill.phase!==4||clearBase(p))&&((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
   canTravel(next){

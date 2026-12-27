@@ -265,6 +265,18 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Alpler Teleferik Kasabası|Alpine Cable Car Village
+1/8 · Karlı zirveler|1/8 · Snowy peaks
+2/8 · Vadi istasyonu|2/8 · Valley station
+3/8 · Zirve istasyonu|3/8 · Summit station
+4/8 · Direkler ve makaralar|4/8 · Towers and pulleys
+5/8 · Teleferik kabinleri|5/8 · Cable cars
+6/8 · Dağ evleri|6/8 · Chalets
+7/8 · Kayak merkezi ve kafe|7/8 · Ski lodge and café
+8/8 · Çam ormanı ve buz göleti|8/8 · Pines and frozen pond
+Teleferiği durdur|Pause cable cars
+Teleferiği çalıştır|Resume cable cars
+Kabini izle|Follow cabin
 Melodi bilye parkuru|Melody Marble Run
 1/8 · Spiral asansör|1/8 · Spiral lift
 2/8 · Bal rengi viyadük|2/8 · Honey viaduct
