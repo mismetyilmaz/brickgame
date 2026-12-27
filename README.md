@@ -126,7 +126,7 @@ Yeni modellerde geniş yüzeyleri ve taşıyıcıları mümkün olduğunca 2×6,
 ```
 
 - x ve z parçanın döndürüldükten sonraki en küçük ızgara koordinatlarıdır. İlk hücre 0, son hücre 13'tür. y yüksekliği ince plaka birimidir. Tuğla üç, plaka ve karo bir birimdir. r değeri 0, 1, 2 veya 3 çeyrek turdur.
-- color altı haneli onaltılık renktir. Renk adları ve semboller için js/ui.js içindeki palette renklerini kullanın.
+- color altı haneli onaltılık renktir. Renk adları ve semboller için js/colors.js içindeki palette veya modelColors renklerini kullanın. Yeni tonlara modelColors içinde ad ve sembol, js/language.js içinde İngilizce karşılık ekleyin. node tests/colors.mjs ile kontrol edin.
 - Tuğla 0–8, plaka 9–17, karo 18–26 aralığındadır. Her gruptaki sıra 1×1, 1×2, 1×3, 1×4, 1×6, 2×2, 2×3, 2×4 ve 2×6 şeklindedir. Eğimler 27–34 arasında aynı sırayı 1×1 olmadan kullanır. Yuvarlak 1×1 ve 2×2 parçalar 35 ve 36'dır.
 - Modelin köküne eklenen isteğe bağlı `"styles": {"1":"wheels","18":"flower","19":"grille","35":"column","36":"drum"}` alanı sırasıyla tekerlek çifti, çiçek, ızgara, sütun ve kazan geometrilerini seçer. Yalnızca kullanacağınız eşlemeleri ekleyin. Bir eşleme modelde o türdeki bütün parçalar için geçerlidir. Ölçüler, bağlantılar ve dönüş simetrileri korunur. Serbest mod ve diğer modeller etkilenmez.
 - İki aşamalı modellerde `shellCount` dış yapının parça sayısıdır. Önce dış yapıyı, ardından iç mekânı ayrı ayrı aşağıdan yukarıya sıralayın. İç mekân yalnızca zemin katına dayanarak kurulabilmelidir.

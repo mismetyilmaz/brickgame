@@ -1,7 +1,7 @@
 import {parts} from './rules.js'
 import {home} from './scene.js'
 export const choice={type:6,r:0,color:'#ef775d'}
-export const palette={'Mercan':choice.color,'Bal':'#ffbd42','Vanilya':'#fff3d7','Fıstık':'#9dcc65','Çam':'#35836a','Deniz':'#47bcb8','Gökyüzü':'#78bce7','Yaban mersini':'#5265a3','Leylak':'#b298de','Gül':'#f598ae','Kakao':'#935844','Kömür':'#43424a'}
+import {palette,colorName} from './colors.js'
 const el=id=>document.getElementById(id)
 export function setup(refresh,rotate){
  const kind=el('kind'),dims=el('dims')
@@ -56,7 +56,7 @@ export function report(message){
  const notice=document.body.classList.contains('modelTools')&&!message?.endsWith(' alındı')&&!['Sepetten parça al','İç mekân için sepete topla','Masadan parça al','Yerleştirmeye hazır','Yeni konumu seç','Konum seç','Parça takıldı'].includes(message)
  info.classList.toggle('notice',notice)
  if(notice)noticeTimer=setTimeout(()=>info.classList.remove('notice'),1800)
- const name=Object.keys(palette).find(key=>palette[key]===choice.color)
+ const name=colorName(choice.color)
  for(const b of el('colors').children)b.setAttribute('aria-pressed',b.dataset.color===choice.color)
  el('info').style.setProperty('--color',choice.color)
  document.querySelector('#info span').textContent=document.body.classList.contains("puzzle")?message:name+" · "+message

@@ -3,14 +3,9 @@ import {scene,renderer} from './scene.js'
 import {prefs} from './preferences.js'
 import {parts} from './rules.js'
 import {unit} from './bricks.js'
-import {palette} from './ui.js'
-
-const marks='●▲★◆✚■☀♥☾♣✿✦',textures=new Map()
-export const modelColors={
- '#ef9849':['Mandalina','✸'], '#ffd9a0':['Kum','◇'], '#304163':['Lacivert','♠'],
- '#b5653e':['Tarçın','♦'], '#b8ebe1':['Nane','△'], '#247e99':['Petrol mavisi','⬟']
-}
-export const mark=color=>modelColors[color]?.[1]||marks[Object.values(palette).indexOf(color)]||'○'
+import {mark} from './colors.js'
+export {mark}
+const textures=new Map()
 function material(symbol){
  if(!textures.has(symbol)){
   const c=document.createElement('canvas')

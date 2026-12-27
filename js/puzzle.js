@@ -3,8 +3,8 @@ import {windmill} from './windmill.js'
 import {chooseRule,control,preference,rememberRule} from './placement.js'
 import {basketUI} from './basket.js'
 import {catPlay} from './cat-play.js'
-import {label,mark,modelColors} from './effects.js'
-import {palette} from './ui.js'
+import {label,mark} from './effects.js'
+import {colorName} from './colors.js'
 import {prefs} from './preferences.js'
 import * as T from 'three'
 import {friends,scene,camera,controls,home,fitBoard,modelTable} from './scene.js'
@@ -471,7 +471,7 @@ export function puzzle(build,api){
  }
  function describe(p){
   const {w,d}=parts[p.type],kind=partName(p.type)
-  const name=p.color==="#ed5643"?"Kırmızı":Object.keys(palette).find(k=>palette[k]===p.color)||modelColors[p.color]?.[0]||p.color
+  const name=colorName(p.color)
   return (prefs.symbols?mark(p.color)+' ':'')+name+' · '+kind+' '+d+' × '+w
  }
  function pick(m,fromBasket=false,rotation){

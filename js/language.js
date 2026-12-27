@@ -210,6 +210,34 @@ Plaka|Plate
 Karo|Tile
 Eğim|Slope
 Yuvarlak|Round
+Fiyort|Fjord
+Yeşim|Jade
+Zümrüt|Emerald
+Gece mavisi|Midnight blue
+Çivit|Indigo
+Safir|Sapphire
+Yonca|Clover
+Arduvaz|Slate
+Zeytin|Olive
+Yosun|Moss
+Turkuaz|Turquoise
+Buz mavisi|Ice blue
+Göl mavisi|Lake blue
+Kestane|Chestnut
+Ceviz|Walnut
+Filiz|Sprout
+Gümüş|Silver
+Kiremit|Brick red
+Gelincik|Poppy
+Şeftali|Peach
+Balkabağı|Pumpkin
+Bisküvi|Biscuit
+Kiraz çiçeği|Cherry blossom
+Somon|Salmon
+Sakız pembesi|Bubblegum pink
+Kehribar|Amber
+Altın|Gold
+Krem|Cream
 Mercan|Coral
 Kırmızı|Red
 Bal|Honey
