@@ -1,3 +1,4 @@
+import {train} from './train.js'
 import {windmill} from './windmill.js'
 import {chooseRule,control,preference,rememberRule} from './placement.js'
 import {basketUI} from './basket.js'
@@ -247,7 +248,7 @@ export function puzzle(build,api){
   mill?.dispose()
   mill=null
   build.scope=null
-  document.body.classList.remove('assembling')
+  document.body.classList.remove('assembling','trainGame')
   el('playRule').hidden=el('rememberPlay').hidden=true
   el('ruleError').textContent=''
   setView(false)
@@ -302,6 +303,7 @@ export function puzzle(build,api){
   }catch(e){setSize(old);throw e}
   clear()
   modelParts(data.styles)
+  document.body.classList.toggle('trainGame',data.living==='train')
   model=data
   pieces=data.pieces
   session=room
@@ -334,8 +336,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock'].includes(model.living)){
-   mill=windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train'].includes(model.living)){
+   mill=model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -393,7 +395,7 @@ export function puzzle(build,api){
     build.past=[];build.future=[]
     document.body.classList.toggle('assembling',mill.assembling)
     el('phase').hidden=false
-    el('phase').textContent=['','1/4 · Gövde',model.living==='clock'?'2/4 · Kadran':model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='clock'?'4/4 · Meydan':model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
+    el('phase').textContent=mill.label||['','1/4 · Gövde',model.living==='clock'?'2/4 · Kadran':model.living==='wheel'?'2/4 · Çark':'2/4 · Pervane','3/4 · Birleştirme',model.living==='clock'?'4/4 · Meydan':model.living==='wheel'?'4/4 · Park':'4/4 · Bahçe'][mill.phase]
     el('tidy').hidden=mill.assembling
     el('all').hidden=mill.assembling
     el('basketDialog').close()
@@ -624,7 +626,7 @@ export function puzzle(build,api){
   chooseModel:onPicked=>menu(null,onPicked),
   visible:p=>!inside||p.y===0||!exterior(p),
   canEdit:p=>!unlocked||inside&&!exterior(p),
-  canPlace:p=>!model||active(p.id)&&!mill?.assembling&&(!mill||mill.phase!==4||clearBase(p))&&((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
+  canPlace:p=>!model||active(p.id)&&!mill?.assembling&&(mill?.clear?mill.clear(p):!mill||mill.phase!==4||clearBase(p))&&((!unlocked||inside)&&(rule==='classic'||stage.some(q=>q.y===levels[firstMissing]&&matches(p,q)))),
   canTravel(next){
    if(mill){
     if(mill.assembling)return false

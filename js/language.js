@@ -233,6 +233,25 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Sonbahar Ekspresi|Autumn Express
+Lokomotif|Locomotive
+Yolcu vagonu|Passenger car
+Yük vagonu|Freight car
+1/6 · Lokomotif|1/6 · Locomotive
+2/6 · Yolcu vagonu|2/6 · Passenger car
+2/6 · Yük vagonu|2/6 · Freight car
+3/6 · Demiryolu|3/6 · Railway
+3/6 · Treni kur|3/6 · Assemble the train
+4/6 · İstasyon|4/6 · Station
+5/6 · Kasaba|5/6 · Town
+6/6 · Doğa ve tünel|6/6 · Landscape and tunnel
+Treni izle|Follow train
+Takibi bırak|Stop following
+Treni durdur|Pause train
+Treni çalıştır|Start train
+Raya sürükle · İptal|Drag to track · Cancel
+Sepetten al|Pick from basket
+Sepetten önce lokomotifi, sonra yolcu ve yük vagonlarını seç. Her birini raydaki halkaya sürükle ve yeşil olunca bırak.|Choose the engine, passenger car and freight car in order. Drag each to the ring on the track and release when it turns green.
 Kehribar saat meydanı|Amber Clock Square
 Saat kulesi|Clock tower
 Saat kadranı|Clock face

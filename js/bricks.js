@@ -23,10 +23,10 @@ function profile(type){
 }
 export const partName=type=>profile(type)?.[1]||parts[type].kind
 export function geometry(type){
- const variant=profile(type)?.[0],key=variant||type
+ const variant=profile(type)?.[0],key=(size===64?'rail-':'')+(variant||type)
  if(cache.has(key))return cache.get(key)
  const {kind,w,d,h}=parts[type],height=h*unit-.023
- let body=new RoundedBoxGeometry(w-.04,height,d-.04,2,.065).translate(0,height/2,0)
+ let body=new RoundedBoxGeometry(w-.04,height,d-.04,size===64?1:2,.065).translate(0,height/2,0)
  if(kind==='Yuvarlak')body=cylinder(w/2-.02,height)
  if(kind==='Eğim'){
   const pos=body.attributes.position
@@ -64,7 +64,7 @@ export function geometry(type){
  }
  if(kind!=='Karo')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
-  shapes.push(cylinder(.29,.175).translate(x-(w-1)/2,height,z-(d-1)/2))
+  shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):cylinder(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }
  const g=mergeGeometries(shapes)
  cache.set(key,g)

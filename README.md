@@ -19,7 +19,8 @@ python -m http.server 8080
 - **Tek başına oyna** ekranında **Serbest mod** veya **Model modu** seçin. Model modunda listeden bir model seçtiğinizde atölye açılır. Parçalar menüsünden bir şekil ve renk seçin. Yeşil önizleme yerleştirilebilir konumu gösterir. Bir parçayı söktüğünüzde başka parçalar havada kalacaksa işlem engellenir.
 - **Birlikte oyna** ekranında **Oda kur** veya **Odaya katıl** seçeneğini kullanın. Takma adınızı ve renginizi seçin. Davet bağlantısı oda kodunu otomatik doldurur.
 - Model modunda kedi yakındaki boş bir parçayı, yakınında yoksa uzaktaki bir parçayı yanına alır. Herhangi bir oyuncu kediyi sevince kedi uyur ve parça masadaki eski yerine döner. Serbest modda kedi yapınıza dokunmaz. Kediyi sevmek için üstüne dokunun veya tıklayın. Mırlama efekt sesine bağlıdır. Hareketi azalt ayarı açıkken kedi hareketsiz kalır.
-- **Modeller** ile 37 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Modeller** ile 38 modelden birini seçin. Sarı ipucu eşleşen parçayı ve hedefini gösterir. Her model açıldığında hayalet rehber ilk eksik katmanı gösterir. Katman tamamlanınca otomatik ilerler. Rehberin küçük görüntüsünü sürükleyip çevirin. Her modelin ilerlemesi ayrı saklanır.
+- **Sonbahar Ekspresi** 3.200 parça ve üç montaj adımı içerir. Lokomotifi, yolcu vagonunu ve yük vagonunu ayrı ayrı kurun. Demiryolunu tamamlayınca sepetten sırayla seçip raydaki halkaya sürükleyin. Tren hareket ederken istasyonu, kasabayı ve tüneli inşa edin. İstasyon tamamlanınca tren her turda dört saniye durur. Düdük için lokomotife dokunun. Rehberde treni duraklatabilir, model tamamlandığında takip kamerasını açabilirsiniz. Hareket ve kamera her cihazda yerel olarak çalışır.
 - **Kehribar saat meydanı** 705 parça ve iki montaj adımından oluşur. Kuleyi, sonra akrep ve yelkovanıyla kadranı kurun. Kadranı kuleye takınca saat 10.10’dan başlar. Meydanı düzenlerken yelkovan 30 saniyede bir tur atar. Rehberden saati duraklatabilirsiniz.
 - **Yapı montajı** için sepetten tamamlanan yapıyı seçin. Fare veya parmakla saydam hedefe sürükleyin ve yeşil olduğunda bırakın. Hedefi kaçırırsanız tekrar sürükleyebilir, İptal ile seçimi bırakabilirsiniz.
 - **Esinti değirmeni** 2.087 tuğla ve iki montaj adımı içerir. Gövdeyi ve pervaneyi ayrı ayrı tamamlayın. Sepetin yapı bölümünden önce gövdeyi, sonra pervaneyi takın. Yapılar 30 parçalık kapasiteden düşmez. Bahçeyi kurarken pervane döner. Rehberden kendi ekranınızdaki hareketi durdurabilirsiniz. Azaltılmış hareket açıkken pervane duraklatılmış başlar.
@@ -84,7 +85,7 @@ Authentication → Get started → Sign-in method → Add new provider → Anony
 
 ## 3. Realtime Database kurallarını yayımlayın
 
-10.5 sürümünde büyük modellerin ortak oyun kayıtları için masa düzeni sınırı 42.000, yeniden düzenleme kaydı sınırı 600 karakter oldu. Yeni kuralları yayımlamadan önce eski odalarınızı silemeniz gerekmez.
+Sonbahar Ekspresi ile birlikte oynamadan önce bu sürümdeki `database.rules.json` dosyasını Firebase Console → Realtime Database → Rules bölümünde yayımlayın. 64×64 tahta için x ve z en fazla 63, başlangıç düzeni 54.000 ve yeniden düzenleme kaydı 801 karakter olabilir. Eski oda kayıtları korunur.
 
 Oyun başladıktan sonra oda sahibinin kuralı değiştirebilmesi için 10.1 sürümündeki `settings/placement` iznini içeren kuralları yayımlayın. Bekleme odasındaki ilk seçim bu izni gerektirmez.
 
@@ -129,7 +130,7 @@ Yeni modellerde geniş yüzeyleri ve taşıyıcıları mümkün olduğunca 2×6,
 - Tuğla 0–8, plaka 9–17, karo 18–26 aralığındadır. Her gruptaki sıra 1×1, 1×2, 1×3, 1×4, 1×6, 2×2, 2×3, 2×4 ve 2×6 şeklindedir. Eğimler 27–34 arasında aynı sırayı 1×1 olmadan kullanır. Yuvarlak 1×1 ve 2×2 parçalar 35 ve 36'dır.
 - Modelin köküne eklenen isteğe bağlı `"styles": {"1":"wheels","18":"flower","19":"grille","35":"column","36":"drum"}` alanı sırasıyla tekerlek çifti, çiçek, ızgara, sütun ve kazan geometrilerini seçer. Yalnızca kullanacağınız eşlemeleri ekleyin. Bir eşleme modelde o türdeki bütün parçalar için geçerlidir. Ölçüler, bağlantılar ve dönüş simetrileri korunur. Serbest mod ve diğer modeller etkilenmez.
 - İki aşamalı modellerde `shellCount` dış yapının parça sayısıdır. Önce dış yapıyı, ardından iç mekânı ayrı ayrı aşağıdan yukarıya sıralayın. İç mekân yalnızca zemin katına dayanarak kurulabilmelidir.
-- Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250, Usta 300–600, Efsane 700–900 ve Başyapıt 1000–2400 parça içerir.
+- Diziyi alttan üste yapım sırasıyla yazın. Karo üstten bağlantı vermez. Eğim yalnız yüksek kenarından destek sağlar. Kolay modeller 20–40, Orta 50–100, Zor 120–250, Usta 300–600, Efsane 700–900 ve Başyapıt 1000–3203 parça içerir.
 - Node.js 22.12 veya üzeriyle proje kökünde `node tests/models.mjs` çalıştırın. Doğrulama her parçayı sırayla takar ve masa dağılımındaki çakışmaları kontrol eder.
 - Python yerel sunucusunda klasör listesi, github.io adresinde GitHub Contents API yeni dosyaları bulur. Dizin listelemesi kapalıysa veya GitHub API kotası dolduysa yalnızca 34 yerleşik model bulunabilir.
 

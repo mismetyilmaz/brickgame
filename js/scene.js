@@ -100,7 +100,8 @@ function layout(){
 }
 const sage=paint('#a0c8ad')
 export const base=put(new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21),sage,0,-.27,0)
-const studs=new T.InstancedMesh(cylinder(.285,.15),sage,26*26)
+const smallStud=cylinder(.285,.15),wideStud=new T.CylinderGeometry(.275,.285,.15,12).translate(0,.075,0)
+const studs=new T.InstancedMesh(smallStud,sage,64*64)
 studs.castShadow=studs.receiveShadow=true
 scene.add(studs)
 function shade(x,z,w,d){
@@ -153,6 +154,7 @@ export function fitBoard(){
  base.geometry.dispose()
  base.geometry=new RoundedBoxGeometry(size+.28,.54,size+.28,3,.21)
  baseShadow.scale.setScalar(size/14)
+ studs.geometry=size===64?wideStud:smallStud
  studs.count=size*size
  const mid=(size-1)/2
  for(let i=0;i<studs.count;i++){
@@ -170,13 +172,14 @@ export function modelTable(on,slots=[]){
  radius=on?Math.max(...slots.map(s=>Math.hypot(s.x,s.z)))+2:0
  layout()
  for(const {mesh} of decor)mesh.visible=!on
+ controls.maxZoom=on&&size===64?12:4
  controls.minZoom=on?.12:.55
 }
 const warmth=new T.PointLight(0xffc47a,0,32)
 warmth.position.set(-7,8,0)
 scene.add(warmth)
 export function atmosphere(index){
- style=index
+ style=index;scene.userData.environment=index
  backdrop.draw(index)
  warmth.intensity=[4,36,95][index]
  const ambient=scene.children.find(x=>x.isHemisphereLight)

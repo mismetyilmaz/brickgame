@@ -174,3 +174,15 @@ export function purr(){
  src.connect(buses.effects)
  src.start()
 }
+
+export function railway(whistle=false){
+ if(!ctx||!prefs.effects||document.hidden)return
+ if(whistle){
+  for(const f of [523,659,784])note(buses.effects,f,.042,.86,0,f*.97,.08)
+  hiss(buses.effects,'bandpass',1140,.52,.025)
+ }else{
+  note(buses.effects,208,.034,.08,0,115)
+  note(buses.effects,181,.027,.09,.12,104)
+  hiss(buses.effects,'lowpass',880,.22,.016)
+ }
+}

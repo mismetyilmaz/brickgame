@@ -455,3 +455,5 @@ dialog .placement button[aria-pressed=true],#lobby .placement button[aria-presse
 #tips dt{font-weight:700}
 #tips dd{margin:0}
 #tips.touch .mouseGuide,#tips:not(.touch) .touchGuide,.puzzle #tips .freeHelp,body:not(.puzzle) #tips .modelHelp,.assembling #tips .pieceHelp,body:not(.assembling) #tips .assemblyHelp{display:none}
+#followTrain{width:100%;background:#326953;color:white}
+.trainGame #tips .regularHelp,body:not(.trainGame) #tips .trainHelp{display:none}

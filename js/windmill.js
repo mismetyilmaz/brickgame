@@ -6,7 +6,7 @@ import {size} from './rules.js'
 import {sound} from './audio.js'
 import {portrait} from './guide.js'
 const el=id=>document.getElementById(id)
-function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
+export function structure(pieces,mat=new T.MeshStandardMaterial({roughness:.37})){
  const root=new T.Group(),dummy=new T.Object3D()
 
  for(const type of new Set(pieces.map(p=>p.type))){
