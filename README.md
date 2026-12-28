@@ -211,3 +211,11 @@ Tek kişilik test için `?debug=1&port=1` adresinde **Hedefe tak** ile geminin s
 Rehberden **Kızıl makinist** veya **Zümrüt makinist** ile trene binin. **Masaya dön** inşaata geri getirir. **Seferi durdur** iki treni ve teleferiği birlikte durdurur. Oda ilerlemesi ortak, animasyonlar ve kameralar cihaz başına bağımsızdır. Yeni model için Firebase Realtime Database kurallarını güncelleyin.
 
 Hızlı test için `?debug=1&valley=1` adresinde **Hedefe tak** düğmesiyle ikinci treni tamamlayın. Yerel sunucu 8111 numaralı portta çalışırken Playwright ve Chromium ile `python tests/valley.py` komutunu kullanabilirsiniz.
+
+### Bulutların Üzerinde
+
+48 katlı gökdelen 12 kademede yükselir. Her kademede dört katı tahtanın ön bölümünde yapın. Tamamlanan bölümler arka tarafta birleşir. 240 katmanda toplam 5.302 parça vardır. Bir katmanda en fazla 30 parça kullanılır.
+
+Yakın planda kamera katman değişimini izler. Tüm masayı görmek için rehberde **Tüm masa** seçeneğini kullanın. İlk kademeden sonra **Kuleyi izle** ile tamamlanan katları inceleyin ve **İnşaata dön** ile önceki bakış açısına dönün. **Kuleyi durdur** asansörleri, vinci, bulutları ve helikopteri duraklatır. Bu kontroller cihazınıza özeldir.
+
+Birlikte oynamak için güncel database.rules.json kurallarını yayınlayın. Hızlı tek kişilik testte `?debug=1&tower=1` adresini açıp **Hedefe tak** ile 40. katı tamamlayın. `node tests/models.mjs` hem her bir kademeyi hem de birleşik gökdelenin bağlantılarını kontrol eder. Yerel sunucu 8111 numaralı portta açıkken `python tests/tower.py` komutuyla kamera ve hareket kontrollerini sınayabilirsiniz.

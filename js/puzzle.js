@@ -1,3 +1,4 @@
+import {tower} from './tower.js'
 import {valley} from './valley.js'
 import {port} from './port.js'
 import {flight} from './flight.js'
@@ -262,6 +263,7 @@ export function puzzle(build,api){
   }
  })
  function frame(){
+  mill?.resetWatch?.()
   stop?.()
   if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
   if(mill?.assembling||model?.living==='clock'&&mill?.phase===4&&!loose.some(m=>m.visible)){mill.focus();return}
@@ -367,8 +369,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge','flight','port','valley'].includes(model.living)){
-   mill=model.living==='valley'?valley(pieces,api.refresh):model.living==='port'?port(pieces,api.refresh):model.living==='flight'?flight(pieces,api.refresh):model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge','flight','port','valley','tower'].includes(model.living)){
+   mill=model.living==='tower'?tower(pieces,api.refresh):model.living==='valley'?valley(pieces,api.refresh):model.living==='port'?port(pieces,api.refresh):model.living==='flight'?flight(pieces,api.refresh):model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -456,6 +458,7 @@ export function puzzle(build,api){
   // Keep manual browsing until a layer is completed or reopened.
   if(firstMissing!==nextLayer){
    firstMissing=layer=nextLayer
+   mill?.followLayer?.(levels[layer])
    showMini(layer<0?Infinity:levels[layer])
    if(goal&&goal.y!==levels[layer])goal=source=null
   }

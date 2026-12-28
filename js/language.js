@@ -266,6 +266,23 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Bulutların Üzerinde|Above the Clouds
+Kuleyi durdur|Pause tower
+Kuleyi çalıştır|Resume tower
+Kuleyi izle|View tower
+İnşaata dön|Return to build
+1/12 · Giriş lobisi|1/12 · Lobby
+2/12 · Kış bahçesi|2/12 · Winter garden
+3/12 · Deniz ofisleri|3/12 · Ocean offices
+4/12 · Güneş terası|4/12 · Sun terrace
+5/12 · Bulut oteli|5/12 · Cloud hotel
+6/12 · Sonsuzluk havuzu|6/12 · Infinity pool
+7/12 · Panorama|7/12 · Panorama
+8/12 · Gökyüzü bahçesi|8/12 · Sky garden
+9/12 · Yıldız süitleri|9/12 · Star suites
+10/12 · Seyir terası|10/12 · Observation deck
+11/12 · Gökyüzü salonu|11/12 · Sky lounge
+12/12 · Helikopter pisti|12/12 · Helipad
 Çamlıbel Ekspresi|Pine Pass Express
 1/12 · Çamlıbel vadisi|Valley floor
 2/12 · Taş viyadük|Stone viaduct
