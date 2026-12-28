@@ -266,6 +266,24 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+İki Yaka Limanı|Twin Shores Harbor
+1/12 · Turkuaz nehir|1/12 · Turquoise river
+2/12 · Batı rıhtımı|2/12 · West quay
+3/12 · Doğu rıhtımı|3/12 · East quay
+4/12 · Batı kanadı|4/12 · West leaf
+5/12 · Doğu kanadı|5/12 · East leaf
+6/12 · Kaldırma mekanizması|6/12 · Lift mechanism
+7/12 · Yük gemisi|7/12 · Cargo ship
+8/12 · Liman vinçleri|8/12 · Dock cranes
+9/12 · Konteynerler|9/12 · Containers
+10/12 · Sahil evleri|10/12 · Waterfront homes
+11/12 · Deniz feneri|11/12 · Lighthouse
+12/12 · Sahil parkı|12/12 · Waterfront park
+Limanı durdur|Pause harbor
+Limanı çalıştır|Resume harbor
+Kaptan köşkü|Captain’s view
+Sürücü koltuğu|Driver’s view
+Masaya dön|Back to table
 Güneş Kanatları|Sunshine Wings
 1/7 · Gövde ve kokpit|1/7 · Fuselage and cockpit
 2/7 · Çift kanat ve kuyruk|2/7 · Wings and tail

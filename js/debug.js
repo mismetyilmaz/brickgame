@@ -185,6 +185,9 @@ export async function panel(game,build){
  configure()
  el('labBody').hidden=false
  const params=new URLSearchParams(location.search)
+ if(params.get('port')==='1'&&models.some(m=>m.living==='port')){
+  model.value='liman.json';configure();stage.value='7';layers();run('last');return
+ }
  const turtle=params.get('turtle')
  if(ocean&&/^[12]$/.test(turtle)){el('labTurtle').value=Number(turtle)-1;run('turtle');return}
  const quick=params.get('fish')

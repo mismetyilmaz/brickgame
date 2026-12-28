@@ -508,3 +508,4 @@ body.diving>:not(canvas,dialog,script){visibility:hidden}
 #diveView section{width:min(100%,340px);align-self:center;display:grid;gap:10px;text-align:center}
 #diveView small{padding:8px;background:#052e43b0;color:white;font-size:13px;min-height:0}
 #diveView section button{flex:1}
+#portView::backdrop{background:transparent}

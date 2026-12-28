@@ -195,3 +195,11 @@ Modeli, kademeyi ve katmanı seçin. **Seçilen katmana git** hedef katmanın ba
 `?debug=1&fish=1` ile ilk akvaryum balığının son parçasını elde hazır bulursunuz. 1 ile 6 arasında bir balık seçebilirsiniz. **Hedefe tak** ile yerleştirin. Aynı türde beyaz parçalar balıklar arasında özellikle değiştirilir. `tests/debug.py` bu akışı, kademe geçişlerini ve kayıtların ayrı tutulduğunu kontrol eder.
 
 `?debug=1&turtle=1` veya `?debug=1&turtle=2` ile iki kaplumbağadan birinin son parçasını takabilirsiniz. İki grubun eşdeğer parçaları karıştırılır. Diğer kaplumbağanın tabanı yerinde kalmalıdır. `tests/turtles.py` iki sırayı, geri almayı ve yinelemeyi sınar.
+
+### İki Yaka Limanı
+
+6.038 parçalık liman 12 kademeden oluşur. Nehir, iki rıhtım ve iki köprü kanadından sonra kaldırma mekanizmasını kurun. Trafik başladığında gemiyi hazırlayın. Gemi suya indikten sonra kırmızı ışık yanar, araçlar köprüden çıkar ve bariyerler kapanır. Kanatlar kalkar, gemi geçer, köprü kapanır ve trafik yeniden başlar. Vinçler, konteynerler, sahil evleri, deniz feneri ve parkla modeli tamamlayın.
+
+Rehberden sürücü koltuğunu veya kaptan köşkünü seçin. **Masaya dön** ile inşaata devam edin. Hareketleri durdurmak için **Limanı durdur** düğmesini kullanın. Birlikte oynarken inşaat ortaktır. Kamera ve hareketlerin zamanlaması her cihazda yereldir. Yeni liman odaları için güncel database.rules.json dosyasını yayımlayın.
+
+Tek kişilik test için `?debug=1&port=1` adresinde **Hedefe tak** ile geminin son parçasını takın. `node tests/port.mjs` iki yönün geçişlerini, `tests/port.py` tarayıcıdaki kontrolleri sınar.
