@@ -391,7 +391,7 @@ export function puzzle(build,api){
    if(!api.busy()&&basket.includes(game.held))api.reset()
    else update()
   })
-  watchCat(room)
+  if(!api.testing)watchCat(room)
   room?.watchArrangement(value=>{
    if(session===room&&value!==mask)rearrange(value)
   })
@@ -401,7 +401,7 @@ export function puzzle(build,api){
   api.reset()
  }
  function save(){
-  if(savedBoard===build.board)return
+  if(api.testing||savedBoard===build.board)return
   try{
    localStorage.setItem(key(),JSON.stringify({rule,name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
    localStorage.setItem('pitpit:active',model.file)
@@ -667,6 +667,28 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
+  testState(snapshot){
+   if(!api.testing||session||!model)return
+   if(snapshot.board){
+    stop?.();stop=null
+    build.board=snapshot.board
+    build.past=[];build.future=[]
+    completed=false
+    goal=source=null
+    firstMissing=undefined
+    if(inside)setView(false)
+   }
+   basket=snapshot.basket||[]
+   api.reset()
+   if(snapshot.inside&&unlocked&&!inside){setView(true);api.reset()}
+   if(snapshot.last!=null&&active(snapshot.last)&&!mill?.assembling){
+    const id=snapshot.last
+    pick(loose[id],false,pieces[id].r)
+    goal=pieces[id]
+    step(levels.indexOf(goal.y))
+   }
+   if(snapshot.board)frame()
+  },
   current,tick:now=>mill?.tick(now),get carryingStructure(){return mill?.carrying},moveStructure:e=>mill?.move?.(e),mount:(e,drag)=>mill?.mount?.(e,drag),
   get heldFromBasket(){return heldFromBasket},returnToBasket:()=>basketAction("add"),
   releaseHand,advanceStack,showRule,setRule,get rule(){return rule},

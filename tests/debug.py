@@ -1,0 +1,61 @@
+import os,shutil
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
+ p=b.new_context(ignore_https_errors=True,viewport={'width':390,'height':800}).new_page()
+ p.set_default_timeout(40000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)) or print(e))
+ p.on('console',lambda m:print(m.text[:200]) if m.type=='error' else None)
+ url=os.getenv('PITPIT_URL','http://localhost:8100/')
+ normal=p.context.new_page()
+ normal.goto(url+'style.css')
+ normal.evaluate("""()=>{
+  localStorage.setItem('pitpit:active','akvaryum.json')
+  localStorage.setItem('pitpit:model:akvaryum.json','original')
+  localStorage.setItem('pitpit:v1:auto','original')
+ }""")
+ p.goto(url+'index.html?debug=1&fish=1&room=123456')
+ p.wait_for_selector('#models:visible')
+ p.wait_for_function("document.querySelector('#models').textContent==='Hedefe tak'&&!document.querySelector('#models').hidden")
+ print('ready',p.inner_text('#phase'),p.inner_text('#models'))
+ p.evaluate("""async()=>{const {scene,renderer}=await import('./js/scene.js');renderer.render=()=>{}; window.fish=i=>scene.getObjectByName('fish'+i).visible}""")
+ assert not p.evaluate("fish(0)")
+ p.click('#models')
+ assert p.evaluate('fish(0)&&!fish(1)')
+ p.click('#online')
+ assert p.input_value('#labFish')=='1'
+ p.click('[data-job=fish]');p.click('#models')
+ assert p.evaluate('fish(0)&&fish(1)&&!fish(2)')
+ print('fish OK')
+ p.click('#online')
+ p.select_option('#labModel','agac.json')
+ p.click('[data-job=layer]')
+ p.click('#online')
+ p.click('[data-job=basket]')
+ p.wait_for_selector('#basketDialog[open]')
+ assert p.locator('#basketList button').count()>0
+ p.click('#basketClose')
+ p.click('#online');p.click('[data-job=all]')
+ assert p.evaluate('meter.value===meter.max')
+ p.click('#online');p.select_option('#labModel','ucak.json')
+ p.select_option('#labPhase','4');p.click('[data-job=jump]')
+ assert p.inner_text('#phase').startswith('4/7')
+ p.click('#online');p.click('[data-job=stage]')
+ assert p.inner_text('#phase').startswith('5/7')
+ assert not p.locator('#lobby[open]').count()
+ assert normal.evaluate("""()=>localStorage.getItem('pitpit:active')==='akvaryum.json'
+  &&localStorage.getItem('pitpit:model:akvaryum.json')==='original'
+  &&localStorage.getItem('pitpit:v1:auto')==='original'""")
+ p.set_viewport_size({'width':1100,'height':750})
+ p.click('#online');p.select_option('#labModel','akvaryum.json')
+ p.select_option('#labFish','5');p.click('[data-job=fish]');p.click('#models')
+ assert p.inner_text('#phase').startswith('4/9')
+ p.click('#online');p.select_option('#labModel','agac.json')
+ p.click('[data-job=last]');p.click('#models')
+ assert p.evaluate('meter.value===meter.max')
+ p.click('#goHome')
+ p.wait_for_selector('#lobby[open]')
+ assert p.locator('#lab').count()==0
+ assert not errors,errors
+ print('OK')

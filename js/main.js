@@ -320,7 +320,9 @@ const studio=workshop(build,()=>{
  freePick=true
  preview()
 })
+const testing=new URLSearchParams(location.search).get('debug')==='1'
 const game=puzzle(build,{
+ testing,
  choice,landed,lift,floatPicked,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
@@ -394,7 +396,12 @@ settings(key=>{
 studio.resume()
 sync()
 if(!build.board.length)preview()
-online=lobby({
+if(testing){
+ import('./debug.js?v=138').then(({panel})=>panel(game,build)).catch(error=>{
+  report('Test paneli açılamadı.')
+  console.error(error)
+ })
+}else online=lobby({
  chooseModel:game.chooseModel,showRule:game.showRule,setRule:game.setRule,
  resume:file=>game.resume(file),
  tell:report,
