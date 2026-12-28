@@ -110,6 +110,13 @@ export function ocean(pieces){
   swimmers.push({id,rows,body,joints,strands,scale})
  }
  for(const id of new Set(pieces.map(p=>p.part).filter(Boolean)))creature(id,pieces.filter(p=>p.part===id))
+ // Identical bricks may be swapped. Only the occupied target cell identifies
+ // which swimmer a placed brick belongs to, even after undo or a saved game.
+ const swimmerAt=new Map()
+ const cell=(stage,p)=>stage+'/'+p.x+','+p.y+','+p.z
+ for(const {rows,body} of swimmers){
+  for(const p of rows)swimmerAt.set(cell(p.phase,p),body)
+ }
  const glass=own(new T.MeshBasicMaterial({color:0x54dce7,transparent:true,depthWrite:false,opacity:.14,side:T.DoubleSide}))
  const water=shape(tank,cube,glass,0,33,-11,56,52,34)
  const frame=add(tank,new T.Group())
@@ -249,7 +256,7 @@ export function ocean(pieces){
   get phase(){return phase},
   get stage(){return groups[phase-1]},
   get label(){return phase+'/9 · '+titles[phase-1]},
-  moving:p=>swimmers.some(c=>c.body.visible&&pieces[p.id]?.part===c.id),
+  moving:p=>swimmerAt.get(cell(phase,p))?.visible===true,
   clear(p){
    if(phase===1)return true
    const b=bounds(p)
