@@ -12,6 +12,14 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const slots=scatter(model.pieces,model.size)
  setSize(model.size)
  const pieces=check(model),build=new Build()
+ if(model.living==="hotel"){
+  const layers=new Map()
+  const full=pieces.map(p=>({...p,y:p.y+36*(p.phase-1)}))
+  for(const p of full)layers.set(p.y,1+(layers.get(p.y)||0))
+  assert.equal(layers.size,136)
+  assert(Math.max(...layers.values())<=30)
+  check({...model,living:null,pieces:full})
+ }
  if(model.living==="tower"){
   const layers=new Map()
   const full=pieces.map(p=>({...p,y:p.y+60*(p.phase-1)}))
@@ -90,10 +98,10 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   check({...model,living:null,pieces:pieces.filter(p=>[4,6,7,8].includes(p.phase))})
  }
  const layout=roomLayout(slots)
- assert(layout.length<=(model.living==="tower"?85000:model.living==="valley"?145000:model.living==="port"?95000:model.living==="flight"?95000:model.living==="aquarium"?95000:model.living==="tree"?95000:model.living==="alps"?90000:model.living==="marble"?70000:model.living==="sky"?70000:model.living==="factory"?70000:model.living==="park"?90000:model.living==="train"?54000:42000))
+ assert(layout.length<=(model.living==="hotel"?45000:model.living==="tower"?85000:model.living==="valley"?145000:model.living==="port"?95000:model.living==="flight"?95000:model.living==="aquarium"?95000:model.living==="tree"?95000:model.living==="alps"?90000:model.living==="marble"?70000:model.living==="sky"?70000:model.living==="factory"?70000:model.living==="park"?90000:model.living==="train"?54000:42000))
  assert.deepEqual(readLayout(layout),slots.map(({x,z,r})=>({x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})))
  const [min,max]=({Kolay:[20,40],Orta:[50,100],Zor:[120,250],Usta:[300,600],Efsane:[700,900],Başyapıt:[1000,2400]})[model.level]
- assert(pieces.length>=min&&pieces.length<=(model.living==="tower"?5400:model.living==="valley"?9600:model.living==="port"?8000:model.living==="flight"?5000:model.living==="aquarium"?7000:model.living==="tree"?7000:model.living==="alps"?6000:model.living==="marble"?5000:model.living==="sky"?5000:model.living==="factory"?5000:model.living==="park"?6000:model.living==="train"?3203:max))
+ assert(pieces.length>=min&&pieces.length<=(model.living==="hotel"?2900:model.living==="tower"?5400:model.living==="valley"?9600:model.living==="port"?8000:model.living==="flight"?5000:model.living==="aquarium"?7000:model.living==="tree"?7000:model.living==="alps"?6000:model.living==="marble"?5000:model.living==="sky"?5000:model.living==="factory"?5000:model.living==="park"?6000:model.living==="train"?3203:max))
  for(const [id,p] of pieces.entries()){
   const {x,z,X,Z}=bounds(p)
   assert(Math.min(x,z,size-X,size-Z)>=2,file)
@@ -107,7 +115,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  for(const fraction of [.1,.5]){
   const ids=pieces.map((_,i)=>i).filter(i=>i%Math.round(1/fraction)===0)
   const mask=arrangement(pieces,ids)
-  assert(mask.length<=(model.living==="tower"?1350:model.living==="valley"?2400:model.living==="port"?1510:model.living==="flight"?1058:model.living==="aquarium"?1534:model.living==="tree"?1462:model.living==="alps"?1360:model.living==="marble"?1016:model.living==="sky"?1015:model.living==="factory"?1006:model.living==="park"?1256:model.living==="train"?801:600))
+  assert(mask.length<=(model.living==="hotel"?725:model.living==="tower"?1350:model.living==="valley"?2400:model.living==="port"?1510:model.living==="flight"?1058:model.living==="aquarium"?1534:model.living==="tree"?1462:model.living==="alps"?1360:model.living==="marble"?1016:model.living==="sky"?1015:model.living==="factory"?1006:model.living==="park"?1256:model.living==="train"?801:600))
   const tidy=scatter(pieces,size,mask)
   const extent=arr=>Math.max(...ids.map(i=>Math.max(Math.abs(arr[i].x),Math.abs(arr[i].z))))
   if(pieces.length>=1000)assert(extent(tidy)<extent(slots))

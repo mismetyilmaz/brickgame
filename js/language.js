@@ -266,6 +266,22 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Dikey Yaşam Oteli|The Living Hotel
+Oteli durdur|Pause hotel
+Oteli çalıştır|Resume hotel
+Oteli izle|View hotel
+1/12 · Resepsiyon|1/12 · Reception
+2/12 · Günaydın restoranı|2/12 · Breakfast restaurant
+3/12 · Pastane|3/12 · Bakery
+4/12 · Kütüphane|4/12 · Library
+5/12 · Sinema|5/12 · Cinema
+6/12 · Spor salonu|6/12 · Gym
+7/12 · Lavanta odası|7/12 · Lavender room
+8/12 · Spa|8/12 · Spa
+9/12 · Gül süiti|9/12 · Rose suite
+10/12 · Kış bahçesi|10/12 · Winter garden
+11/12 · Panorama süiti|11/12 · Panorama suite
+12/12 · Çatı havuzu ve pist|12/12 · Rooftop pool and helipad
 Bulutların Üzerinde|Above the Clouds
 Kuleyi durdur|Pause tower
 Kuleyi çalıştır|Resume tower

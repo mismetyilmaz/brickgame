@@ -219,3 +219,11 @@ Hızlı test için `?debug=1&valley=1` adresinde **Hedefe tak** düğmesiyle iki
 Yakın planda kamera katman değişimini izler. Tüm masayı görmek için rehberde **Tüm masa** seçeneğini kullanın. İlk kademeden sonra **Kuleyi izle** ile tamamlanan katları inceleyin ve **İnşaata dön** ile önceki bakış açısına dönün. **Kuleyi durdur** asansörleri, vinci, bulutları ve helikopteri duraklatır. Bu kontroller cihazınıza özeldir.
 
 Birlikte oynamak için güncel database.rules.json kurallarını yayınlayın. Hızlı tek kişilik testte `?debug=1&tower=1` adresini açıp **Hedefe tak** ile 40. katı tamamlayın. `node tests/models.mjs` hem her bir kademeyi hem de birleşik gökdelenin bağlantılarını kontrol eder. Yerel sunucu 8111 numaralı portta açıkken `python tests/tower.py` komutuyla kamera ve hareket kontrollerini sınayabilirsiniz.
+
+### Dikey Yaşam Oteli
+
+Her kademede bir kat kurun. Açık cepheli otelin 12 katı toplam 2.812 parça ve 136 katmandan oluşur. Lobiden sonra restoran, pastane, kütüphane, sinema, spor salonu, Lavanta odası, spa, Gül süiti, kış bahçesi ve Panorama süitini yapın. Son katta havuzu ve helikopter pistini tamamlayın. Misafirler, valiz arabası, asansörler, helikopter ve küçük dekorlar otomatik eklenir.
+
+**Oteli izle** tamamlanan katları gösterir. **İnşaata dön** önceki kamera açısını geri yükler. **Oteli durdur** hareketleri bu cihazda duraklatır. Oda ilerlemesi ortaktır. Birlikte oynamak için güncel database.rules.json dosyasını yayımlayın.
+
+Tek kişilik hızlı test için `?debug=1&hotel=1` adresinde **Hedefe tak** ile kış bahçesini tamamlayın. `node tests/models.mjs` bağlantıları, yerel sunucu 8111 numaralı portta açıkken `python tests/hotel.py` tarayıcı kontrollerini sınar.
