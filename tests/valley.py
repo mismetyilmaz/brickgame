@@ -1,0 +1,41 @@
+import os,shutil
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
+ p=b.new_context(ignore_https_errors=True,viewport={'width':390,'height':800}).new_page()
+ p.set_default_timeout(100000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)) or print(e))
+ p.on('console',lambda m:print(m.text[:200]) if m.type=='error' else None)
+ url=os.getenv('PITPIT_URL','http://localhost:8111/')
+ p.goto(url+'?debug=1&valley=1')
+ p.wait_for_function("document.querySelector('#models').textContent==='Hedefe tak'&&!document.querySelector('#models').hidden")
+ assert p.inner_text('#phase').startswith('4/12')
+ p.evaluate("""async()=>{
+  const {scene,renderer}=await import('./js/scene.js')
+  renderer.render=()=>{}
+  window.valley=scene.getObjectByName('Çamlıbel Ekspresi')
+  window.emerald=valley.getObjectByName('Zümrüt')
+  window.scarlet=valley.getObjectByName('Kızıl')
+ }""")
+ p.click('#models')
+ assert p.inner_text('#phase').startswith('5/12')
+ p.click('#fold')
+ p.click('#goDive')
+ p.wait_for_selector('#portView[open]')
+ p.click('#portView button')
+ p.click('#followTrain')
+ p.click('#portView button')
+ p.wait_for_function('scarlet.position.x>-1.9')
+ p.click('#pauseMill')
+ z=p.evaluate('emerald.position.x')
+ p.wait_for_timeout(250)
+ assert z==p.evaluate('emerald.position.x')
+ p.click('#pauseMill')
+ p.wait_for_function('z=>emerald.position.x!==z',arg=z)
+ p.set_viewport_size({'width':1200,'height':800})
+ p.click('#online')
+ p.click('[data-job=all]')
+ assert p.evaluate('valley.scale.x===1 && emerald.parent.visible && meter.value===meter.max')
+ assert not errors,errors
+ print('Valley OK')

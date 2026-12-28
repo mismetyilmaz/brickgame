@@ -397,7 +397,7 @@ studio.resume()
 sync()
 if(!build.board.length)preview()
 if(testing){
- import('./debug.js?v=140').then(({panel})=>panel(game,build)).catch(error=>{
+ import('./debug.js?v=141').then(({panel})=>panel(game,build)).catch(error=>{
   report('Test paneli açılamadı.')
   console.error(error)
  })

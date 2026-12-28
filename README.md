@@ -203,3 +203,11 @@ Modeli, kademeyi ve katmanı seçin. **Seçilen katmana git** hedef katmanın ba
 Rehberden sürücü koltuğunu veya kaptan köşkünü seçin. **Masaya dön** ile inşaata devam edin. Hareketleri durdurmak için **Limanı durdur** düğmesini kullanın. Birlikte oynarken inşaat ortaktır. Kamera ve hareketlerin zamanlaması her cihazda yereldir. Yeni liman odaları için güncel database.rules.json dosyasını yayımlayın.
 
 Tek kişilik test için `?debug=1&port=1` adresinde **Hedefe tak** ile geminin son parçasını takın. `node tests/port.mjs` iki yönün geçişlerini, `tests/port.py` tarayıcıdaki kontrolleri sınar.
+
+### Çamlıbel Ekspresi
+
+9.299 parçalık modelde önce vadiyi ve viyadüğü kurun. Üçüncü kademenin sonunda Kızıl, dördüncü kademenin sonunda Zümrüt sefere çıkar. Gar, hemzemin geçit, tünel, iki zirve, kasaba, teleferik ve çam korusuyla vadiyi tamamlayın. Zümrüt her turda farklı bir hat kullanır. Makas tren tüneldeyken değişir.
+
+Rehberden **Kızıl makinist** veya **Zümrüt makinist** ile trene binin. **Masaya dön** inşaata geri getirir. **Seferi durdur** iki treni ve teleferiği birlikte durdurur. Oda ilerlemesi ortak, animasyonlar ve kameralar cihaz başına bağımsızdır. Yeni model için Firebase Realtime Database kurallarını güncelleyin.
+
+Hızlı test için `?debug=1&valley=1` adresinde **Hedefe tak** düğmesiyle ikinci treni tamamlayın. Yerel sunucu 8111 numaralı portta çalışırken Playwright ve Chromium ile `python tests/valley.py` komutunu kullanabilirsiniz.

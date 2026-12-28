@@ -185,6 +185,9 @@ export async function panel(game,build){
  configure()
  el('labBody').hidden=false
  const params=new URLSearchParams(location.search)
+ if(params.get('valley')==='1'&&models.some(m=>m.living==='valley')){
+  model.value='camlibel.json';configure();stage.value='4';layers();run('last');return
+ }
  if(params.get('port')==='1'&&models.some(m=>m.living==='port')){
   model.value='liman.json';configure();stage.value='7';layers();run('last');return
  }

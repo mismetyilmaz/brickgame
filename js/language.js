@@ -266,6 +266,23 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Çamlıbel Ekspresi|Pine Pass Express
+1/12 · Çamlıbel vadisi|Valley floor
+2/12 · Taş viyadük|Stone viaduct
+3/12 · Kızıl buharlı|Scarlet steamer
+4/12 · Zümrüt treni|Emerald train
+5/12 · Dağ garı|Mountain station
+6/12 · Hemzemin geçit|Level crossing
+7/12 · Çift hatlı tünel|Twin-track tunnel
+8/12 · Batı zirvesi|Western peak
+9/12 · Doğu zirvesi|Eastern peak
+10/12 · Dağ kasabası|Alpine village
+11/12 · Teleferik|Cable car
+12/12 · Çam korusu|Pine grove
+Kızıl makinist|Scarlet cab
+Zümrüt makinist|Emerald cab
+Seferi durdur|Pause service
+Seferi sürdür|Resume service
 İki Yaka Limanı|Twin Shores Harbor
 1/12 · Turkuaz nehir|1/12 · Turquoise river
 2/12 · Batı rıhtımı|2/12 · West quay
