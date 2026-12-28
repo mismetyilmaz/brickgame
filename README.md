@@ -193,3 +193,5 @@ Model [Boğaziçi Köprüsü](https://en.wikipedia.org/wiki/Bosphorus_Bridge) ü
 Modeli, kademeyi ve katmanı seçin. **Seçilen katmana git** hedef katmanın başını hazırlar. Tamamlama komutları ilgili hedefe kadar tahtayı yeniden kurar. **Sepeti doldur** seçilen katmanın eksik parçalarından en çok 30 tanesini sepete koyar. Aktif oyundaki paneli üstteki **Test** düğmesi açar.
 
 `?debug=1&fish=1` ile ilk akvaryum balığının son parçasını elde hazır bulursunuz. 1 ile 6 arasında bir balık seçebilirsiniz. **Hedefe tak** ile yerleştirin. Aynı türde beyaz parçalar balıklar arasında özellikle değiştirilir. `tests/debug.py` bu akışı, kademe geçişlerini ve kayıtların ayrı tutulduğunu kontrol eder.
+
+`?debug=1&turtle=1` veya `?debug=1&turtle=2` ile iki kaplumbağadan birinin son parçasını takabilirsiniz. İki grubun eşdeğer parçaları karıştırılır. Diğer kaplumbağanın tabanı yerinde kalmalıdır. `tests/turtles.py` iki sırayı, geri almayı ve yinelemeyi sınar.

@@ -25,7 +25,7 @@ const el=id=>document.getElementById(id)
 export function puzzle(build,api){
  let mill
  const active=id=>!mill||mill.active(id)
- const current=board=>mill?board.filter(p=>active(p.id)&&!mill.assembling):board
+ const current=board=>mill?board.filter(p=>active(p.id)&&!mill.assembling&&!mill.retired?.(p)):board
  function clearBase(p){
   const {x,z,X,Z}=bounds(p)
   if(model.living==='clock')return x>=19||X<=5||z>=14
@@ -415,12 +415,13 @@ export function puzzle(build,api){
   if(taking?.pieces===pieces)used.add(taking.id)
   const address=(p,phase)=>mill?phase+'/'+cell(p):cell(p)
   const placed=new Map(build.board.map(p=>[address(p,pieces[p.id]?.phase),p]))
+  const placedAt=p=>placed.get(address(p,p.phase))
   const missing=new Set(pieces.filter(p=>{
-   const q=placed.get(address(p,p.phase))
+   const q=placedAt(p)
    return !q||!matches(p,q)
   }))
   if(mill){
-   if(mill.change(missing)){
+   if(mill.change(missing,placedAt)){
     stageGuide()
     build.past=[];build.future=[]
     const assembling=mill.assembling===true
@@ -684,7 +685,7 @@ export function puzzle(build,api){
    if(snapshot.last!=null&&active(snapshot.last)&&!mill?.assembling){
     const id=snapshot.last
     pick(loose[id],false,pieces[id].r)
-    goal=pieces[id]
+    goal=pieces[snapshot.target??id]
     step(levels.indexOf(goal.y))
    }
    if(snapshot.board)frame()

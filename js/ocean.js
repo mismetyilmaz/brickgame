@@ -110,13 +110,9 @@ export function ocean(pieces){
   swimmers.push({id,rows,body,joints,strands,scale})
  }
  for(const id of new Set(pieces.map(p=>p.part).filter(Boolean)))creature(id,pieces.filter(p=>p.part===id))
- // Identical bricks may be swapped. Only the occupied target cell identifies
- // which swimmer a placed brick belongs to, even after undo or a saved game.
- const swimmerAt=new Map()
- const cell=(stage,p)=>stage+'/'+p.x+','+p.y+','+p.z
- for(const {rows,body} of swimmers){
-  for(const p of rows)swimmerAt.set(cell(p.phase,p),body)
- }
+ // Retire the actual placed bricks, including any borrowed from a sibling.
+ // Rebuild on every update so undo and remote edits work without a stage change.
+ const swimming=new Set()
  const glass=own(new T.MeshBasicMaterial({color:0x54dce7,transparent:true,depthWrite:false,opacity:.14,side:T.DoubleSide}))
  const water=shape(tank,cube,glass,0,33,-11,56,52,34)
  const frame=add(tank,new T.Group())
@@ -256,22 +252,26 @@ export function ocean(pieces){
   get phase(){return phase},
   get stage(){return groups[phase-1]},
   get label(){return phase+'/9 · '+titles[phase-1]},
-  moving:p=>swimmerAt.get(cell(phase,p))?.visible===true,
+  retired:p=>swimming.has(p.id),
   clear(p){
    if(phase===1)return true
    const b=bounds(p)
    return b.X<=4||p.x>=60||b.Z<=4||p.z>=38
   },
-  change(missing){
+  change(missing,placedAt){
    const next=missing.values().next().value?.phase||9
    const changed=phase!==next
    let dirty=changed||complete!==!missing.size
    complete=!missing.size
    phase=next
+   swimming.clear()
    for(const c of swimmers){
     const ready=c.rows.every(p=>!missing.has(p))
     if(c.body.visible!==ready)dirty=true
     c.body.visible=ready
+    if(ready&&c.rows[0].phase===phase){
+     for(const target of c.rows)swimming.add(placedAt(target).id)
+    }
    }
    if(!dirty)return false
    for(const n of [1,2,4,8])if(n<phase&&!stages[n])finish(n)

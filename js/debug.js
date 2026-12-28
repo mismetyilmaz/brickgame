@@ -19,6 +19,18 @@ function checkpoint(m,rows,action,phase,y,fish){
  const selected=rows.filter(r=>r.phase===phase)
  const inside=!!m.shellCount&&phase===2
  let targets=rows.filter(r=>r.phase<phase)
+ if(action==='turtle'){
+  const pair=[0,1].map(i=>rows.filter(r=>r.p.part==='turtle'+i))
+  const chosen=pair[fish],other=pair[1-fish],last=chosen.at(-1)
+  const board=rows.filter(r=>r.phase<5).map(({p,id})=>({...p,id}))
+  // Mix the two identical sets, including the final brick.
+  chosen.forEach(({p,id},i)=>{
+   if(!same(p,other[i].p))throw Error('Kaplumbağa parçaları eşleşmiyor.')
+   if(i<chosen.length-1)board.push({...p,id:i%2?id:other[i].id})
+   if(p.y===0)board.push({...other[i].p,id:i%2?other[i].id:id})
+  })
+  return {board,last:other.at(-1).id,target:last.id}
+ }
  if(action==='fish'){
   const part='fish'+fish
   const chosen=rows.filter(r=>r.p.part===part)
@@ -94,7 +106,9 @@ export async function panel(game,build){
  <div class="fish" id="labFishBox">
  <div class="pair"><label>Balık<select id="labFish"></select></label>
  <button data-job="fish">Balığın son parçasına getir</button></div>
- <p>Son parça eline gelir. Üstteki <b>Hedefe tak</b> düğmesiyle balığı yüzdür.</p>
+ <div class="pair"><label>Kaplumbağa<select id="labTurtle"><option value="0">1. kaplumbağa</option><option value="1">2. kaplumbağa</option></select></label>
+ <button data-job="turtle">Kaplumbağanın son parçasına getir</button></div>
+ <p>Son parça eline gelir. Üstteki <b>Hedefe tak</b> düğmesiyle canlıyı yüzdür.</p>
  </div>
  <div class="pair"><label>Kademe<select id="labPhase"></select></label><label>Katman<select id="labLayer"></select></label></div>
  <button class="primary" data-job="jump">Seçilen katmana git</button>
@@ -160,7 +174,7 @@ export async function panel(game,build){
      data=plan(m,state.board)
     }else state={}
     state.basket=supply(data.rows,phase,y,state.board||build.board,game.basket)
-   }else state=checkpoint(m,data.rows,job,phase,y,+fish.value)
+   }else state=checkpoint(m,data.rows,job,phase,y,job==='turtle'?+el('labTurtle').value:+fish.value)
    game.testState(state)
    apply.hidden=state.last==null||game.held!==state.last
    dialog.close()
@@ -170,6 +184,9 @@ export async function panel(game,build){
  dialog.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>run(b.dataset.job))
  configure()
  el('labBody').hidden=false
- const quick=new URLSearchParams(location.search).get('fish')
+ const params=new URLSearchParams(location.search)
+ const turtle=params.get('turtle')
+ if(ocean&&/^[12]$/.test(turtle)){el('labTurtle').value=Number(turtle)-1;run('turtle');return}
+ const quick=params.get('fish')
  if(ocean&&/^[1-6]$/.test(quick)){fish.value=Number(quick)-1;run('fish')}
 }
