@@ -10,6 +10,7 @@ export function remember(room,title,progress){
  const {code,created}=room
  try{localStorage.setItem(key(code),JSON.stringify({code,created,title,progress,time:Date.now()}))}catch{}
 }
+export const retiredRoom=row=>row?.title==='15 Temmuz Şehitler Köprüsü'||row?.title==='15 July Martyrs Bridge'
 function entries(){
  const rows=[]
  try{
@@ -17,7 +18,7 @@ function entries(){
    if(!id.startsWith(prefix))continue
    try{
     const row=JSON.parse(localStorage[id])
-    if(/^\d{6}$/.test(row.code)&&key(row.code)===id&&Number.isFinite(row.created))rows.push(row)
+    if(!retiredRoom(row)&&/^\d{6}$/.test(row.code)&&key(row.code)===id&&Number.isFinite(row.created))rows.push(row)
    }catch{}
   }
  }catch{}

@@ -55,7 +55,7 @@ export {unlock} from './audio.js'
 export function celebrate(pieces,refresh,kind){
  melody()
  if(prefs.reduced)return
- const height=kind==='cruise'?19:kind==='hotel'?66:kind==='tower'?58:kind==='valley'?28:kind==='port'?22:kind==='flight'?22:kind==='bridge'?21:kind==='aquarium'?60:kind==="tree"?72:kind==="sky"?60:Math.max(...pieces.map(p=>bounds(p).Y))*unit
+ const height=kind==='cruise'?19:kind==='hotel'?66:kind==='tower'?58:kind==='valley'?28:kind==='port'?22:kind==='flight'?22:kind==='aquarium'?60:kind==="tree"?72:kind==="sky"?60:Math.max(...pieces.map(p=>bounds(p).Y))*unit
  const glow=new T.PointLight(0xffe2a2,0,45)
  glow.position.set(3,height+3,4)
  scene.add(glow)
@@ -76,7 +76,7 @@ export function celebrate(pieces,refresh,kind){
   camera.zoom=Math.min(2,(camera.top-camera.bottom)/Math.max(16,height+6),(camera.right-camera.left)/18)
   if(kind==="cruise")camera.zoom=Math.min((camera.top-camera.bottom)/86,(camera.right-camera.left)/96)
   if(kind==="hotel"||kind==="tower")camera.zoom=Math.min((camera.top-camera.bottom)/86,(camera.right-camera.left)/65)
-  if(kind==="valley"||kind==="port"||kind==="flight"||kind==="bridge"||kind==="aquarium"||kind==="sky"||kind==="tree")camera.zoom=Math.min((camera.top-camera.bottom)/90,(camera.right-camera.left)/100)
+  if(kind==="valley"||kind==="port"||kind==="flight"||kind==="aquarium"||kind==="sky"||kind==="tree")camera.zoom=Math.min((camera.top-camera.bottom)/90,(camera.right-camera.left)/100)
   camera.updateProjectionMatrix()
   controls.update()
   refresh()

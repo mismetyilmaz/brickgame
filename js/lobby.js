@@ -1,5 +1,5 @@
 import {control,encodeModel,decodeModel} from './placement.js'
-import {remember,forget,recent,sweep} from './recent.js'
+import {remember,forget,recent,sweep,retiredRoom} from './recent.js?v=145'
 import {roomPieces} from './shared.js'
 import {sizes} from './rules.js'
 import {chat} from './chat.js'
@@ -293,6 +293,7 @@ export function lobby(api){
      const data=JSON.parse(localStorage.getItem(key))
      if(!Array.isArray(data?.board))continue
      const file=key==='pitpit:v1:auto'?null:key.slice('pitpit:model:'.length)
+     if(file==='bogazici.json')continue
      if(file||data.board.length)add(file,file?data.name||file.replace(/\.json$/,''):'Serbest mod',data.board.length)
     }catch{}
    }
@@ -351,11 +352,11 @@ export function lobby(api){
   const file=localStorage.getItem('pitpit:active')
   const data=JSON.parse(localStorage.getItem(file?'pitpit:model:'+file:'pitpit:v1:auto'))
   const next=el('continueGame')
-  if(row&&row.code===last&&profile){
+  if(row&&!retiredRoom(row)&&row.code===last&&profile){
    el('lastBuild').textContent=row.title+' · '+row.code
    next.hidden=false
    next.onclick=()=>resumeRoom(row)
-  }else if(data?.board&&(file||data.board.length)){
+  }else if(file!=='bogazici.json'&&data?.board&&(file||data.board.length)){
    el('lastBuild').textContent=(file?data.name||file.replace(/\.json$/,''):'Serbest mod')+' · '+data.board.length+' parça'
    next.hidden=false
    next.onclick=()=>resumeSolo(file)
