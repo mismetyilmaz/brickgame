@@ -1,3 +1,4 @@
+import {cruise} from './cruise.js'
 import {hotel} from './hotel.js'
 import {tower} from './tower.js'
 import {valley} from './valley.js'
@@ -370,8 +371,8 @@ export function puzzle(build,api){
   shell=model.shellCount?pieces.slice(0,model.shellCount):pieces
   furniture=pieces.slice(shell.length)
   shellCells=new Map(shell.map(p=>[cell(p),p]))
-  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge','flight','port','valley','tower','hotel'].includes(model.living)){
-   mill=model.living==='hotel'?hotel(pieces,api.refresh):model.living==='tower'?tower(pieces,api.refresh):model.living==='valley'?valley(pieces,api.refresh):model.living==='port'?port(pieces,api.refresh):model.living==='flight'?flight(pieces,api.refresh):model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
+  if(['windmill','wheel','clock','train','park','factory','sky','marble','alps','tree','aquarium','bridge','flight','port','valley','tower','hotel','cruise'].includes(model.living)){
+   mill=model.living==='cruise'?cruise(pieces,api.refresh):model.living==='hotel'?hotel(pieces,api.refresh):model.living==='tower'?tower(pieces,api.refresh):model.living==='valley'?valley(pieces,api.refresh):model.living==='port'?port(pieces,api.refresh):model.living==='flight'?flight(pieces,api.refresh):model.living==='bridge'?bridge(pieces):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
    mill.setup()
@@ -655,11 +656,11 @@ export function puzzle(build,api){
     return
    }
    list.replaceChildren()
-   const living=items.filter(m=>m.living)
-   for(const m of [...items.filter(m=>!m.living),...living]){
-    if(m===living[0]){
+   const living=items.filter(m=>m.living&&m.pieces.length<10000),mega=items.filter(m=>m.pieces.length>=10000)
+   for(const m of [...items.filter(m=>!m.living&&m.pieces.length<10000),...living,...mega]){
+    if(m===living[0]||m===mega[0]){
      const title=document.createElement('strong')
-     title.textContent='Yaşayan Modeller'
+     title.textContent=m===mega[0]?'Mega Modeller':'Yaşayan Modeller'
      list.append(title)
     }
     const button=document.createElement('button')

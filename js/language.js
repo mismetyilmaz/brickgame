@@ -266,6 +266,33 @@ Yaşayan Modeller|Living Models
 Esinti değirmeni|Breeze Windmill
 Değirmen gövdesi|Windmill tower
 Tamamlanan yapılar|Completed builds
+Mega Modeller|Mega Models
+Seyri durdur|Pause voyage
+Seyri sürdür|Resume voyage
+Kesiti aç|Open cutaway
+Kesiti kapat|Close cutaway
+Yolcu kamerası|Passenger camera
+Kaptan kamerası|Captain camera
+1/20 · Kıç gövde|1/20 · Stern
+2/20 · Makine dairesi|2/20 · Engine room
+3/20 · Omurga|3/20 · Keel
+4/20 · Pruva|4/20 · Bow
+5/20 · Karşılama salonu|5/20 · Reception
+6/20 · Atriyum|6/20 · Atrium
+7/20 · Okyanus restoranı|7/20 · Ocean restaurant
+8/20 · Sinema|8/20 · Cinema
+9/20 · Kütüphane|9/20 · Library
+10/20 · Spor merkezi|10/20 · Gym
+11/20 · Mercan kamaraları|11/20 · Coral cabins
+12/20 · Spa|12/20 · Spa
+13/20 · Deniz süitleri|13/20 · Sea suites
+14/20 · Panorama kafe|14/20 · Panorama café
+15/20 · Balo salonu|15/20 · Ballroom
+16/20 · VIP süitler|16/20 · VIP suites
+17/20 · Açık havuz|17/20 · Outdoor pool
+18/20 · Kaptan köşkü|18/20 · Bridge
+19/20 · İkiz bacalar|19/20 · Twin funnels
+20/20 · Su kaydırağı|20/20 · Water slide
 Dikey Yaşam Oteli|The Living Hotel
 Oteli durdur|Pause hotel
 Oteli çalıştır|Resume hotel

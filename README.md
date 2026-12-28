@@ -227,3 +227,13 @@ Her kademede bir kat kurun. Açık cepheli otelin 12 katı toplam 2.812 parça v
 **Oteli izle** tamamlanan katları gösterir. **İnşaata dön** önceki kamera açısını geri yükler. **Oteli durdur** hareketleri bu cihazda duraklatır. Oda ilerlemesi ortaktır. Birlikte oynamak için güncel database.rules.json dosyasını yayımlayın.
 
 Tek kişilik hızlı test için `?debug=1&hotel=1` adresinde **Hedefe tak** ile kış bahçesini tamamlayın. `node tests/models.mjs` bağlantıları, yerel sunucu 8111 numaralı portta açıkken `python tests/hotel.py` tarayıcı kontrollerini sınar.
+
+### Grand Ocean
+
+Mega Modeller bölümündeki Grand Ocean 12.638 parçadan oluşur. 20 kademede toplam 470 katman vardır. Her katman 10–30 parçadır. Önce kıç gövdeyi, makine dairesini, omurgayı ve baş kısmını tamamlayın. Geminin ilk yolcuları limanda biner. 48 saniyelik döngünün ilk 8 saniyesi limanda geçer. Gemi seyre çıkarken 8 yolcu katını, havuzu, kaptan köşkünü, bacaları ve kaydırağı inşa edin.
+
+**Kesiti aç** yakın bordayı gizler. **Yolcu kamerası** gövdenin ardından, **Kaptan kamerası** köşk tamamlanınca açılır. **Masaya dön** ile inşaata devam edin. **Seyri durdur** hareketleri yalnız sizin cihazınızda durdurur. Yolcular, makine hareketleri, filikalar, asansörler, yunuslar ve dekoratif ayrıntılar otomatik eklenir.
+
+Birlikte oynamadan önce güncel database.rules.json dosyasını yayımlayın. Grand Ocean odaları beş basamaklı parça kimliklerini tahta ve sepette kullanır. Yerleşim sınırı 200.000 karakterdir. Diğer modellerin sınırları değişmez.
+
+Hızlı test için tek kişilik modda `?debug=1&cruise=1` adresini açıp **Hedefe tak** ile pruvanın son parçasını yerleştirin. Tamamını görmek için test panelinden bütün yapıyı tamamlayın. Yerel sunucu 8111 numaralı portta açıkken `python tests/cruise.py` ile kamera, kesit ve duraklatma kontrollerini sınayın.
