@@ -301,3 +301,15 @@ await update(0,1,{...p,x:60,z:60},true)
 await request(0,'',null)
 console.log('Japon sokağı tahta ve sepet sınırları geçti')
 
+
+const kakao={file:'classic:kakao.json',env:0}
+await request(0,'',{owner:uid(0),creator:uid(0),created:{'.sv':'timestamp'},last:{'.sv':'timestamp'},seats:{a:users[0].seat},settings:kakao,board:{rev:0}})
+await request(0,'/start',{...kakao,layout:'0'.repeat(225000)})
+await request(0,'/arrangement','f'.repeat(3504),false)
+await request(0,'/arrangement','f'.repeat(3503))
+await request(0,'/locks/p1',uid(0))
+await update(0,1,{...p,x:64},false)
+await update(0,1,{...p,x:60,z:60},true)
+await request(0,'',null)
+console.log('Çikolata fabrikası tahta ve sepet sınırları geçti')
+

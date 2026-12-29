@@ -3,6 +3,14 @@ import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
 const symbols={
+ bean:'<ellipse cx="20" cy="16" rx="10" ry="14"/><path d="M20 2Q13 15 20 30" fill="none"/>',
+ pop:'<circle cx="20" cy="12" r="10"/><circle cx="20" cy="12" r="6"/><path d="M19 22H21V31H19Z"/>',
+ stick:'<rect x="16" y="2" width="8" height="28" rx="3"/>',
+ tablet:'<rect x="8" y="4" width="24" height="24" rx="3"/><path d="M20 4V28M8 16H32"/>',
+ bar:'<rect x="1" y="11" width="38" height="10" rx="2"/><path d="M7 11V21M14 11V21M20 11V21M26 11V21M33 11V21"/>',
+ wafer:'<rect x="3" y="8" width="34" height="16" rx="2"/><path d="M3 12H37M3 16H37M3 20H37"/>',
+ cookie:'<rect x="2" y="6" width="36" height="20" rx="6"/><g fill="#623724"><circle cx="11" cy="13" r="2"/><circle cx="20" cy="19" r="2"/><circle cx="29" cy="12" r="2"/></g>',
+ sweet:'<rect x="5" y="8" width="30" height="16" rx="8"/><path d="M5 16H35"/>',
  bamboo:'<path d="M16 2H24V30H16ZM13 7H27V10H13ZM13 24H27V27H13Z"/>',
  sticks:'<path d="M2 9L38 12V15L2 12ZM2 23L38 19V22L2 26Z"/>',
  lantern:'<rect x="13" y="1" width="14" height="30"/><ellipse cx="20" cy="16" rx="12" ry="13"/><path d="M9 13H31M9 19H31"/>',

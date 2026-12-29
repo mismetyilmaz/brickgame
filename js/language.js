@@ -293,6 +293,83 @@ Kaptan kamerası|Captain camera
 18/20 · Kaptan köşkü|18/20 · Bridge
 19/20 · İkiz bacalar|19/20 · Twin funnels
 20/20 · Su kaydırağı|20/20 · Water slide
+Çikolata ve Şekerleme Fabrikası|Chocolate and Candy Factory
+Fabrikayı izle|View factory
+Şeker çubuğu|Candy stick
+Gofret|Wafer
+Kakao çekirdeği|Cocoa bean
+Pralin|Praline
+Çikolata barı|Chocolate bar
+Kurabiye|Cookie
+Tablet çikolata|Chocolate tablet
+Lolipop|Lollipop
+1/67 · İlk tabletler|1/67 · First bars
+2/67 · Fıstıklı pralin|2/67 · Pistachio pralines
+3/67 · Vişneli trüf|3/67 · Cherry truffles
+4/67 · Kakao değirmeni|4/67 · Cocoa grinder
+5/67 · Bakır karıştırıcı|5/67 · Copper mixer
+6/67 · Çilekli krema|6/67 · Strawberry cream
+7/67 · Tablet kalıbı|7/67 · Chocolate mould
+8/67 · Soğutma kalıbı|8/67 · Cooling mould
+9/67 · Paketleme presi|9/67 · Wrapping press
+10/67 · Kakao ambarı|10/67 · Bean depot
+11/67 · Süt tankı|11/67 · Milk tank
+12/67 · Şeker silosu|12/67 · Sugar silo
+13/67 · Kakao vagonu|13/67 · Cocoa trolley
+14/67 · Fındık vagonu|14/67 · Hazelnut trolley
+15/67 · Karamel vagonu|15/67 · Caramel trolley
+16/67 · Pasta vitrini|16/67 · Cake display
+17/67 · Pasta kursu|17/67 · Baking class
+18/67 · Çilekli kubbe|18/67 · Berry dome
+19/67 · Hediye dükkânı|19/67 · Gift shop
+20/67 · Kurdele odası|20/67 · Ribbon room
+21/67 · Hediye çatısı|21/67 · Ribbon roof
+22/67 · Gofret fırını|22/67 · Wafer oven
+23/67 · Sabah kahvesi|23/67 · Morning coffee
+24/67 · Kremalı gofret|24/67 · Cream wafer
+25/67 · Lokum tezgâhı|25/67 · Turkish delight
+26/67 · Şeker kavanozları|26/67 · Candy jars
+27/67 · Ahududu şekeri|27/67 · Raspberry candy
+28/67 · Nane mutfağı|28/67 · Mint kitchen
+29/67 · Tadım salonu|29/67 · Tasting room
+30/67 · Yeşil çatı|30/67 · Green roof
+31/67 · Kurabiye fırını|31/67 · Cookie oven
+32/67 · Tarif kitaplığı|32/67 · Recipe library
+33/67 · Bisküvi damı|33/67 · Biscuit roof
+34/67 · Süt laboratuvarı|34/67 · Milk lab
+35/67 · Kontrol odası|35/67 · Control room
+36/67 · Soğutma kulesi|36/67 · Cooling tower
+37/67 · Karamel kazanları|37/67 · Caramel vats
+38/67 · Kalıp arşivi|38/67 · Mould archive
+39/67 · Bal peteği|39/67 · Honeycomb
+40/67 · Kakao kavurma|40/67 · Cocoa roasting
+41/67 · Kış bahçesi|41/67 · Winter garden
+42/67 · Kakao bacası|42/67 · Cocoa chimney
+43/67 · Fındık ayıklama|43/67 · Nut sorting
+44/67 · Şeker ustasının odası|44/67 · Confectioner bedroom
+45/67 · Kestane saçağı|45/67 · Chestnut eaves
+46/67 · Ustanın mutfağı|46/67 · Master kitchen
+47/67 · Fabrika sahibinin evi|47/67 · Owner’s home
+48/67 · Şeker çarkının kaidesi|48/67 · Candy wheel base
+49/67 · Reçel atölyesi|49/67 · Jam workshop
+50/67 · Pikap köşesi|50/67 · Music corner
+51/67 · Yaban mersini terası|51/67 · Blueberry terrace
+52/67 · Nane serası|52/67 · Mint greenhouse
+53/67 · Camlı yemek odası|53/67 · Sunlit dining room
+54/67 · Limonlu kule|54/67 · Lemon tower
+55/67 · Bakır baca|55/67 · Copper chimney
+56/67 · Vanilya bacası|56/67 · Vanilla chimney
+57/67 · Dönen şeker çarkı|57/67 · Candy spinner
+58/67 · Bitter baca|58/67 · Dark chimney
+59/67 · Naneli baca|59/67 · Mint chimney
+60/67 · Şeker bahçesi|60/67 · Candy garden
+61/67 · Çikolata mağazası|61/67 · Chocolate shop
+62/67 · Fabrika kapısı|62/67 · Factory gate
+63/67 · Küçük pastane|63/67 · Small bakery
+64/67 · Lolipop bahçesi|64/67 · Lollipop garden
+65/67 · Trüf sandıkları|65/67 · Truffle crates
+66/67 · Tadım masaları|66/67 · Sampling tables
+67/67 · Hediye deposu|67/67 · Gift depot
 Yağmurlu Japon Sokağı|Rainy Japanese Street
 Bambu|Bamboo
 Yemek çubuğu|Chopsticks

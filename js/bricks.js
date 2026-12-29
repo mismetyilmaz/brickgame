@@ -22,7 +22,10 @@ export function modelParts(map={}){
  styles=map
 }
 const japaneseParts={0:['bamboo','Bambu'],2:['sticks','Yemek çubuğu'],19:['sushi','Suşi'],22:['tile','Kavisli kiremit'],23:['bowl','Kâse'],25:['koi','Koi balığı'],26:['umbrella','Şemsiye'],35:['lantern','Kâğıt fener']}
+const candyParts={0:['stick','Şeker çubuğu'],2:['wafer','Gofret'],18:['bean','Kakao çekirdeği'],19:['sweet','Pralin'],22:['bar','Çikolata barı'],23:['tablet','Tablet çikolata'],25:['cookie','Kurabiye'],35:['pop','Lolipop']}
 export function profile(type){
+ const candy=candyParts[type]
+ if(candy&&styles[type]===candy[0])return candy
  const special=japaneseParts[type]
  if(special&&styles[type]===special[0])return special
  if(type===2&&styles[type]==='croissant')return ['croissant','Kruvasan']
@@ -52,6 +55,28 @@ export function geometry(type,covered=false){
    const a=i*Math.PI/4
    shapes.push(cylinder(.063,height-.24).translate(.41*Math.cos(a),.12,.41*Math.sin(a)))
   }
+ }
+ if(variant==='stick')shapes[0]=cylinder(.32,height)
+ if(variant==='wafer'){
+  shapes.length=0
+  for(let i=0;i<5;i++)shapes.push(new RoundedBoxGeometry(i%2?2.8:2.96,.18,.94,1,.04).translate(0,.1+i*.185,0))
+ }
+ if(variant==='bar'||variant==='tablet'){
+  shapes[0]=new RoundedBoxGeometry(w-.04,.105,d-.04,1,.035).translate(0,.055,0)
+  for(let i=0;i<w;i++)for(let j=0;j<d;j++)shapes.push(new RoundedBoxGeometry(.89,.22,.88,2,.085).translate(i-(w-1)/2,.2,j-(d-1)/2))
+ }
+ if(variant==='bean'||variant==='sweet'){
+  shapes.length=0
+  for(const side of [-1,1])shapes.push(new T.SphereGeometry(1,12,8).toNonIndexed().scale(w*.46,.18,.24).translate(0,.18,side*.21))
+ }
+ if(variant==='cookie'){
+  shapes[0]=new RoundedBoxGeometry(3.93,.25,1.94,3,.12).translate(0,.13,0)
+  for(let i=0;i<9;i++)shapes.push(cylinder(.13,.085).translate(Math.sin(i*2.1)*1.45,.24,(i%3-1)*.55))
+ }
+ if(variant==='pop'){
+  shapes[0]=cylinder(.11,.48)
+  shapes.push(cylinder(.43,.28).rotateX(Math.PI/2).translate(0,.62,-.14))
+  for(const r of [.15,.31])shapes.push(new T.TorusGeometry(r,.045,5,18).toNonIndexed().translate(0,.62,.14))
  }
  if(variant==='bamboo'||variant==='lantern'){
   const lamp=variant==='lantern'
@@ -172,7 +197,7 @@ export function geometry(type,covered=false){
   }
   shapes.push(new RoundedBoxGeometry(2.8,.22,.15,1,.045).translate(0,.13,0))
  }
- if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup'&&variant!=='bike'&&variant!=='croissant'&&variant!=='sticks')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
+ if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup'&&variant!=='bike'&&variant!=='croissant'&&variant!=='sticks'&&variant!=='pop'&&variant!=='wafer')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
   shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):stud(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }

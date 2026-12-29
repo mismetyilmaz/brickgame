@@ -253,3 +253,11 @@ Birlikte oynamak için güncel database.rules.json dosyasını Realtime Database
 Mega Modeller altında 56 kademede 839 katman ve 10.709 parça kurulur. Raylardan sonra geçit kollarını, makinist kabinini ve yolcu vagonunu yaparsın. Sıradaki bölümlerde ramen ocağı, hareketli sushi tezgâhı, gece marketi, evler, bahçeler, duraklar ve iki kule var. Sokağı izle ile tamamladığın bölümlere bakabilirsin. Hareketi durdur hem treni hem tabakları duraklatır. Gece ışığını ve yağmur sesini ortam menüsünden açabilirsin.
 
 Hızlı deneme için `?debug=1&ame=1` ile açıp Hedefe tak düğmesine bas. Sushi bandı 12. kademenin sonunda çalışır. `python tests/ame.py` testi 8111 portundaki yerel oyunda geçişi, kamerayı, hareketi ve bütün kademelerin parça dökümünü denetler. Birlikte oynamak için güncel database.rules.json dosyasını yayımla. Bu modele özel yerleşim sınırı 180.000 ve düzenleme maskesi sınırı 2.678 karakterdir.
+
+## Çikolata ve Şekerleme Fabrikası
+
+Mega Modeller bölümünde 67 kademelik, 1.041 katmanlı ve 14.011 parçalık bir fabrika kurabilirsin. İlk üç aşamada taşıma hattı her seferinde on yeni tepsiyle uzar. Karıştırıcılar, presler, silolar ve vagonların ardından imalathaneleri, yaşam alanlarını, bacaları ve ön bahçeyi kurarsın. Fabrikayı izle ile tamamlanan bölümleri inceleyebilirsin. Hareketi durdur ve İnşaata dön düğmeleri diğer büyük modellerdeki gibi çalışır.
+
+Oyun içinde yalnızca yerleştirilen parçalar sergilenir. Preslerin hareketi görseldir. Bantta dolaşan çikolatalar biçim değiştirmez. Hediye kutuları ayrıca kurulur.
+
+Hızlı deneme için `?debug=1&kakao=1` ile açıp Hedefe tak düğmesine bas. Modelin 9. kademesi tamamlanır. Bant ve pres mesafelerini `node tests/chocolate.mjs` ile, 8111 portunda çalışan oyunun tarayıcı testini `python tests/kakao.py` ile çalıştır. Birlikte oynamadan önce database.rules.json dosyasını Realtime Database kurallarında yayımla. Bu model için yerleşim sınırı 225.000 ve düzenleme maskesi sınırı 3.503 karakterdir.
