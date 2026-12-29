@@ -231,3 +231,11 @@ Mega Modeller bölümündeki Grand Ocean 12.638 parçadan oluşur. 20 kademede t
 Birlikte oynamadan önce güncel database.rules.json dosyasını yayımlayın. Grand Ocean odaları beş basamaklı parça kimliklerini tahta ve sepette kullanır. Yerleşim sınırı 200.000 karakterdir. Diğer modellerin sınırları değişmez.
 
 Hızlı test için tek kişilik modda `?debug=1&cruise=1` adresini açıp **Hedefe tak** ile pruvanın son parçasını yerleştirin. Tamamını görmek için test panelinden bütün yapıyı tamamlayın. Yerel sunucu 8111 numaralı portta açıkken `python tests/cruise.py` ile kamera, kesit ve duraklatma kontrollerini sınayın.
+
+## Sonbahar Dağ Evi
+
+30 kademede 488 katman ve 6.192 parça kurulur. Tamamlanan bölümler oyuncunun yerleştirdiği parçalarla sergilenir. Şömine alevi, plak, sallanan koltuk ve uyuyan kedinin hareketleri de bu parçaları kullanır. Sonradan dekor eklenmez. Evi izle ile ayrıntılara yaklaşabilir, Hareketi durdur ile animasyonu duraklatabilir ve İnşaata dön ile devam edebilirsin.
+
+Hızlı deneme için `?debug=1&cabin=1` ile aç. İkinci kademenin son parçasını Hedefe tak ile yerleştir. Tam görünüm için test panelindeki Modeli tamamla seçeneğini kullan. Birlikte oynamadan önce güncel database.rules.json dosyasını Realtime Database kurallarında yayımla.
+
+`node tests/models.mjs` ile modelleri doğrula. Tarayıcı testi için proje kökünde `python -m http.server 8111` çalıştır ve ayrı terminalde Playwright kurulu Python ile `python tests/cabin.py` çalıştır.

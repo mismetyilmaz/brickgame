@@ -265,3 +265,15 @@ await update(0,1,{...p,id:'p12000',x:64},false)
 await update(0,1,{...p,id:'p12000',x:60,z:60},true)
 await request(0,'',null)
 console.log('Grand Ocean tahta ve sepet sınırları geçti')
+
+const cabin={file:'classic:sonbaharevi.json',env:0}
+await request(0,'',{owner:uid(0),creator:uid(0),created:{'.sv':'timestamp'},last:{'.sv':'timestamp'},seats:{a:users[0].seat},settings:cabin,board:{rev:0}})
+await request(0,'/start',{...cabin,layout:'0'.repeat(96000)})
+await request(0,'/arrangement','f'.repeat(1549),false)
+await request(0,'/arrangement','f'.repeat(1548))
+await request(0,'/locks/p1',uid(0))
+await update(0,1,{...p,x:64},false)
+await update(0,1,{...p,x:60,z:60},true)
+await request(0,'',null)
+console.log('Dağ evi tahta ve sepet sınırları geçti')
+

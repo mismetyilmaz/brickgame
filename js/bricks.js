@@ -16,12 +16,13 @@ export function cylinder(radius,height){
  const points=[[0,0],[radius,0],[radius,height-.025],[radius-.008,height-.008],[radius-.025,height],[0,height]]
  return new T.LatheGeometry(points.map(v=>new T.Vector2(...v)),20).toNonIndexed()
 }
-const profiles={1:['wheels','Tekerlek çifti'],18:['flower','Çiçek'],19:['grille','Izgara'],35:['column','Sütun'],36:['drum','Kazan']}
+const profiles={0:['flame','Alev'],2:['log','Kütük'],4:['bough','Yapraklı dal'],3:['pane','Pencere çerçevesi'],20:['pillow','Minder'],21:['book','Açık kitap'],23:['vinyl','Plak'],24:['leaf','Yaprak'],1:['wheels','Tekerlek çifti'],18:['flower','Çiçek'],19:['grille','Izgara'],35:['column','Sütun'],36:['drum','Kazan']}
 let styles={}
 export function modelParts(map={}){
  styles=map
 }
-function profile(type){
+export function profile(type){
+ if(type===35&&styles[type]==='cup')return ['cup','Fincan']
  const entry=profiles[type]
  return entry&&styles[type]===entry[0]?entry:null
 }
@@ -66,7 +67,56 @@ export function geometry(type,covered=false){
   shapes[0]=new RoundedBoxGeometry(1.96,.16,.96,1,.045).translate(0,.08,0)
   for(let i=-3;i<=3;i++)shapes.push(new RoundedBoxGeometry(.16,.15,.88,1,.04).translate(i*.28,.22,0))
  }
- if(!covered&&kind!=='Karo')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
+ if(variant==='flame'){
+  shapes.length=0
+  for(const side of [-1,0,1]){
+   const h=height*(side?.64:1)
+   shapes.push(new T.ConeGeometry(side?.19:.29,h,10).toNonIndexed().rotateZ(-side*.21).translate(side*.2,h/2,0))
+  }
+ }
+ if(variant==='bough'){
+  shapes[0]=new RoundedBoxGeometry(5.92,.43,.48,1,.16).translate(0,.4,0)
+  for(let j=0;j<6;j++){
+   const x=j-2.5
+   shapes.push(cylinder(.34,height).translate(x,0,0))
+   for(const s of [-1,1])shapes.push(new T.SphereGeometry(1,9,6).toNonIndexed().scale(.47,.21,.17).rotateZ(s*.52).translate(x,.49,s*.29))
+  }
+ }
+ if(variant==='log'){
+  shapes[0]=cylinder(.455,2.94).rotateZ(-Math.PI/2).translate(-1.47,height/2,0)
+  for(const x of [-1.4,1.31])shapes.push(cylinder(.478,.09).rotateZ(-Math.PI/2).translate(x,height/2,0))
+ }
+ if(variant==='pane'){
+  shapes.length=0
+  for(const x of [-1.88,0,1.88])shapes.push(new RoundedBoxGeometry(.19,height,.83,1,.04).translate(x,height/2,0))
+  for(const y of [.085,height-.085])shapes.push(new RoundedBoxGeometry(3.96,.17,.93,1,.04).translate(0,y,0))
+ }
+ if(variant==='cup'){
+  const points=[[0,0],[.27,0],[.34,.76],[.34,.88],[.27,.88],[.24,.14],[0,.14]]
+  shapes[0]=new T.LatheGeometry(points.map(v=>new T.Vector2(...v)),18).toNonIndexed()
+  shapes.push(new T.TorusGeometry(.17,.054,6,14).toNonIndexed().translate(.27,.49,0))
+ }
+ if(variant==='vinyl'){
+  shapes[0]=cylinder(.966,.18)
+  for(const radius of [.32,.47,.61,.78,.91])shapes.push(new T.TorusGeometry(radius,.022,5,32).toNonIndexed().rotateX(Math.PI/2).translate(0,.18,0))
+  shapes.push(cylinder(.23,.23),new RoundedBoxGeometry(.43,.06,.1,1,.02).translate(.51,.22,0))
+ }
+ if(variant==='pillow')shapes[0]=new RoundedBoxGeometry(2.93,.29,.94,4,.144).translate(0,.145,0)
+ if(variant==='book'){
+  shapes.length=0
+  for(const side of [-1,1]){
+   shapes.push(new RoundedBoxGeometry(1.95,.17,.97,2,.078).rotateZ(side*.058).translate(side*.99,.16,0))
+   for(let j=-1;j<=1;j++)shapes.push(new RoundedBoxGeometry(1.32,.04,.055,1,.02).rotateZ(side*.058).translate(side*.99,.25,j*.2))
+  }
+ }
+ if(variant==='leaf'){
+  shapes.length=0
+  for(const s of [-1,1])for(const v of [-1,1]){
+   shapes.push(new T.SphereGeometry(1,12,8).toNonIndexed().scale(.9,.13,.45).rotateY(-s*v*.41).translate(s*.59,.145,v*.35))
+  }
+  shapes.push(new RoundedBoxGeometry(2.8,.22,.15,1,.045).translate(0,.13,0))
+ }
+ if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
   shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):stud(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }

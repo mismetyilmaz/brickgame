@@ -1,7 +1,24 @@
+import {profile} from './bricks.js'
 import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
+const symbols={
+ flame:'<path d="M20 2 Q35 20 27 28 Q18 37 9 26 Q3 18 12 10 L15 18Z"/>',
+ log:'<rect x="3" y="9" width="34" height="15" rx="7"/><circle cx="30" cy="16.5" r="6" fill="none"/>',
+ pane:'<path fill-rule="evenodd" d="M2 6H38V26H2Z M5 9V23H18V9Z M22 9V23H35V9Z"/>',
+ bough:'<path d="M2 16L9 8L14 11L19 5L24 11L32 7L38 16L32 24L24 21L19 27L14 21L9 24Z"/>',
+ leaf:'<path d="M3 17Q18 -3 37 14Q24 33 3 17Z"/><path d="M6 17L32 15" fill="none"/>',
+ cup:'<circle cx="31" cy="15" r="6"/><path d="M5 9H29L26 26H9Z"/><ellipse cx="17" cy="9" rx="12" ry="4" fill="#654538"/>',
+ vinyl:'<ellipse cx="20" cy="16" rx="17" ry="11"/><ellipse cx="20" cy="16" rx="5" ry="3" fill="#f9cc73"/>',
+ pillow:'<rect x="2" y="9" width="36" height="14" rx="7"/>',
+ book:'<path d="M2 7Q12 5 20 9Q28 5 38 7V24Q30 22 20 26Q10 22 2 24Z"/><path d="M20 9V26"/>',
+ flower:'<path d="M15 10C13 -1 27 -1 25 10C37 4 39 19 28 18C36 29 21 34 20 23C15 35 3 28 12 18C0 19 3 4 15 10Z"/><circle cx="20" cy="16" r="4" fill="#ffcd53"/>',
+ grille:'<rect x="2" y="7" width="36" height="18" rx="2"/><path d="M8 9V23M14 9V23M20 9V23M26 9V23M32 9V23" stroke-width="3"/>',
+ wheels:'<circle cx="11" cy="16" r="9"/><circle cx="29" cy="16" r="9"/><circle cx="11" cy="16" r="3" fill="#ccc"/><circle cx="29" cy="16" r="3" fill="#ccc"/>'
+}
 export function thumbnail({type,color}){
+ const icon=symbols[profile(type)?.[0]]
+ if(icon)return '<svg aria-hidden="true" viewBox="0 0 40 32" fill="'+color+'" stroke="#39271966" stroke-width="1.1">'+icon+'</svg>'
  const {w,d,h,kind}=parts[type]
  const H=h*4,L=kind==='Eğim'?3:H
  const point=(x,z,y)=>[(x-z)*14,(x+z)*7-y]

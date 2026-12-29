@@ -293,6 +293,49 @@ Kaptan kamerası|Captain camera
 18/20 · Kaptan köşkü|18/20 · Bridge
 19/20 · İkiz bacalar|19/20 · Twin funnels
 20/20 · Su kaydırağı|20/20 · Water slide
+Sonbahar Dağ Evi|Autumn Chalet
+Evi izle|View chalet
+Hareketi durdur|Pause movement
+Hareketi başlat|Resume movement
+Alev|Flame
+Kütük|Log
+Pencere çerçevesi|Window frame
+Minder|Cushion
+Açık kitap|Open book
+Plak|Record
+Yapraklı dal|Leafy branch
+Yaprak|Leaf
+Fincan|Cup
+1/30 · Taş şömine|1/30 · Stone fireplace
+2/30 · Plak ve kitaplık|2/30 · Vinyl and books
+3/30 · Kahve ve mutfak|3/30 · Coffee kitchen
+4/30 · Ekose yatak odası|4/30 · Plaid bedroom
+5/30 · Ressamın atölyesi|5/30 · Painter’s studio
+6/30 · Çatı katı banyosu|6/30 · Loft bath
+7/30 · Kiremit çatı|7/30 · Clay tiles
+8/30 · Bakır alınlık|8/30 · Copper gable
+9/30 · Orman çatısı|9/30 · Forest roof
+10/30 · Sallanan koltuk|10/30 · Rocking chair
+11/30 · Veranda merdiveni|11/30 · Porch steps
+12/30 · Kahvaltı köşesi|12/30 · Breakfast nook
+13/30 · Cam sera|13/30 · Greenhouse
+14/30 · Taş patika|14/30 · Garden path
+15/30 · Nilüfer göleti|15/30 · Lily pond
+16/30 · Klasik otomobil|16/30 · Vintage car
+17/30 · Kamp ateşi|17/30 · Campfire
+18/30 · Sebze bahçesi|18/30 · Kitchen garden
+19/30 · Akçaağaç|19/30 · Maple tree
+20/30 · Altın kayın|20/30 · Golden beech
+21/30 · Dağ çamı|21/30 · Alpine pine
+22/30 · Kızıl meşe|22/30 · Red oak
+23/30 · Odunluk|23/30 · Wood store
+24/30 · Taş fırın|24/30 · Bread oven
+25/30 · Elma tezgâhı|25/30 · Apple stand
+26/30 · Bahçe çardağı|26/30 · Garden gazebo
+27/30 · Baca ve uyuyan kedi|27/30 · Chimney and sleepy cat
+28/30 · Dere kıyısı|28/30 · Creek bank
+29/30 · Ahşap köprü|29/30 · Footbridge
+30/30 · Kabak bostanı|30/30 · Pumpkin patch
 Dikey Yaşam Oteli|The Living Hotel
 Oteli durdur|Pause hotel
 Oteli çalıştır|Resume hotel
@@ -624,7 +667,7 @@ export function tr(value){
  if(value.startsWith('Oyun açılamadı.'))return 'Unable to start the game. Check the model and connection.'
  if(value.includes(' · '))return value.split(' · ').map(tr).join(' · ')
  if(value.includes('(auth/'))return 'Sign-in failed. Check Firebase Authentication. '+value.slice(value.indexOf('(auth/'))
- return value.replace(/^Oda (\d+)/,'Room $1').replace(/^Kat (\d+)/,'Layer $1').replace(/^(\d+(?: \/ \d+)?) parça$/,'$1 pieces').replace(/^(Küçük|Orta|Büyük|Tuğla|Plaka|Karo|Eğim|Yuvarlak|Tekerlek çifti|Çiçek|Sütun|Izgara|Kazan)(?= \d)/,k=>words.get(k)).replace(/ alındı$/,' picked up').replace(/ kaydedildi\.$/,' saved.').replace(/^%(\d+)$/,'$1%').replace(/^(\S )(.+)$/,(_,symbol,name)=>symbol+(words.get(name)||name))
+ return value.replace(/^Oda (\d+)/,'Room $1').replace(/^Kat (\d+)/,'Layer $1').replace(/^(\d+(?: \/ \d+)?) parça$/,'$1 pieces').replace(/^(Küçük|Orta|Büyük|Tuğla|Plaka|Karo|Eğim|Yuvarlak|Tekerlek çifti|Çiçek|Sütun|Izgara|Kazan|Alev|Kütük|Pencere çerçevesi|Minder|Açık kitap|Plak|Yapraklı dal|Yaprak|Fincan)(?= \d)/,k=>words.get(k)).replace(/ alındı$/,' picked up').replace(/ kaydedildi\.$/,' saved.').replace(/^%(\d+)$/,'$1%').replace(/^(\S )(.+)$/,(_,symbol,name)=>symbol+(words.get(name)||name))
 }
 const originals=new WeakMap()
 function localize(node){
