@@ -1,3 +1,4 @@
+import {gallery,roomCover} from './gallery.js'
 import {control,encodeModel,decodeModel} from './placement.js'
 import {remember,forget,recent,sweep,retiredRoom} from './recent.js?v=145'
 import {roomPieces} from './shared.js'
@@ -16,7 +17,18 @@ export function lobby(api){
  const settings={file:'free',env:0}
  let roomRule='relaxed',override
  const picker=control('roomRule',value=>{roomRule=value;sendSettings()})
+ el('roomGallery').onclick=()=>{
+  if(!room||room.owner!==room.uid||playing)return
+  gallery(models,m=>{
+   if(!room||room.owner!==room.uid||playing)return
+   el('roomModel').value=m?.file||'free'
+   el('modelMenu').close()
+   sendSettings()
+  },{room:true,current:settings.file})
+ }
  function updatePicker(){
+  el('roomGallery').disabled=room.owner!==room.uid
+  roomCover(models.find(m=>m.file===settings.file))
   if(settings.file==='free')el('roomRule').hidden=true
   else picker.show(roomRule,room.owner===room.uid,true)
  }
@@ -51,6 +63,7 @@ export function lobby(api){
  function roster(people,owner){
   el('eraseRoom').hidden=room.creator!==room.uid||people.length!==1
   const host=room.uid===owner
+  if(!host&&el('modelMenu').open)el('modelMenu').close()
   if(playing)api.showRule();else updatePicker()
   el('players').replaceChildren()
   for(const person of people){
@@ -151,6 +164,7 @@ export function lobby(api){
    el('room').hidden=false
    el('roomId').textContent='Oda '+room.code
    if(!carry)try{models=await library()}catch{error('Model listesi yüklenemedi.')}
+   el('roomModel').length=1
    for(const m of models)el('roomModel').add(new Option(m.pieces.length>=10000?'Mega Modeller · '+m.name:m.living?'Yaşayan Modeller · '+m.name:m.name,m.file))
    error('')
    room.listen()

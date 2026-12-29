@@ -1,5 +1,10 @@
 import {prefs} from './preferences.js'
-const words=new Map(`Ayarlar|Settings
+const words=new Map(`Tümü|All
+Sabit|Static
+Yaşayan|Living
+Model ara|Search models
+Eşleşen model yok.|No matching models.
+Ayarlar|Settings
 Nasıl oynamak istersin?|How would you like to play?
 İstediğin yapıyı özgürce kur.|Build anything you like.
 Model modu|Model mode

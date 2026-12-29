@@ -1,3 +1,4 @@
+import {gallery} from './gallery.js'
 import {cabin} from './cabin.js'
 import {cruise} from './cruise.js'
 import {hotel} from './hotel.js'
@@ -634,7 +635,7 @@ export function puzzle(build,api){
  }
  el('all').onclick=()=>{frame();if(compact.matches)fold(true)}
  el('fold').onclick=()=>fold(!guide.classList.contains('fold'))
- el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
+
  el('closeModels').onclick=()=>el('modelMenu').close()
  let items
  let menuId=0
@@ -644,6 +645,9 @@ export function puzzle(build,api){
   if(!resume){
    el('modelMenu').showModal()
    el('freeMode').hidden=!model
+   el('freeMode').textContent='Serbest moda dön'
+   el('freeMode').onclick=()=>{el('modelMenu').close();exit()}
+   el('galleryTools').hidden=true
    list.textContent='Modeller yükleniyor…'
   }
   try{
@@ -655,22 +659,11 @@ export function puzzle(build,api){
     start(item)
     return
    }
-   list.replaceChildren()
-   const living=items.filter(m=>m.living&&m.pieces.length<10000),mega=items.filter(m=>m.pieces.length>=10000)
-   for(const m of [...items.filter(m=>!m.living&&m.pieces.length<10000),...living,...mega]){
-    if(m===living[0]||m===mega[0]){
-     const title=document.createElement('strong')
-     title.textContent=m===mega[0]?'Mega Modeller':'Yaşayan Modeller'
-     list.append(title)
-    }
-    const button=document.createElement('button')
-    button.textContent=m.name+' · '+m.level+' · '+m.pieces.length+' parça'
-    button.onclick=()=>chooseRule(m,selected=>{
-     unlock()
-     try{start(m,null,null,selected);onPicked?.()}catch(e){list.textContent=e.message}
-    })
-    list.append(button)
-   }
+   if(!el('modelMenu').open)return
+   gallery(items,m=>chooseRule(m,selected=>{
+    unlock()
+    try{start(m,null,null,selected);onPicked?.()}catch(e){list.textContent=e.message}
+   }),{current:model?.file})
   }catch{if(resume){api.tell('Model açılamadı');return false}else list.textContent='Modeller açılamadı. Bağlantıyı kontrol edin.'}
  }
  el('models').onclick=()=>menu()

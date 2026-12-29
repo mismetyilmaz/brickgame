@@ -3,6 +3,8 @@ import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
 const symbols={
+ drum:'<ellipse cx="20" cy="24" rx="13" ry="5"/><rect x="7" y="8" width="26" height="16"/><ellipse cx="20" cy="8" rx="13" ry="5"/>',
+ column:'<rect x="14" y="4" width="12" height="24"/><rect x="11" y="3" width="18" height="4"/><rect x="11" y="25" width="18" height="4"/>',
  bean:'<ellipse cx="20" cy="16" rx="10" ry="14"/><path d="M20 2Q13 15 20 30" fill="none"/>',
  pop:'<circle cx="20" cy="12" r="10"/><circle cx="20" cy="12" r="6"/><path d="M19 22H21V31H19Z"/>',
  stick:'<rect x="16" y="2" width="8" height="28" rx="3"/>',
@@ -36,7 +38,7 @@ const symbols={
 }
 export function thumbnail({type,color}){
  const icon=symbols[profile(type)?.[0]]
- if(icon)return '<svg aria-hidden="true" viewBox="0 0 40 32" fill="'+color+'" stroke="#39271966" stroke-width="1.1">'+icon+'</svg>'
+ if(icon)return '<svg aria-hidden="true" viewBox="0 0 40 32" style="fill:'+color+';color:'+color+';stroke:#39271977;stroke-width:1.1">'+icon+'</svg>'
  const {w,d,h,kind}=parts[type]
  const H=h*4,L=kind==='Eğim'?3:H
  const point=(x,z,y)=>[(x-z)*14,(x+z)*7-y]

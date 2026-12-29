@@ -261,3 +261,9 @@ Mega Modeller bölümünde 67 kademelik, 1.041 katmanlı ve 14.011 parçalık bi
 Oyun içinde yalnızca yerleştirilen parçalar sergilenir. Preslerin hareketi görseldir. Bantta dolaşan çikolatalar biçim değiştirmez. Hediye kutuları ayrıca kurulur.
 
 Hızlı deneme için `?debug=1&kakao=1` ile açıp Hedefe tak düğmesine bas. Modelin 9. kademesi tamamlanır. Bant ve pres mesafelerini `node tests/chocolate.mjs` ile, 8111 portunda çalışan oyunun tarayıcı testini `python tests/kakao.py` ile çalıştır. Birlikte oynamadan önce database.rules.json dosyasını Realtime Database kurallarında yayımla. Bu model için yerleşim sınırı 225.000 ve düzenleme maskesi sınırı 3.503 karakterdir.
+
+## Görselli model seçimi
+
+Tek kişilik oyunda Model modu ile, bekleme odasında ise oda sahibi olarak Model seç düğmesiyle galeriyi aç. Sabit, Yaşayan ve Mega filtreleri ile listeyi daraltabilir, ad veya parça sayısıyla arama yapabilirsin. Yeni bir model için JSON dosyasıyla aynı kök ada sahip 480 × 320 piksel WebP görselini assets/models klasörüne ekleyebilirsin. Kapak bulunmazsa oyun varsayılan görseli kullanır.
+
+8111 portunda yerel sunucu çalışırken Playwright ile `python tests/gallery.py` ve `python tests/gallery-room.py` komutlarını çalıştır. İkinci test bağlantıyı tarayıcıda taklit eder ve Firebase'e yazmaz.
