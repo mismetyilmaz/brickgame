@@ -22,6 +22,8 @@ export function modelParts(map={}){
  styles=map
 }
 export function profile(type){
+ if(type===2&&styles[type]==='croissant')return ['croissant','Kruvasan']
+ if(type===4&&styles[type]==='bike')return ['bike','Bisiklet']
  if(type===35&&styles[type]==='cup')return ['cup','Fincan']
  const entry=profiles[type]
  return entry&&styles[type]===entry[0]?entry:null
@@ -47,6 +49,22 @@ export function geometry(type,covered=false){
    const a=i*Math.PI/4
    shapes.push(cylinder(.063,height-.24).translate(.41*Math.cos(a),.12,.41*Math.sin(a)))
   }
+ }
+ if(variant==='croissant'){
+  shapes.length=0
+  for(let i=-3;i<=3;i++){
+   const r=.46-.072*Math.abs(i)
+   shapes.push(new T.SphereGeometry(1,12,8).toNonIndexed().scale(.35,r,r*.83).rotateY(-i*.13).translate(i*.376,r,i*i*.059-.17))
+  }
+ }
+ if(variant==='bike'){
+  shapes.length=0
+  for(const x of [-1.9,1.9])shapes.push(new T.TorusGeometry(.89,.12,6,24).toNonIndexed().translate(x,1,0))
+  function bar(x,y,a,b){
+   shapes.push(new RoundedBoxGeometry(Math.hypot(a-x,b-y)+.12,.15,.24,1,.04).rotateZ(Math.atan2(b-y,a-x)).translate((x+a)/2,(y+b)/2,0))
+  }
+  bar(-1.9,1,-.68,2);bar(-1.9,1,0,1);bar(0,1,-.82,2.35);bar(-1.2,2.38,-.52,2.38)
+  bar(-.68,2,1.42,2);bar(0,1,1.42,2);bar(1.9,1,1.25,2.52);bar(1.2,2.5,1.8,2.5)
  }
  if(variant==='wheels'){
   shapes[0]=new RoundedBoxGeometry(1.96,height,.61,2,.05).translate(0,height/2,0)
@@ -116,7 +134,7 @@ export function geometry(type,covered=false){
   }
   shapes.push(new RoundedBoxGeometry(2.8,.22,.15,1,.045).translate(0,.13,0))
  }
- if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
+ if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup'&&variant!=='bike'&&variant!=='croissant')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
   shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):stud(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }

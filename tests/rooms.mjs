@@ -277,3 +277,15 @@ await update(0,1,{...p,x:60,z:60},true)
 await request(0,'',null)
 console.log('Dağ evi tahta ve sepet sınırları geçti')
 
+
+const paris={file:'classic:paris.json',env:0}
+await request(0,'',{owner:uid(0),creator:uid(0),created:{'.sv':'timestamp'},last:{'.sv':'timestamp'},seats:{a:users[0].seat},settings:paris,board:{rev:0}})
+await request(0,'/start',{...paris,layout:'0'.repeat(130000)})
+await request(0,'/arrangement','f'.repeat(2061),false)
+await request(0,'/arrangement','f'.repeat(2060))
+await request(0,'/locks/p1',uid(0))
+await update(0,1,{...p,x:64},false)
+await update(0,1,{...p,x:60,z:60},true)
+await request(0,'',null)
+console.log('Paris tahta ve sepet sınırları geçti')
+

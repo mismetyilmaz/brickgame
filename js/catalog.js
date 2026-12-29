@@ -3,6 +3,8 @@ import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
 const symbols={
+ bike:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="7"/><circle cx="31" cy="21" r="7"/><path d="M9 21L15 11H27L19 21H9M19 21L14 7H10M31 21L26 6H31"/></g>',
+ croissant:'<path d="M2 24Q4 5 20 5T38 24Q28 16 20 16T2 24M14 6L16 16M26 6L24 16"/>',
  flame:'<path d="M20 2 Q35 20 27 28 Q18 37 9 26 Q3 18 12 10 L15 18Z"/>',
  log:'<rect x="3" y="9" width="34" height="15" rx="7"/><circle cx="30" cy="16.5" r="6" fill="none"/>',
  pane:'<path fill-rule="evenodd" d="M2 6H38V26H2Z M5 9V23H18V9Z M22 9V23H35V9Z"/>',

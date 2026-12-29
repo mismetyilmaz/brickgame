@@ -293,6 +293,52 @@ Kaptan kamerası|Captain camera
 18/20 · Kaptan köşkü|18/20 · Bridge
 19/20 · İkiz bacalar|19/20 · Twin funnels
 20/20 · Su kaydırağı|20/20 · Water slide
+Paris Sokağı|Paris Street
+Sokağı izle|View street
+Kruvasan|Croissant
+Bisiklet|Bicycle
+1/42 · Dört ray kesimi|1/42 · Tram tracks
+2/42 · Kiraz tramvayı|2/42 · Cherry tram
+3/42 · Pastane|3/42 · Bakery
+4/42 · Çizgili tente|4/42 · Striped awning
+5/42 · Piyanistin salonu|5/42 · Piano salon
+6/42 · Sardunya balkonu|6/42 · Geranium balcony
+7/42 · Dans salonu|7/42 · Dance hall
+8/42 · Arduvaz çatı|8/42 · Slate roof
+9/42 · Çiçekçi|9/42 · Florist
+10/42 · Gül sundurması|10/42 · Rose canopy
+11/42 · Terzi odası|11/42 · Tailor’s room
+12/42 · Sarmaşık balkon|12/42 · Ivy balcony
+13/42 · Kış bahçesi|13/42 · Conservatory
+14/42 · Bakır çatı|14/42 · Copper roof
+15/42 · Sahaf|15/42 · Bookshop
+16/42 · Kitap vitrini|16/42 · Book display
+17/42 · Yazarın çalışma odası|17/42 · Writer’s study
+18/42 · Okuma balkonu|18/42 · Reading balcony
+19/42 · Harita odası|19/42 · Map room
+20/42 · Çatı pencereleri|20/42 · Dormers
+21/42 · Kafe|21/42 · Café
+22/42 · Kahve terası|22/42 · Coffee terrace
+23/42 · Fotoğraf stüdyosu|23/42 · Photo studio
+24/42 · Mavi balkon|24/42 · Blue balcony
+25/42 · Ressamın çatı katı|25/42 · Artist’s loft
+26/42 · Paris bacaları|26/42 · Paris chimneys
+27/42 · Gazete büfesi|27/42 · News kiosk
+28/42 · Taş çeşme|28/42 · Stone fountain
+29/42 · Park ve banklar|29/42 · Pocket park
+30/42 · Sokak piyanosu|30/42 · Street piano
+31/42 · Kruvasan fırını|31/42 · Croissant oven
+32/42 · Çay salonu|32/42 · Tea room
+33/42 · Misafir odası|33/42 · Guest room
+34/42 · Kubbeli kule|34/42 · Copper dome
+35/42 · Kestane ağacı|35/42 · Chestnut
+36/42 · Bisiklet parkı|36/42 · Cycle stand
+37/42 · Plakçı|37/42 · Record store
+38/42 · Radyo odası|38/42 · Radio room
+39/42 · Teraryum|39/42 · Terrarium
+40/42 · Lacivert kule|40/42 · Midnight tower
+41/42 · Çınar ağacı|41/42 · Plane tree
+42/42 · Çiçek pazarı|42/42 · Flower market
 Sonbahar Dağ Evi|Autumn Chalet
 Evi izle|View chalet
 Hareketi durdur|Pause movement

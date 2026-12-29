@@ -4,13 +4,17 @@ import {structure} from './windmill.js'
 import {prefs} from './preferences.js'
 import {unit} from './bricks.js'
 
-const titles=["Taş şömine", "Plak ve kitaplık", "Kahve ve mutfak", "Ekose yatak odası", "Ressamın atölyesi", "Çatı katı banyosu", "Kiremit çatı", "Bakır alınlık", "Orman çatısı", "Sallanan koltuk", "Veranda merdiveni", "Kahvaltı köşesi", "Cam sera", "Taş patika", "Nilüfer göleti", "Klasik otomobil", "Kamp ateşi", "Sebze bahçesi", "Akçaağaç", "Altın kayın", "Dağ çamı", "Kızıl meşe", "Odunluk", "Taş fırın", "Elma tezgâhı", "Bahçe çardağı", "Baca ve uyuyan kedi", "Dere kıyısı", "Ahşap köprü", "Kabak bostanı"]
+const chaletTitles=["Taş şömine", "Plak ve kitaplık", "Kahve ve mutfak", "Ekose yatak odası", "Ressamın atölyesi", "Çatı katı banyosu", "Kiremit çatı", "Bakır alınlık", "Orman çatısı", "Sallanan koltuk", "Veranda merdiveni", "Kahvaltı köşesi", "Cam sera", "Taş patika", "Nilüfer göleti", "Klasik otomobil", "Kamp ateşi", "Sebze bahçesi", "Akçaağaç", "Altın kayın", "Dağ çamı", "Kızıl meşe", "Odunluk", "Taş fırın", "Elma tezgâhı", "Bahçe çardağı", "Baca ve uyuyan kedi", "Dere kıyısı", "Ahşap köprü", "Kabak bostanı"]
 // Origin of each assembly in stud coordinates and plate heights.
-const origins=[[-30, 0, -23], [-10, 0, -23], [10, 0, -23], [-30, 39, -23], [-10, 39, -23], [10, 39, -23], [-30, 78, -23], [-10, 78, -23], [10, 78, -23], [-30, 0, -9], [-10, 0, -9], [10, 0, -9], [-30, 0, -1], [-10, 0, -1], [10, 0, -1], [-30, 0, 13], [-10, 0, 13], [10, 0, 13], [-44, 0, -20], [30, 0, -20], [-44, 0, 1], [30, 0, 1], [-44, 0, -6], [30, 0, -6], [30, 0, 15], [-44, 0, 15], [-21, 111, -22], [-30, 0, 27], [-10, 0, 27], [10, 0, 27]]
+const chaletOrigins=[[-30, 0, -23], [-10, 0, -23], [10, 0, -23], [-30, 39, -23], [-10, 39, -23], [10, 39, -23], [-30, 78, -23], [-10, 78, -23], [10, 78, -23], [-30, 0, -9], [-10, 0, -9], [10, 0, -9], [-30, 0, -1], [-10, 0, -1], [10, 0, -1], [-30, 0, 13], [-10, 0, 13], [10, 0, 13], [-44, 0, -20], [30, 0, -20], [-44, 0, 1], [30, 0, 1], [-44, 0, -6], [30, 0, -6], [30, 0, 15], [-44, 0, 15], [-21, 111, -22], [-30, 0, 27], [-10, 0, 27], [10, 0, 27]]
 const el=id=>document.getElementById(id)
-export function cabin(pieces,refresh){
+const streetTitles=["Dört ray kesimi", "Kiraz tramvayı", "Pastane", "Çizgili tente", "Piyanistin salonu", "Sardunya balkonu", "Dans salonu", "Arduvaz çatı", "Çiçekçi", "Gül sundurması", "Terzi odası", "Sarmaşık balkon", "Kış bahçesi", "Bakır çatı", "Sahaf", "Kitap vitrini", "Yazarın çalışma odası", "Okuma balkonu", "Harita odası", "Çatı pencereleri", "Kafe", "Kahve terası", "Fotoğraf stüdyosu", "Mavi balkon", "Ressamın çatı katı", "Paris bacaları", "Gazete büfesi", "Taş çeşme", "Park ve banklar", "Sokak piyanosu", "Kruvasan fırını", "Çay salonu", "Misafir odası", "Kubbeli kule", "Kestane ağacı", "Bisiklet parkı", "Plakçı", "Radyo odası", "Teraryum", "Lacivert kule", "Çınar ağacı", "Çiçek pazarı"]
+const streetOrigins=[[-40, 0, 0], [-8, 3, 0], [-40, 0, -24], [-40, 0, -10], [-40, 36, -24], [-40, 42, -10], [-40, 72, -24], [-40, 108, -24], [-20, 0, -24], [-20, 0, -10], [-20, 36, -24], [-20, 42, -10], [-20, 72, -24], [-20, 108, -24], [0, 0, -24], [0, 0, -10], [0, 36, -24], [0, 42, -10], [0, 72, -24], [0, 108, -24], [20, 0, -24], [20, 0, -10], [20, 36, -24], [20, 42, -10], [20, 72, -24], [20, 108, -24], [-40, 0, 4], [-20, 0, 4], [0, 0, 4], [20, 0, 4], [-60, 0, -24], [-60, 36, -24], [-60, 72, -24], [-60, 108, -24], [-60, 0, -10], [-60, 0, 4], [40, 0, -24], [40, 36, -24], [40, 72, -24], [40, 108, -24], [40, 0, -10], [40, 0, 4]]
+export function cabin(pieces,refresh,street=false){
+ const titles=street?streetTitles:chaletTitles,origins=street?streetOrigins:chaletOrigins
+ const watchLabel=street?'Sokağı izle':'Evi izle'
  const world=new T.Group()
- world.name='Sonbahar Dağ Evi'
+ world.name=street?'Paris Sokağı':'Sonbahar Dağ Evi'
  const rows=titles.map((_,i)=>pieces.filter(p=>p.phase===i+1))
  const stages=new Map(),motion=new Map()
  const material=new T.MeshStandardMaterial({roughness:.4})
@@ -28,17 +32,19 @@ export function cabin(pieces,refresh){
    groups.get(key).push(p)
   }
   for(const [key,group] of groups){
+   // Four strips stacked on the build board form one continuous track.
+   const strip=key.startsWith('rail')?Number(key.slice(4)):0
    const [x,y,z]=key==='cat'?[-31,4,-14]:origins[i]
    const flame=['fire','oven','embers'].includes(key)
    const mesh=structure(group,flame?glow:material)
    const pivot=new T.Group()
    // The local work area starts at x=22, z=40 on the 64-stud board.
    const [cx,cy,cz]=key==='disc'?[15,15,5]:key==='chair'?[10,3,3]:[0,Math.min(...group.map(p=>p.y)),0]
-   pivot.position.set(x+cx,(y+cy)*unit,z+cz)
+   pivot.position.set(x+cx+strip*20,(y+cy)*unit,z+cz-strip*5)
    mesh.position.set(10-cx,-cy*unit,-8-cz)
    pivot.name=key
    pivot.add(mesh);stage.add(pivot)
-   if(key!=='fixed')motion.set(key,pivot)
+   if(key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
   }
   stages.set(i,stage);world.add(stage)
  }
@@ -49,7 +55,8 @@ export function cabin(pieces,refresh){
  }
  function animate(){
   for(const [key,pivot] of motion){
-   if(key==='disc')pivot.rotation.y=-t*3.49
+   if(key==='tram')pivot.position.x=-8+32*Math.sin(t*.34)
+   else if(key==='disc')pivot.rotation.y=-t*3.49
    else if(key==='chair')pivot.rotation.x=.05*Math.sin(t*1.25)
    else if(key==='cat')pivot.scale.y=1+.043*Math.sin(t*2.1)
    else pivot.scale.y=1+.16*Math.sin(t*7)+.1*Math.sin(t*11)
@@ -58,7 +65,7 @@ export function cabin(pieces,refresh){
  }
  function resetWatch(){
   restore=null
-  watch.textContent='Evi izle'
+  watch.textContent=watchLabel
  }
  return {
   setup(){
@@ -73,10 +80,11 @@ export function cabin(pieces,refresh){
     }else{
      restore={eye:camera.position.clone(),at:controls.target.clone(),zoom:camera.zoom}
      watch.textContent='İnşaata dön'
-     const h=(phase<=4?14:phase<=7?26:38)*world.scale.y
-     controls.target.set(phase===2?-20*world.scale.x:0,h/2,world.position.z-15*world.scale.z)
+     const h=street?50*world.scale.y:(phase<=4?14:phase<=7?26:38)*world.scale.y
+     if(street)controls.target.set(0,phase<=3?2:h/2,world.position.z-(phase<=3?0:6)*world.scale.z)
+     else controls.target.set(phase===2?-20*world.scale.x:0,h/2,world.position.z-15*world.scale.z)
      camera.position.copy(controls.target).add(new T.Vector3(7,12,82))
-     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((phase===2?26:64)*world.scale.x)))
+     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((street?(phase>31?126:88):phase===2?26:64)*world.scale.x)))
     }
     camera.updateProjectionMatrix();controls.update();refresh()
    }
@@ -84,7 +92,7 @@ export function cabin(pieces,refresh){
   resetWatch(){resetWatch();shift=0},
   get phase(){return phase},
   get stage(){return rows[phase-1]},
-  get label(){return phase+'/30 · '+titles[phase-1]},
+  get label(){return phase+'/'+rows.length+' · '+titles[phase-1]},
   active:id=>!done&&pieces[id]?.phase===phase,
   clear:p=>p.z>=36,
   change(missing,placedAt){
@@ -96,7 +104,7 @@ export function cabin(pieces,refresh){
    for(let i=0;i<count;i++)if(!stages.has(i))assemble(i,placedAt)
    previous=shift=0
    resetWatch();watch.hidden=pause.hidden=count===0
-   world.scale.setScalar(done?.68:.49)
+   world.scale.setScalar(street?(done?.5:.42):done?.68:.49)
    world.position.z=done?-4:-17
    animate();renderer.shadowMap.needsUpdate=true
    return true

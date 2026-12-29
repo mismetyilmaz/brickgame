@@ -239,3 +239,11 @@ Hızlı test için tek kişilik modda `?debug=1&cruise=1` adresini açıp **Hede
 Hızlı deneme için `?debug=1&cabin=1` ile aç. İkinci kademenin son parçasını Hedefe tak ile yerleştir. Tam görünüm için test panelindeki Modeli tamamla seçeneğini kullan. Birlikte oynamadan önce güncel database.rules.json dosyasını Realtime Database kurallarında yayımla.
 
 `node tests/models.mjs` ile modelleri doğrula. Tarayıcı testi için proje kökünde `python -m http.server 8111` çalıştır ve ayrı terminalde Playwright kurulu Python ile `python tests/cabin.py` çalıştır.
+
+## Paris Sokağı
+
+Yaşayan Modeller bölümündeki Paris Sokağı 42 kademeden, 650 katmandan ve 8.237 parçadan oluşur. İlk kademedeki dört ray bölümünü yan yana birleştiren oyun, ikinci kademede kurduğun tramvayı hatta çıkarır. Sonraki kademelerde pastaneyi, çiçekçiyi, sahafı, kafeyi, üst katları ve sokağın iki ucunu inşa edersin. Hareketli tramvay dahil sokaktaki bütün parçalar oyuncunun yerleştirdiği parçalardır.
+
+Sokağı izle ile tamamlanan bölümleri inceleyebilir, İnşaata dön ile önceki kamera konumuna dönebilirsin. Hareketi durdur tramvayı duraklatır. Hızlı test için `?debug=1&paris=1` ile aç ve Hedefe tak düğmesine bas. İkinci kademenin ardından tramvay hareket etmeli. Sunucu 8111 portunda çalışırken `python tests/paris.py` ile kademe geçişini ve tamamlanmış modeldeki tüm parça türlerini, renklerini ve adetlerini doğrulayabilirsin.
+
+Birlikte oynamak için güncel database.rules.json dosyasını Realtime Database kurallarında yayımla. Paris için yerleşim sınırı 130.000, düzenleme maskesi sınırı 2.060 karakterdir.
