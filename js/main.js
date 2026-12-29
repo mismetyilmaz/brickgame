@@ -323,6 +323,7 @@ const studio=workshop(build,()=>{
 const testing=new URLSearchParams(location.search).get('debug')==='1'
 const game=puzzle(build,{
  testing,
+ install:marker=>shared.install(marker),
  choice,landed,lift,floatPicked,pack:(id,action)=>shared.pack(id,action),busy:()=>!!shared?.busy,locked:id=>locked['p'+id],take:id=>{shared?.hold(id);online?.push()},refresh:()=>{dirty=true},tell:report,reset:()=>{
   anchor={y:0,pointAt:()=>({x:0,z:0})}
   cancel('place')
@@ -414,6 +415,7 @@ if(testing){
   if(model)game.start(model,layout,room,rule)
   else{setSize(freeSize);fitBoard();cancel('place')}
   shared=share(build,room,model?.pieces,{
+   closesStage:game.closesStage,
    tell:report,cancel:message=>cancel('place',message),
    refresh(){
     if(moving&&!build.board.includes(moving)||selected&&!build.board.includes(selected)||game.held!=null&&build.board.some(p=>p.id===game.held))cancel('place')

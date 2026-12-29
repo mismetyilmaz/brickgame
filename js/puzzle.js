@@ -269,7 +269,7 @@ export function puzzle(build,api){
   mill?.resetWatch?.()
   stop?.()
   if(loose.length)extent=Math.max(size*.72,...loose.filter(m=>m.visible).map(m=>Math.hypot(m.position.x,m.position.z)))+2
-  if(mill?.assembling||model?.living==='clock'&&mill?.phase===4&&!loose.some(m=>m.visible)){mill.focus();return}
+  if(mill?.pending||mill?.assembling||model?.living==='clock'&&mill?.phase===4&&!loose.some(m=>m.visible)){mill.focus();return}
   home()
   if(inside){
    camera.position.set(0,36,14).setLength(camera.position.length())
@@ -329,7 +329,7 @@ export function puzzle(build,api){
  function start(data,layout,room,selectedRule){
   if(!model)free={size,build:{board:build.board,past:build.past,future:build.future},choice:{...api.choice}}
   const old=size
-  let slots
+  let slots,mounted
   try{
    setSize(data.size)
    check(data)
@@ -354,6 +354,7 @@ export function puzzle(build,api){
      slots=scatter(pieces,size,mask)
     }
     const board=savedPieces(data,saved)
+    if(board.length)mounted=saved.mounted
     const ids=new Set()
     if(board.every(p=>Number.isInteger(p.id)&&pieces[p.id]&&same(p,pieces[p.id])&&!ids.has(p.id)&&ids.add(p.id)))build.board=board
     if(Array.isArray(saved.basket)&&saved.signature===JSON.stringify(pieces))
@@ -376,6 +377,11 @@ export function puzzle(build,api){
    mill=model.living==='wizard'?cabin(pieces,api.refresh,'wizard',model.assemblies):model.living==='kakao'?cabin(pieces,api.refresh,'kakao'):model.living==='ame'?cabin(pieces,api.refresh,'ame'):model.living==='paris'?cabin(pieces,api.refresh,true):model.living==='cabin'?cabin(pieces,api.refresh):model.living==='cruise'?cruise(pieces,api.refresh):model.living==='hotel'?hotel(pieces,api.refresh):model.living==='tower'?tower(pieces,api.refresh):model.living==='valley'?valley(pieces,api.refresh):model.living==='port'?port(pieces,api.refresh):model.living==='flight'?flight(pieces,api.refresh):model.living==='aquarium'?ocean(pieces):model.living==='tree'?tree(pieces):model.living==='alps'?alps(pieces):model.living==='marble'?marble(pieces):model.living==='sky'?sky(pieces):model.living==='factory'?factory(pieces):model.living==='park'?park(pieces):model.living==='train'?train(pieces,install,api.refresh,()=>stop?.()):windmill(pieces,install,api.refresh,model.living)
    build.scope=(board,p)=>board.filter(q=>pieces[q.id]?.phase===pieces[p.id]?.phase)
    mini(pieces.filter(p=>p.phase===1))
+   mill.manual?.(mounted,room,marker=>{
+    if(room)return api.install(marker)
+    savedBoard=null
+    api.reset()
+   })
    mill.setup()
   }else stageGuide()
   for(const [id,p] of pieces.entries()){
@@ -410,7 +416,7 @@ export function puzzle(build,api){
  function save(){
   if(api.testing||savedBoard===build.board)return
   try{
-   localStorage.setItem(key(),JSON.stringify({rule,name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
+   localStorage.setItem(key(),JSON.stringify({mounted:mill?.mounted,rule,name:model.name,signature:JSON.stringify(pieces),mask,basket,board:build.board}))
    localStorage.setItem('pitpit:active',model.file)
    savedBoard=build.board
   }catch{el('instruction').textContent='Model kaydedilemedi.'}
@@ -470,7 +476,7 @@ export function puzzle(build,api){
    const candidates=loose.filter(m=>active(m.userData.slot)&&!used.has(m.userData.slot)&&same(goal,pieces[m.userData.slot]))
    source=candidates.find(m=>!guarded(m.userData.slot)&&!api.locked(m.userData.slot))||candidates.find(m=>guarded(m.userData.slot))
   }
-  const complete=done===pieces.length
+  const complete=done===pieces.length&&!mill?.pending
   el('progress').textContent=(mill?el('phase').textContent:model.name)+' · %'+Math.floor(done*100/pieces.length)
   const percent=Math.floor(done*100/pieces.length)
   const indicator=el('mobilePercent')
@@ -668,10 +674,18 @@ export function puzzle(build,api){
  }
  el('models').onclick=()=>menu()
  const game={
+  closesStage(board,after){
+   if(!mill?.manual||!after)return false
+   const phase=pieces[after.id].phase
+   const placed=new Map()
+   for(const p of board)if(pieces[p.id].phase===phase)placed.set(cell(p),p)
+   return pieces.every(p=>p.phase!==phase||placed.has(cell(p))&&matches(p,placed.get(cell(p))))
+  },
   testState(snapshot){
    if(!api.testing||session||!model)return
    if(snapshot.board){
     stop?.();stop=null
+    mill?.checkpoint?.()
     build.board=snapshot.board
     build.past=[];build.future=[]
     completed=false

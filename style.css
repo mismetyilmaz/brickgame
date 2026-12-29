@@ -553,3 +553,13 @@ body.diving>:not(canvas,dialog,script){visibility:hidden}
  #modelList{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
  #freeMode{position:absolute;right:72px;top:8px;width:auto;margin:0}
 }
+
+body.mounting > :not(canvas,dialog){visibility:hidden}
+dialog#assembly[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:none;box-shadow:none;animation:none;outline:none;cursor:grab;touch-action:none;overflow:hidden;border-radius:0}
+#assembly::backdrop{background:transparent}
+#assembly div,#assembly p{position:absolute;left:50%;transform:translateX(-50%);background:#fff9ed;border-radius:24px;box-shadow:0 4px 14px #52321433;width:max-content;max-width:94%;margin:0}
+#assembly div{top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px}
+#assembly button{font-size:23px;border-radius:50%}
+#assembly p{bottom:max(8px,env(safe-area-inset-bottom));padding:9px 15px;text-align:center;pointer-events:none}
+#assembly i{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:50px;height:50px;border:3px dashed #fff9ed;border-radius:50%;box-shadow:0 0 16px #ffefab;background:#ffdc8644;pointer-events:none}
+#assembly.ready i{background:#6ee9b955;border-style:solid;box-shadow:0 0 18px #52ebbd}

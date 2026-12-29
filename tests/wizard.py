@@ -19,6 +19,12 @@ with sync_playwright() as pw:
   window.pose=()=>[camera.zoom,...camera.position.clone().sub(controls.target).normalize().toArray(),...controls.target.toArray()]
  }""")
  p.click('#models')
+ p.wait_for_selector('#assembly')
+ p.mouse.move(195,560)
+ p.mouse.down()
+ p.mouse.move(195,272,steps=5)
+ p.mouse.up()
+ p.wait_for_selector('#assembly',state='detached')
  p.evaluate("window.lift=buyu.getObjectByName('drBody')")
  assert p.inner_text('#phase').startswith('45/71')
  p.click('#fold')

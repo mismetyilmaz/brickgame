@@ -1,3 +1,4 @@
+import {assembly} from './assembly.js'
 import {animateWizard} from './wizard.js'
 import {animateCandy} from './chocolate.js'
 import * as T from 'three'
@@ -30,7 +31,8 @@ export function cabin(pieces,refresh,street=false,plan){
  const pause=el('pauseMill'),watch=el('followTrain')
  let phase=0,done=false,t=0,last=-1,paused=false,night,restore,shift=0,previous=0
  // Only committed bricks produce geometry. Motion metadata describes pivots, never props.
- function assemble(i,placedAt){
+ let mounted,placement,install,online
+ function assemble(i,placedAt,preview=false){
   const stage=new T.Group(),groups=new Map()
   stage.name=titles[i]
   for(const target of rows[i]){
@@ -57,8 +59,9 @@ export function cabin(pieces,refresh,street=false,plan){
    if(cocoa||magic)pivot.userData.home=pivot.position.clone()
    pivot.name=key
    pivot.add(mesh);stage.add(pivot)
-   if(key!=='light'&&key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
+   if(!preview&&key!=='light'&&key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
   }
+  if(preview)return stage
   stages.set(i,stage);world.add(stage)
  }
  function release(i,stage){
@@ -103,6 +106,15 @@ export function cabin(pieces,refresh,street=false,plan){
   watch.textContent=watchLabel
  }
  return {
+  manual(count,room,fn){
+   mounted=Number.isInteger(count)&&count>=0?count:undefined
+   online=!!room
+   install=fn
+  },
+  checkpoint(){mounted=undefined},
+  get mounted(){return mounted},
+  get pending(){return !!placement},
+  focus(){placement?.focus()},
   setup(){
    scene.add(world)
    pause.hidden=false
@@ -131,20 +143,35 @@ export function cabin(pieces,refresh,street=false,plan){
   get phase(){return phase},
   get stage(){return rows[phase-1]},
   get label(){return phase+'/'+rows.length+' · '+titles[phase-1]},
-  active:id=>!done&&pieces[id]?.phase===phase,
+  active:id=>!placement&&!done&&pieces[id]?.phase===phase,
   clear:p=>p.z>=36,
   change(missing,placedAt){
    const next=missing.values().next().value?.phase||rows.length
-   if(next===phase&&done===!missing.size)return false
-   phase=next;done=!missing.size
-   const count=done?phase:phase-1
+   const built=missing.size?next-1:rows.length
+   // Old saves have no mounting checkpoint. Keep their finished sections in place.
+   const marker=online&&built?rows[built-1].map(placedAt).find(p=>p.stamp?.startsWith('fit:')):null
+   if(online)mounted=built-(marker?1:0)
+   else mounted=install?Math.min(built,mounted??built):built
+   const waiting=mounted<built,count=mounted
+   const current=waiting?count+1:next,finished=!waiting&&!missing.size
+   if(current===phase&&done===finished&&waiting===!!placement)return false
+   placement?.dispose();placement=null
+   phase=current;done=finished
    for(const [i,stage] of stages)if(i>=count)release(i,stage)
    for(let i=0;i<count;i++)if(!stages.has(i))assemble(i,placedAt)
    previous=shift=0
    resetWatch();watch.hidden=pause.hidden=count===0
    world.scale.setScalar(street?(done?.5:.42):done?.68:.49)
    world.position.z=done?-4:magic?-22:cocoa?-20:japan?-20:-17
-   animate();renderer.shadowMap.needsUpdate=true
+   animate()
+   if(waiting){
+    const part=assemble(count,placedAt,true)
+    placement=assembly(world,part,phase+'/'+rows.length+' · '+titles[count],()=>{
+     if(!online)mounted++
+     return install(marker)
+    },refresh)
+   }
+   renderer.shadowMap.needsUpdate=true
    return true
   },
   followLayer(y){
@@ -153,6 +180,7 @@ export function cabin(pieces,refresh,street=false,plan){
    previous=y
   },
   tick(now){
+   if(placement)return placement.tick(now)
    const dark=scene.userData.environment===2
    if(last>=0&&now-last<32)return false
    if(last>=0&&!paused&&!prefs.reduced)t+=Math.min(.1,(now-last)/1000)
@@ -167,6 +195,7 @@ export function cabin(pieces,refresh,street=false,plan){
    return true
   },
   dispose(){
+   placement?.dispose()
    if(magic)friends.watchPlane(null)
    world.removeFromParent()
    for(const [i,stage] of stages)release(i,stage)

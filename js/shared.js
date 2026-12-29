@@ -60,8 +60,11 @@ export function share(build,room,targets,api){
    for(let attempt=0;attempt<4;attempt++){
     apply()
     const rev=state.rev
-    if(!test(before,after,build.board))throw Error('Tahta değişti. Hamle uygulanamadı.')
+    const next=test(before,after,build.board)
+    if(!next)throw Error('Tahta değişti. Hamle uygulanamadı.')
     try{
+     // The closing brick and its pending flag share one revision, even on retry.
+     if(after)after.stamp=(api.closesStage?.(next,after)?'fit:':'')+after.stamp.replace(/^fit:/,'')
      await room.commit(rev,key(id),wire(after))
      if(kind==='normal'){
       build.past.push({before,after})
@@ -92,6 +95,7 @@ export function share(build,room,targets,api){
   }
   const next=test(before,after,build.board)
   if(!next)return false
+  if(api.closesStage?.(next,after)&&!after.stamp.startsWith('fit:'))after.stamp='fit:'+after.stamp
   pending=true
   build.board=next
   submit(before,after,kind)
@@ -121,5 +125,22 @@ export function share(build,room,targets,api){
    api.refresh()
   }
  }
- return {receive,hold,pack,release(){if(!pending)release()},get busy(){return pending}}
+ async function install(marker){
+  if(pending||!room.connected)throw Error('offline')
+  pending=true
+  const id=key(marker.id)
+  let acquired=false
+  try{
+   acquired=await room.take(id)
+   if(!acquired)throw Error('busy')
+   if(state.pieces?.[id]?.stamp!==marker.stamp)throw Error('changed')
+   await room.commit(state.rev,id,wire({...marker,stamp:random()}))
+  }finally{
+   if(acquired)await room.drop(id).catch(()=>{})
+   pending=false
+   apply()
+   api.refresh()
+  }
+ }
+ return {receive,hold,pack,install,release(){if(!pending)release()},get busy(){return pending}}
 }

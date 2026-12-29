@@ -4,7 +4,7 @@ import {Build} from '../js/tools.js'
 
 let state={rev:0,pieces:{}}
 const locks=new Set(),peers=[]
-function client(){
+function client(closesStage){
  const build=new Build()
  const room={
   connected:true,
@@ -27,7 +27,7 @@ function client(){
   }
  }
  const errors=[]
- const peer=share(build,room,null,{cancel:msg=>errors.push(msg),refresh(){},tell:msg=>errors.push(msg)})
+ const peer=share(build,room,null,{closesStage,cancel:msg=>errors.push(msg),refresh(){},tell:msg=>errors.push(msg)})
  peers.push(peer)
  return {build,peer,errors}
 }
@@ -55,3 +55,23 @@ await settle()
 assert.equal(b.build.board.length,3)
 assert.equal(locks.size,0)
 console.log('Aynı hücrede çakışma, bağımsız eşzamanlı hamleler ve kişisel geri alma geçti')
+
+const c=client(()=>true)
+c.peer.receive(state)
+c.build.edit(null,{...p,z:9})
+await settle()
+const marker=a.build.board.find(q=>q.stamp.startsWith('fit:'))
+assert(marker)
+const late=client()
+late.peer.receive(state)
+assert.deepEqual(late.build.board,a.build.board)
+const rev=state.rev
+const result=await Promise.allSettled([late.peer.install(marker),b.peer.install(marker)])
+assert.equal(result.filter(r=>r.status==='fulfilled').length,1)
+assert.equal(state.rev,rev+1)
+assert.equal(locks.size,0)
+for(const peer of [a,b,c,late]){
+ assert.equal(peer.build.board.length,4)
+ assert(!peer.build.board.some(q=>q.stamp.startsWith('fit:')))
+}
+console.log('Bekleyen bölüm, geç katılım ve eşzamanlı montaj geçti')

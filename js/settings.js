@@ -87,7 +87,7 @@ export function settings(refresh){
  el('skip').onclick=el('begin').onclick=()=>tutorial.close()
  tutorial.onclose=()=>{try{localStorage.setItem('pitpit:tutorial','1')}catch{}}
  el('lobby').addEventListener('close',()=>{
-  try{if(!document.body.classList.contains('connected')&&!localStorage.getItem('pitpit:tutorial'))tutorial.showModal()}catch{}
+  try{if(!document.getElementById('assembly')&&!document.body.classList.contains('connected')&&!localStorage.getItem('pitpit:tutorial'))tutorial.showModal()}catch{}
  })
  document.body.classList.toggle('reduced',prefs.reduced)
  symbols()
