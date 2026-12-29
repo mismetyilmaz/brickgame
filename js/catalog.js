@@ -3,6 +3,12 @@ import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
 const symbols={
+ flask:'<path d="M15 3H25V7H23V12L34 26Q35 30 30 30H10Q5 30 6 26L17 12V7H15Z"/><path d="M11 20H29"/>',
+ candle:'<path d="M13 12H27V30H13ZM20 1Q30 11 20 11Q12 10 20 1"/>',
+ arch:'<path fill-rule="evenodd" d="M2 27V15A9 9 0 0 1 20 15A9 9 0 0 1 38 15V27ZM6 23H18V15A6 6 0 0 0 6 15ZM22 23H34V15A6 6 0 0 0 22 15Z"/>',
+ gear:'<circle cx="20" cy="16" r="11"/><circle cx="20" cy="16" r="5"/>'+Array.from({length:12},(_,i)=>'<rect x="18" y="2" width="4" height="5" transform="rotate('+i*30+' 20 16)"/>').join(''),
+ mushroom:'<path d="M2 24Q4 4 20 4T38 24Z"/><circle cx="16" cy="14" r="3" fill="white"/>',
+ wing:'<path d="M2 6H38Q19 16 29 25H2Z"/>',
  drum:'<ellipse cx="20" cy="24" rx="13" ry="5"/><rect x="7" y="8" width="26" height="16"/><ellipse cx="20" cy="8" rx="13" ry="5"/>',
  column:'<rect x="14" y="4" width="12" height="24"/><rect x="11" y="3" width="18" height="4"/><rect x="11" y="25" width="18" height="4"/>',
  bean:'<ellipse cx="20" cy="16" rx="10" ry="14"/><path d="M20 2Q13 15 20 30" fill="none"/>',

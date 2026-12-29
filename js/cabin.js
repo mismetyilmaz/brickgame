@@ -1,6 +1,7 @@
+import {animateWizard} from './wizard.js'
 import {animateCandy} from './chocolate.js'
 import * as T from 'three'
-import {scene,camera,controls,renderer} from './scene.js'
+import {scene,friends,camera,controls,renderer} from './scene.js'
 import {structure} from './windmill.js'
 import {prefs} from './preferences.js'
 import {unit} from './bricks.js'
@@ -15,12 +16,13 @@ const japanTitles=["Islak raylar", "Hemzemin geçit", "Makinist kabini", "Yolcu 
 const japanOrigins=[[-40, 0, 0], [-7, 0, -2], [-16, 3, 0], [0, 3, 0], [-40, 0, -28], [-40, 0, -14], [-40, 36, -28], [-40, 42, -14], [-40, 72, -28], [-40, 102, -28], [-40, 0, 6], [-20, 0, -28], [-20, 0, -14], [-20, 36, -28], [-20, 42, -14], [-20, 72, -28], [-20, 102, -28], [-20, 0, 6], [0, 0, -28], [0, 0, -14], [0, 36, -28], [0, 42, -14], [0, 72, -28], [0, 102, -28], [0, 0, 6], [20, 0, -28], [20, 0, -14], [20, 36, -28], [20, 42, -14], [20, 72, -28], [20, 102, -28], [20, 0, 6], [-60, 0, -28], [-60, 0, -14], [-60, 36, -28], [-60, 42, -14], [-60, 72, -28], [-60, 102, -28], [-60, 0, 6], [40, 0, -28], [40, 0, -14], [40, 36, -28], [40, 42, -14], [40, 72, -28], [40, 102, -28], [40, 0, 6], [-60, 0, 20], [-40, 0, 20], [-20, 0, 20], [0, 0, 20], [20, 0, 20], [40, 0, 20], [-60, 0, -2], [40, 0, -2], [-60, 0, -42], [40, 0, -42]]
 const cocoaTitles=["İlk tabletler", "Fıstıklı pralin", "Vişneli trüf", "Kakao değirmeni", "Bakır karıştırıcı", "Çilekli krema", "Tablet kalıbı", "Soğutma kalıbı", "Paketleme presi", "Kakao ambarı", "Süt tankı", "Şeker silosu", "Kakao vagonu", "Fındık vagonu", "Karamel vagonu", "Pasta vitrini", "Pasta kursu", "Çilekli kubbe", "Hediye dükkânı", "Kurdele odası", "Hediye çatısı", "Gofret fırını", "Sabah kahvesi", "Kremalı gofret", "Lokum tezgâhı", "Şeker kavanozları", "Ahududu şekeri", "Nane mutfağı", "Tadım salonu", "Yeşil çatı", "Kurabiye fırını", "Tarif kitaplığı", "Bisküvi damı", "Süt laboratuvarı", "Kontrol odası", "Soğutma kulesi", "Karamel kazanları", "Kalıp arşivi", "Bal peteği", "Kakao kavurma", "Kış bahçesi", "Kakao bacası", "Fındık ayıklama", "Şeker ustasının odası", "Kestane saçağı", "Ustanın mutfağı", "Fabrika sahibinin evi", "Şeker çarkının kaidesi", "Reçel atölyesi", "Pikap köşesi", "Yaban mersini terası", "Nane serası", "Camlı yemek odası", "Limonlu kule", "Bakır baca", "Vanilya bacası", "Dönen şeker çarkı", "Bitter baca", "Naneli baca", "Şeker bahçesi", "Çikolata mağazası", "Fabrika kapısı", "Küçük pastane", "Lolipop bahçesi", "Trüf sandıkları", "Tadım masaları", "Hediye deposu"]
 const cocoaOrigins=[[-30, 0, 0], [-10, 0, 0], [10, 0, 0], [-30, 0, -14], [-10, 0, -14], [10, 0, -14], [-30, 8, 0], [-10, 8, 0], [10, 8, 0], [-30, 0, -28], [-10, 0, -28], [10, 0, -28], [-30, 0, 12], [-10, 0, 12], [10, 0, 12], [-50, 0, 14], [-50, 36, 14], [-50, 72, 14], [30, 0, 14], [30, 36, 14], [30, 72, 14], [-50, 0, 0], [-50, 36, 0], [-50, 72, 0], [30, 0, 0], [30, 36, 0], [30, 72, 0], [-50, 0, -14], [-50, 36, -14], [-50, 72, -14], [30, 0, -14], [30, 36, -14], [30, 72, -14], [-50, 0, -28], [-50, 36, -28], [-50, 72, -28], [30, 0, -28], [30, 36, -28], [30, 72, -28], [-50, 0, -42], [-50, 36, -42], [-50, 72, -42], [-30, 0, -42], [-30, 36, -42], [-30, 72, -42], [-10, 0, -42], [-10, 36, -42], [-10, 72, -42], [10, 0, -42], [10, 36, -42], [10, 72, -42], [30, 0, -42], [30, 36, -42], [30, 72, -42], [-50, 93, -42], [-30, 93, -42], [-10, 93, -42], [10, 93, -42], [30, 93, -42], [-50, 0, 28], [-30, 0, 28], [-10, 0, 28], [10, 0, 28], [30, 0, 28], [-30, 0, 18], [-10, 0, 18], [10, 0, 18]]
-export function cabin(pieces,refresh,street=false){
+export function cabin(pieces,refresh,street=false,plan){
+ const magic=street==='wizard',target={position:new T.Vector3()}
  const japan=street==='ame',cocoa=street==='kakao'
- const titles=cocoa?cocoaTitles:japan?japanTitles:street?streetTitles:chaletTitles,origins=cocoa?cocoaOrigins:japan?japanOrigins:street?streetOrigins:chaletOrigins
- const watchLabel=cocoa?'Fabrikayı izle':street?'Sokağı izle':'Evi izle'
+ const titles=magic?plan.titles:cocoa?cocoaTitles:japan?japanTitles:street?streetTitles:chaletTitles,origins=magic?plan.origins:cocoa?cocoaOrigins:japan?japanOrigins:street?streetOrigins:chaletOrigins
+ const watchLabel=magic?'Evi izle':cocoa?'Fabrikayı izle':street?'Sokağı izle':'Evi izle'
  const world=new T.Group()
- world.name=cocoa?'Çikolata ve Şekerleme Fabrikası':japan?'Yağmurlu Japon Sokağı':street?'Paris Sokağı':'Sonbahar Dağ Evi'
+ world.name=magic?'Büyücünün Mekanik Evi':cocoa?'Çikolata ve Şekerleme Fabrikası':japan?'Yağmurlu Japon Sokağı':street?'Paris Sokağı':'Sonbahar Dağ Evi'
  const rows=titles.map((_,i)=>pieces.filter(p=>p.phase===i+1))
  const stages=new Map(),motion=new Map()
  const material=new T.MeshStandardMaterial({roughness:.4})
@@ -33,7 +35,7 @@ export function cabin(pieces,refresh,street=false){
   stage.name=titles[i]
   for(const target of rows[i]){
    const p=placedAt(target)
-   const key=target.motion||(japan&&target.type===35?'light':'fixed')
+   const key=target.motion||(magic&&target.type===0?'light':japan&&target.type===35?'light':'fixed')
    if(!groups.has(key))groups.set(key,[])
    groups.get(key).push(p)
   }
@@ -41,18 +43,18 @@ export function cabin(pieces,refresh,street=false){
    // Four strips stacked on the build board form one continuous track.
    const strip=key.startsWith('rail')?Number(key.slice(4)):0
    const [x,y,z]=key==='cat'?[-31,4,-14]:origins[i]
-   const flame=(japan&&group.every(p=>p.type===35))||['fire','oven','embers'].includes(key)
+   const flame=(magic&&key==='light')||(japan&&group.every(p=>p.type===35))||['fire','oven','embers'].includes(key)
    const mesh=structure(group,flame?glow:material)
    const pivot=new T.Group()
    // The local work area starts at x=22, z=40 on the 64-stud board.
-   const [cx,cy,cz]=key.startsWith('mix')?[10,16,7]:key==='spinner'?[10,78,7]:key==='disc'?[15,15,5]:key==='chair'?[10,3,3]:[0,Math.min(...group.map(p=>p.y)),0]
+   const [cx,cy,cz]=plan?.pivots[key]??(key.startsWith('mix')?[10,16,7]:key==='spinner'?[10,78,7]:key==='disc'?[15,15,5]:key==='chair'?[10,3,3]:[0,Math.min(...group.map(p=>p.y)),0])
    pivot.position.set(x+cx+strip*20,(y+cy)*unit,z+cz-strip*5)
    mesh.position.set(10-cx,-cy*unit,-8-cz)
    if(key.startsWith('gate')){
     pivot.position.y+=10*unit
     pivot.position.z-=2
    }
-   if(cocoa)pivot.userData.home=pivot.position.clone()
+   if(cocoa||magic)pivot.userData.home=pivot.position.clone()
    pivot.name=key
    pivot.add(mesh);stage.add(pivot)
    if(key!=='light'&&key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
@@ -66,7 +68,8 @@ export function cabin(pieces,refresh,street=false){
  }
  function animate(){
   for(const [key,pivot] of motion){
-   if(cocoa)animateCandy(key,pivot,t,Math.min(3,stages.size))
+   if(magic)animateWizard(key,pivot,t,motion.has('drHead'))
+   else if(cocoa)animateCandy(key,pivot,t,Math.min(3,stages.size))
    else if(key.startsWith('car')){
     const center=24*Math.tanh(2.6*Math.sin(t*.26))/Math.tanh(2.6)
     pivot.position.x=center+(key==='car0'?-16:0)
@@ -88,6 +91,11 @@ export function cabin(pieces,refresh,street=false){
    else if(key==='cat')pivot.scale.y=1+.043*Math.sin(t*2.1)
    else pivot.scale.y=1+.16*Math.sin(t*7)+.1*Math.sin(t*11)
   }
+  if(magic){
+   const flying=motion.has('drHead')&&!prefs.reduced
+   if(flying)motion.get('drBody').getWorldPosition(target.position)
+   friends.watchPlane(flying?target:null)
+  }
   glow.emissiveIntensity=japan?(night?.75:.18):(night?.88:.42)+.12*Math.sin(t*7)
  }
  function resetWatch(){
@@ -108,12 +116,13 @@ export function cabin(pieces,refresh,street=false){
      restore={eye:camera.position.clone(),at:controls.target.clone(),zoom:camera.zoom}
      watch.textContent='İnşaata dön'
      const h=street?50*world.scale.y:(phase<=4?14:phase<=7?26:38)*world.scale.y
-     if(cocoa)controls.target.set(phase<=3?-40+10*phase:0,phase<=16?3:h/2,world.position.z-(phase<=16?0:4)*world.scale.z)
+     if(magic)controls.target.set(0,16,world.position.z)
+     else if(cocoa)controls.target.set(phase<=3?-40+10*phase:0,phase<=16?3:h/2,world.position.z-(phase<=16?0:4)*world.scale.z)
      else if(japan)controls.target.set(0,phase<=5?2:h/2,world.position.z-(phase<=5?0:5)*world.scale.z)
      else if(street)controls.target.set(0,phase<=3?2:h/2,world.position.z-(phase<=3?0:6)*world.scale.z)
      else controls.target.set(phase===2?-20*world.scale.x:0,h/2,world.position.z-15*world.scale.z)
      camera.position.copy(controls.target).add(new T.Vector3(7,12,82))
-     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((cocoa?(phase<=16?68:110):japan?(phase<=5?86:126):street?(phase>31?126:88):phase===2?26:64)*world.scale.x)))
+     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((magic?137:cocoa?(phase<=16?68:110):japan?(phase<=5?86:126):street?(phase>31?126:88):phase===2?26:64)*world.scale.x)))
     }
     camera.updateProjectionMatrix();controls.update();refresh()
    }
@@ -134,7 +143,7 @@ export function cabin(pieces,refresh,street=false){
    previous=shift=0
    resetWatch();watch.hidden=pause.hidden=count===0
    world.scale.setScalar(street?(done?.5:.42):done?.68:.49)
-   world.position.z=done?-4:cocoa?-20:japan?-20:-17
+   world.position.z=done?-4:magic?-22:cocoa?-20:japan?-20:-17
    animate();renderer.shadowMap.needsUpdate=true
    return true
   },
@@ -158,6 +167,7 @@ export function cabin(pieces,refresh,street=false){
    return true
   },
   dispose(){
+   if(magic)friends.watchPlane(null)
    world.removeFromParent()
    for(const [i,stage] of stages)release(i,stage)
    material.dispose();glow.dispose()

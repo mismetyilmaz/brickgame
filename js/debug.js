@@ -185,6 +185,9 @@ export async function panel(game,build){
  configure()
  el('labBody').hidden=false
  const params=new URLSearchParams(location.search)
+ if(params.get('buyu')==='1'&&models.some(m=>m.living==='wizard')){
+  model.value='buyu.json';configure();stage.value='44';layers();run('last');return
+ }
  if(params.get('kakao')==='1'&&models.some(m=>m.living==='kakao')){
   model.value='kakao.json';configure();stage.value='9';layers();run('last');return
  }

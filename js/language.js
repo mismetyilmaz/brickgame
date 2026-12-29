@@ -298,6 +298,84 @@ Kaptan kamerası|Captain camera
 18/20 · Kaptan köşkü|18/20 · Bridge
 19/20 · İkiz bacalar|19/20 · Twin funnels
 20/20 · Su kaydırağı|20/20 · Water slide
+Büyücünün Mekanik Evi|Wizard’s Mechanical House
+Mum|Candle
+Kemerli pencere|Arched window
+Dişli|Gear
+Mantar şapkası|Mushroom cap
+Kanat|Wing
+İksir şişesi|Potion flask
+1/71 · İksir kazanı|1/71 · Potion cauldron
+2/71 · Şişeler ve tıpalar|2/71 · Bottles and corks
+3/71 · Ay terazisi|3/71 · Moon scales
+4/71 · Kristal laboratuvarı|4/71 · Crystal laboratory
+5/71 · Büyücünün odası|5/71 · Wizard’s chamber
+6/71 · Lavanta külahı|6/71 · Lavender spire
+7/71 · Dönen gizli kitaplık|7/71 · Secret bookcase
+8/71 · Şömine ve sallanan koltuk|8/71 · Fireside rocker
+9/71 · Gezgin merdiven|9/71 · Rolling ladder
+10/71 · Uyuyan kedi ve atlas|10/71 · Sleeping cat and atlas
+11/71 · Teleskop ve yıldız haritası|11/71 · Star charts and telescope
+12/71 · Güneş platformu|12/71 · Sun platform
+13/71 · Merkür|13/71 · Mercury
+14/71 · Venüs|14/71 · Venus
+15/71 · Dünya|15/71 · Earth
+16/71 · Mars|16/71 · Mars
+17/71 · Açılır kubbe|17/71 · Opening dome
+18/71 · Pirinç dişliler|18/71 · Brass gears
+19/71 · Sarkaç|19/71 · Pendulum
+20/71 · Guguk kuşu|20/71 · Cuckoo
+21/71 · Saat kadranı|21/71 · Clock face
+22/71 · Bakır külah|22/71 · Copper spire
+23/71 · Büyülü sera|23/71 · Enchanted glasshouse
+24/71 · Kapan çiçekleri|24/71 · Snap flowers
+25/71 · Mantar ormanı|25/71 · Mushroom grove
+26/71 · Yaprak çatı|26/71 · Leaf roof
+27/71 · Yumurta yuvası|27/71 · Egg nest
+28/71 · Ejderha hazinesi|28/71 · Dragon hoard
+29/71 · Kanat atölyesi|29/71 · Wing workshop
+30/71 · Ejderha tepesi|30/71 · Dragon peak
+31/71 · Batı köprüsü|31/71 · West bridge
+32/71 · Doğu köprüsü|32/71 · East bridge
+33/71 · Kütüphane geçidi|33/71 · Book crossing
+34/71 · Saat geçidi|34/71 · Clock crossing
+35/71 · Sera yolu|35/71 · Garden path
+36/71 · Yuva yolu|36/71 · Nest path
+37/71 · Sarmaşık geçidi|37/71 · Ivy crossing
+38/71 · Kızıl geçit|38/71 · Red crossing
+39/71 · Su çarkı|39/71 · Water wheel
+40/71 · Zümrüt gövde|40/71 · Emerald body
+41/71 · Kıvrık kuyruk|41/71 · Curled tail
+42/71 · Sol kanat|42/71 · Left wing
+43/71 · Sağ kanat|43/71 · Right wing
+44/71 · Boynuzlu baş|44/71 · Horned head
+45/71 · Ay taşı avlusu|45/71 · Moonstone court
+46/71 · Dilek kuyusu|46/71 · Wishing well
+47/71 · Şifalı otlar|47/71 · Medicinal plants
+48/71 · Mantar bahçesi|48/71 · Mushroom garden
+49/71 · Nilüferli gölet|49/71 · Lily pond
+50/71 · Kemerli köprü|50/71 · Arch bridge
+51/71 · Kristal dere|51/71 · Crystal brook
+52/71 · Baykuş kulübesi|52/71 · Owl cottage
+53/71 · Gümüş çam|53/71 · Silver pine
+54/71 · Kuzey feneri|54/71 · North beacon
+55/71 · Mor meşe|55/71 · Violet oak
+56/71 · Kristal madeni|56/71 · Crystal mine
+57/71 · Büyülü kovan|57/71 · Magic hive
+58/71 · İksir pazarı|58/71 · Potion market
+59/71 · Gül kemeri|59/71 · Rose arch
+60/71 · Kayıp parşömenler|60/71 · Lost scrolls
+61/71 · Peri sofrası|61/71 · Fairy banquet
+62/71 · Bakır atölye|62/71 · Copper shop
+63/71 · Kum saati|63/71 · Hourglass
+64/71 · Sis çeşmesi|64/71 · Mist fountain
+65/71 · Güneş bahçesi|65/71 · Sun garden
+66/71 · Kuş yemliği|66/71 · Bird feeder
+67/71 · Ay ışığı çardağı|67/71 · Moonlight gazebo
+68/71 · Batı kapısı|68/71 · West gate
+69/71 · Doğu kapısı|69/71 · East gate
+70/71 · Büyücü arşivi|70/71 · Arcane archive
+71/71 · Gök haritası|71/71 · Sky map
 Çikolata ve Şekerleme Fabrikası|Chocolate and Candy Factory
 Fabrikayı izle|View factory
 Şeker çubuğu|Candy stick

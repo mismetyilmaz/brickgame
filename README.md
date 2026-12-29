@@ -267,3 +267,11 @@ Hızlı deneme için `?debug=1&kakao=1` ile açıp Hedefe tak düğmesine bas. M
 Tek kişilik oyunda Model modu ile, bekleme odasında ise oda sahibi olarak Model seç düğmesiyle galeriyi aç. Sabit, Yaşayan ve Mega filtreleri ile listeyi daraltabilir, ad veya parça sayısıyla arama yapabilirsin. Yeni bir model için JSON dosyasıyla aynı kök ada sahip 480 × 320 piksel WebP görselini assets/models klasörüne ekleyebilirsin. Kapak bulunmazsa oyun varsayılan görseli kullanır.
 
 8111 portunda yerel sunucu çalışırken Playwright ile `python tests/gallery.py` ve `python tests/gallery-room.py` komutlarını çalıştır. İkinci test bağlantıyı tarayıcıda taklit eder ve Firebase'e yazmaz.
+
+## Büyücünün Mekanik Evi
+
+Mega Modeller bölümündeki ev 71 kademe, 903 katman ve 12.232 parçadan oluşur. Kazanı tamamlayınca karıştırıcı çalışır. Gözlemevinde her gezegen kendi kademesi bitince dönmeye başlar. Ejderhanın gövdesi, kuyruğu, iki kanadı ve başı 40–44. kademelerde yapılır. Uçuş sırasında masadaki kediyi seversen yeniden uyur. Hareketi durdur ve Evi izle düğmelerini kullanabilirsin.
+
+Hızlı deneme için `?debug=1&buyu=1` ile açıp Hedefe tak düğmesine bas. Ejderha havalanır ve avluya geçersin. Yerelde 8111 portunda oyun açıkken `python tests/wizard.py` ile kademe geçişini ve tamamlanan parçaların dökümünü kontrol edebilirsin. Tarayıcı testi ana sahnenin çizimini kapatarak nesne ve renkleri denetler. Modeldeki assemblies alanı, kademelerin yerlerini ve hareket merkezlerini tanımlar.
+
+Birlikte oynamadan önce güncel database.rules.json kurallarını yayımla. Bu modele özel yerleşim sınırı 195.000 karakter ve düzenleme maskesi sınırı 3.058 karakterdir.

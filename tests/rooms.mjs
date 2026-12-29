@@ -313,3 +313,15 @@ await update(0,1,{...p,x:60,z:60},true)
 await request(0,'',null)
 console.log('Çikolata fabrikası tahta ve sepet sınırları geçti')
 
+
+const buyu={file:'classic:buyu.json',env:0}
+await request(0,'',{owner:uid(0),creator:uid(0),created:{'.sv':'timestamp'},last:{'.sv':'timestamp'},seats:{a:users[0].seat},settings:buyu,board:{rev:0}})
+await request(0,'/start',{...buyu,layout:'0'.repeat(195000)})
+await request(0,'/arrangement','f'.repeat(3059),false)
+await request(0,'/arrangement','f'.repeat(3058))
+await request(0,'/locks/p1',uid(0))
+await update(0,1,{...p,x:64},false)
+await update(0,1,{...p,x:60,z:60},true)
+await request(0,'',null)
+console.log('Büyücü evi tahta ve sepet sınırları geçti')
+
