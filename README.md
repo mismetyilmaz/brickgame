@@ -247,3 +247,9 @@ Yaşayan Modeller bölümündeki Paris Sokağı 42 kademeden, 650 katmandan ve 8
 Sokağı izle ile tamamlanan bölümleri inceleyebilir, İnşaata dön ile önceki kamera konumuna dönebilirsin. Hareketi durdur tramvayı duraklatır. Hızlı test için `?debug=1&paris=1` ile aç ve Hedefe tak düğmesine bas. İkinci kademenin ardından tramvay hareket etmeli. Sunucu 8111 portunda çalışırken `python tests/paris.py` ile kademe geçişini ve tamamlanmış modeldeki tüm parça türlerini, renklerini ve adetlerini doğrulayabilirsin.
 
 Birlikte oynamak için güncel database.rules.json dosyasını Realtime Database kurallarında yayımla. Paris için yerleşim sınırı 130.000, düzenleme maskesi sınırı 2.060 karakterdir.
+
+## Yağmurlu Japon Sokağı
+
+Mega Modeller altında 56 kademede 839 katman ve 10.709 parça kurulur. Raylardan sonra geçit kollarını, makinist kabinini ve yolcu vagonunu yaparsın. Sıradaki bölümlerde ramen ocağı, hareketli sushi tezgâhı, gece marketi, evler, bahçeler, duraklar ve iki kule var. Sokağı izle ile tamamladığın bölümlere bakabilirsin. Hareketi durdur hem treni hem tabakları duraklatır. Gece ışığını ve yağmur sesini ortam menüsünden açabilirsin.
+
+Hızlı deneme için `?debug=1&ame=1` ile açıp Hedefe tak düğmesine bas. Sushi bandı 12. kademenin sonunda çalışır. `python tests/ame.py` testi 8111 portundaki yerel oyunda geçişi, kamerayı, hareketi ve bütün kademelerin parça dökümünü denetler. Birlikte oynamak için güncel database.rules.json dosyasını yayımla. Bu modele özel yerleşim sınırı 180.000 ve düzenleme maskesi sınırı 2.678 karakterdir.

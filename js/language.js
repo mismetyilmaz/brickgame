@@ -293,6 +293,71 @@ Kaptan kamerası|Captain camera
 18/20 · Kaptan köşkü|18/20 · Bridge
 19/20 · İkiz bacalar|19/20 · Twin funnels
 20/20 · Su kaydırağı|20/20 · Water slide
+Yağmurlu Japon Sokağı|Rainy Japanese Street
+Bambu|Bamboo
+Yemek çubuğu|Chopsticks
+Kâse|Bowl
+Suşi|Sushi
+Koi balığı|Koi
+Kâğıt fener|Paper lantern
+Şemsiye|Umbrella
+Kavisli kiremit|Curved tile
+1/56 · Islak raylar|1/56 · Rainy rails
+2/56 · Hemzemin geçit|2/56 · Level crossing
+3/56 · Makinist kabini|3/56 · Driver’s cab
+4/56 · Yolcu vagonu|4/56 · Passenger car
+5/56 · Ramen ocağı|5/56 · Ramen kitchen
+6/56 · Kırmızı noren|6/56 · Red noren
+7/56 · Tatami salonu|7/56 · Tatami lounge
+8/56 · Çamaşır balkonu|8/56 · Laundry
+9/56 · Çatı havalandırması|9/56 · Ventilation
+10/56 · Kızıl kiremit|10/56 · Vermilion roof
+11/56 · Sakura|11/56 · Sakura
+12/56 · Sushi mutfağı|12/56 · Sushi kitchen
+13/56 · Deniz fenerleri|13/56 · Sea lanterns
+14/56 · Futon odası|14/56 · Futon room
+15/56 · Asılı saksılar|15/56 · Hanging plants
+16/56 · Aşçının bahçesi|16/56 · Chef’s garden
+17/56 · Yeşim çatı|17/56 · Jade roof
+18/56 · Bambu korusu|18/56 · Bamboo grove
+19/56 · Gece marketi|19/56 · Night market
+20/56 · İçecek otomatı|20/56 · Drink dispenser
+21/56 · Retro konsol|21/56 · Retro console
+22/56 · Neon tabela|22/56 · Neon sign
+23/56 · Su deposu|23/56 · Water tank
+24/56 · Gece mavisi|24/56 · Night roof
+25/56 · Taş fenerler|25/56 · Stone lanterns
+26/56 · Manga dükkânı|26/56 · Manga shop
+27/56 · Oyun makineleri|27/56 · Arcade machines
+28/56 · Çizim masası|28/56 · Drawing desk
+29/56 · Gece okuması|29/56 · Reading nook
+30/56 · Çatı anteni|30/56 · Roof antenna
+31/56 · Mor saçak|31/56 · Violet eaves
+32/56 · Çiçek pazarı|32/56 · Flower market
+33/56 · Çay evi|33/56 · Tea house
+34/56 · Bambu terası|34/56 · Bamboo terrace
+35/56 · Bonsai odası|35/56 · Bonsai room
+36/56 · Çay balkonu|36/56 · Tea balcony
+37/56 · Meditasyon terası|37/56 · Meditation deck
+38/56 · Çay evi çatısı|38/56 · Tea roof
+39/56 · Tapınak kapısı|39/56 · Shrine gate
+40/56 · Seramik atölyesi|40/56 · Pottery studio
+41/56 · Porselen tezgâhı|41/56 · Porcelain stall
+42/56 · Müzik odası|42/56 · Music room
+43/56 · Rüzgâr çanları|43/56 · Wind chimes
+44/56 · Kurutma rafları|44/56 · Drying racks
+45/56 · İndigo kiremit|45/56 · Indigo tiles
+46/56 · Koi göleti|46/56 · Koi pond
+47/56 · Kırmızı köprü|47/56 · Red bridge
+48/56 · Şemsiye avlusu|48/56 · Umbrella court
+49/56 · Nehir kıyısı|49/56 · Riverside
+50/56 · Taş basamaklar|50/56 · Stepping stones
+51/56 · Nilüferler|51/56 · Lotus pond
+52/56 · Bambu çeşme|52/56 · Bamboo fountain
+53/56 · Batı durağı|53/56 · West stop
+54/56 · Doğu durağı|54/56 · East stop
+55/56 · Tapınak kulesi|55/56 · Shrine tower
+56/56 · Gözlem kulesi|56/56 · Lookout tower
 Paris Sokağı|Paris Street
 Sokağı izle|View street
 Kruvasan|Croissant

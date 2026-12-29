@@ -229,7 +229,7 @@ if(new URLSearchParams(location.search).get('debug')==='1'){
  })
  Object.defineProperty(window,'localStorage',{value:memory})
 }
-import('./js/main.js?v=147').catch(error=>{
+import('./js/main.js?v=148').catch(error=>{
  document.querySelector('#loading').textContent='Sahne açılamadı. İnternet bağlantısını ve WebGL desteğini kontrol edin.'
  console.error(error)
 })

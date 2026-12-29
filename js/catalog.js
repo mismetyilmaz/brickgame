@@ -3,6 +3,14 @@ import {parts} from './rules.js'
 import {choice} from './ui.js'
 const el=id=>document.getElementById(id)
 const symbols={
+ bamboo:'<path d="M16 2H24V30H16ZM13 7H27V10H13ZM13 24H27V27H13Z"/>',
+ sticks:'<path d="M2 9L38 12V15L2 12ZM2 23L38 19V22L2 26Z"/>',
+ lantern:'<rect x="13" y="1" width="14" height="30"/><ellipse cx="20" cy="16" rx="12" ry="13"/><path d="M9 13H31M9 19H31"/>',
+ bowl:'<path d="M3 10Q20 15 37 10Q31 29 20 29T3 10Z"/><ellipse cx="20" cy="10" rx="17" ry="5"/>',
+ sushi:'<rect x="6" y="14" width="28" height="11" rx="4"/><rect x="3" y="7" width="34" height="10" rx="5"/><path d="M13 8L10 16M21 8L18 16M29 8L26 16"/>',
+ koi:'<path d="M2 7L12 13Q27 1 38 16Q27 31 12 19L2 25Z"/><circle cx="31" cy="14" r="2" fill="#443333"/>',
+ umbrella:'<path d="M2 19Q20 -9 38 19H2ZM19 19H21V30H19Z"/>',
+ tile:'<path d="M2 21Q5 6 8 21Q11 6 14 21Q17 6 20 21Q23 6 26 21Q29 6 32 21Q35 6 38 21Z"/>',
  bike:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="7"/><circle cx="31" cy="21" r="7"/><path d="M9 21L15 11H27L19 21H9M19 21L14 7H10M31 21L26 6H31"/></g>',
  croissant:'<path d="M2 24Q4 5 20 5T38 24Q28 16 20 16T2 24M14 6L16 16M26 6L24 16"/>',
  flame:'<path d="M20 2 Q35 20 27 28 Q18 37 9 26 Q3 18 12 10 L15 18Z"/>',

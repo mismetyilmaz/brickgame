@@ -10,11 +10,14 @@ const chaletOrigins=[[-30, 0, -23], [-10, 0, -23], [10, 0, -23], [-30, 39, -23],
 const el=id=>document.getElementById(id)
 const streetTitles=["Dört ray kesimi", "Kiraz tramvayı", "Pastane", "Çizgili tente", "Piyanistin salonu", "Sardunya balkonu", "Dans salonu", "Arduvaz çatı", "Çiçekçi", "Gül sundurması", "Terzi odası", "Sarmaşık balkon", "Kış bahçesi", "Bakır çatı", "Sahaf", "Kitap vitrini", "Yazarın çalışma odası", "Okuma balkonu", "Harita odası", "Çatı pencereleri", "Kafe", "Kahve terası", "Fotoğraf stüdyosu", "Mavi balkon", "Ressamın çatı katı", "Paris bacaları", "Gazete büfesi", "Taş çeşme", "Park ve banklar", "Sokak piyanosu", "Kruvasan fırını", "Çay salonu", "Misafir odası", "Kubbeli kule", "Kestane ağacı", "Bisiklet parkı", "Plakçı", "Radyo odası", "Teraryum", "Lacivert kule", "Çınar ağacı", "Çiçek pazarı"]
 const streetOrigins=[[-40, 0, 0], [-8, 3, 0], [-40, 0, -24], [-40, 0, -10], [-40, 36, -24], [-40, 42, -10], [-40, 72, -24], [-40, 108, -24], [-20, 0, -24], [-20, 0, -10], [-20, 36, -24], [-20, 42, -10], [-20, 72, -24], [-20, 108, -24], [0, 0, -24], [0, 0, -10], [0, 36, -24], [0, 42, -10], [0, 72, -24], [0, 108, -24], [20, 0, -24], [20, 0, -10], [20, 36, -24], [20, 42, -10], [20, 72, -24], [20, 108, -24], [-40, 0, 4], [-20, 0, 4], [0, 0, 4], [20, 0, 4], [-60, 0, -24], [-60, 36, -24], [-60, 72, -24], [-60, 108, -24], [-60, 0, -10], [-60, 0, 4], [40, 0, -24], [40, 36, -24], [40, 72, -24], [40, 108, -24], [40, 0, -10], [40, 0, 4]]
+const japanTitles=["Islak raylar", "Hemzemin geçit", "Makinist kabini", "Yolcu vagonu", "Ramen ocağı", "Kırmızı noren", "Tatami salonu", "Çamaşır balkonu", "Çatı havalandırması", "Kızıl kiremit", "Sakura", "Sushi mutfağı", "Deniz fenerleri", "Futon odası", "Asılı saksılar", "Aşçının bahçesi", "Yeşim çatı", "Bambu korusu", "Gece marketi", "İçecek otomatı", "Retro konsol", "Neon tabela", "Su deposu", "Gece mavisi", "Taş fenerler", "Manga dükkânı", "Oyun makineleri", "Çizim masası", "Gece okuması", "Çatı anteni", "Mor saçak", "Çiçek pazarı", "Çay evi", "Bambu terası", "Bonsai odası", "Çay balkonu", "Meditasyon terası", "Çay evi çatısı", "Tapınak kapısı", "Seramik atölyesi", "Porselen tezgâhı", "Müzik odası", "Rüzgâr çanları", "Kurutma rafları", "İndigo kiremit", "Koi göleti", "Kırmızı köprü", "Şemsiye avlusu", "Nehir kıyısı", "Taş basamaklar", "Nilüferler", "Bambu çeşme", "Batı durağı", "Doğu durağı", "Tapınak kulesi", "Gözlem kulesi"]
+const japanOrigins=[[-40, 0, 0], [-7, 0, -2], [-16, 3, 0], [0, 3, 0], [-40, 0, -28], [-40, 0, -14], [-40, 36, -28], [-40, 42, -14], [-40, 72, -28], [-40, 102, -28], [-40, 0, 6], [-20, 0, -28], [-20, 0, -14], [-20, 36, -28], [-20, 42, -14], [-20, 72, -28], [-20, 102, -28], [-20, 0, 6], [0, 0, -28], [0, 0, -14], [0, 36, -28], [0, 42, -14], [0, 72, -28], [0, 102, -28], [0, 0, 6], [20, 0, -28], [20, 0, -14], [20, 36, -28], [20, 42, -14], [20, 72, -28], [20, 102, -28], [20, 0, 6], [-60, 0, -28], [-60, 0, -14], [-60, 36, -28], [-60, 42, -14], [-60, 72, -28], [-60, 102, -28], [-60, 0, 6], [40, 0, -28], [40, 0, -14], [40, 36, -28], [40, 42, -14], [40, 72, -28], [40, 102, -28], [40, 0, 6], [-60, 0, 20], [-40, 0, 20], [-20, 0, 20], [0, 0, 20], [20, 0, 20], [40, 0, 20], [-60, 0, -2], [40, 0, -2], [-60, 0, -42], [40, 0, -42]]
 export function cabin(pieces,refresh,street=false){
- const titles=street?streetTitles:chaletTitles,origins=street?streetOrigins:chaletOrigins
+ const japan=street==='ame'
+ const titles=japan?japanTitles:street?streetTitles:chaletTitles,origins=japan?japanOrigins:street?streetOrigins:chaletOrigins
  const watchLabel=street?'Sokağı izle':'Evi izle'
  const world=new T.Group()
- world.name=street?'Paris Sokağı':'Sonbahar Dağ Evi'
+ world.name=japan?'Yağmurlu Japon Sokağı':street?'Paris Sokağı':'Sonbahar Dağ Evi'
  const rows=titles.map((_,i)=>pieces.filter(p=>p.phase===i+1))
  const stages=new Map(),motion=new Map()
  const material=new T.MeshStandardMaterial({roughness:.4})
@@ -27,7 +30,7 @@ export function cabin(pieces,refresh,street=false){
   stage.name=titles[i]
   for(const target of rows[i]){
    const p=placedAt(target)
-   const key=target.motion||'fixed'
+   const key=target.motion||(japan&&target.type===35?'light':'fixed')
    if(!groups.has(key))groups.set(key,[])
    groups.get(key).push(p)
   }
@@ -35,16 +38,20 @@ export function cabin(pieces,refresh,street=false){
    // Four strips stacked on the build board form one continuous track.
    const strip=key.startsWith('rail')?Number(key.slice(4)):0
    const [x,y,z]=key==='cat'?[-31,4,-14]:origins[i]
-   const flame=['fire','oven','embers'].includes(key)
+   const flame=(japan&&group.every(p=>p.type===35))||['fire','oven','embers'].includes(key)
    const mesh=structure(group,flame?glow:material)
    const pivot=new T.Group()
    // The local work area starts at x=22, z=40 on the 64-stud board.
    const [cx,cy,cz]=key==='disc'?[15,15,5]:key==='chair'?[10,3,3]:[0,Math.min(...group.map(p=>p.y)),0]
    pivot.position.set(x+cx+strip*20,(y+cy)*unit,z+cz-strip*5)
    mesh.position.set(10-cx,-cy*unit,-8-cz)
+   if(key.startsWith('gate')){
+    pivot.position.y+=10*unit
+    pivot.position.z-=2
+   }
    pivot.name=key
    pivot.add(mesh);stage.add(pivot)
-   if(key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
+   if(key!=='light'&&key!=='fixed'&&!key.startsWith('rail'))motion.set(key,pivot)
   }
   stages.set(i,stage);world.add(stage)
  }
@@ -55,13 +62,28 @@ export function cabin(pieces,refresh,street=false){
  }
  function animate(){
   for(const [key,pivot] of motion){
-   if(key==='tram')pivot.position.x=-8+32*Math.sin(t*.34)
+   if(key.startsWith('car')){
+    const center=24*Math.tanh(2.6*Math.sin(t*.26))/Math.tanh(2.6)
+    pivot.position.x=center+(key==='car0'?-16:0)
+   }else if(key.startsWith('gate')){
+    // Keep both arms horizontal until the last carriage clears the crossing.
+    const u=T.MathUtils.smoothstep(Math.abs(Math.sin(t*.26)),.76,.98)
+    pivot.rotation.z=motion.has('car0')?1.35*u:1.35
+   }else if(key.startsWith('dish')){
+    const i=Number(key.slice(4))
+    const start=[0,4,8,12,20,24,28,32][i]
+    const d=(start+t*2.6)%40
+    const x=d<14?d:d<20?14:d<34?34-d:0
+    const z=d<14?0:d<20?d-14:d<34?6:40-d
+    pivot.position.x=origins[11][0]+x-(i<4?4*i:14-4*(i-4))
+    pivot.position.z=origins[11][2]+z-(i<4?0:6)
+   }else if(key==='tram')pivot.position.x=-8+32*Math.sin(t*.34)
    else if(key==='disc')pivot.rotation.y=-t*3.49
    else if(key==='chair')pivot.rotation.x=.05*Math.sin(t*1.25)
    else if(key==='cat')pivot.scale.y=1+.043*Math.sin(t*2.1)
    else pivot.scale.y=1+.16*Math.sin(t*7)+.1*Math.sin(t*11)
   }
-  glow.emissiveIntensity=(night?.88:.42)+.12*Math.sin(t*7)
+  glow.emissiveIntensity=japan?(night?.75:.18):(night?.88:.42)+.12*Math.sin(t*7)
  }
  function resetWatch(){
   restore=null
@@ -81,10 +103,11 @@ export function cabin(pieces,refresh,street=false){
      restore={eye:camera.position.clone(),at:controls.target.clone(),zoom:camera.zoom}
      watch.textContent='İnşaata dön'
      const h=street?50*world.scale.y:(phase<=4?14:phase<=7?26:38)*world.scale.y
-     if(street)controls.target.set(0,phase<=3?2:h/2,world.position.z-(phase<=3?0:6)*world.scale.z)
+     if(japan)controls.target.set(0,phase<=5?2:h/2,world.position.z-(phase<=5?0:5)*world.scale.z)
+     else if(street)controls.target.set(0,phase<=3?2:h/2,world.position.z-(phase<=3?0:6)*world.scale.z)
      else controls.target.set(phase===2?-20*world.scale.x:0,h/2,world.position.z-15*world.scale.z)
      camera.position.copy(controls.target).add(new T.Vector3(7,12,82))
-     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((street?(phase>31?126:88):phase===2?26:64)*world.scale.x)))
+     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,(camera.top-camera.bottom)/(h+22),(camera.right-camera.left)/((japan?(phase<=5?86:126):street?(phase>31?126:88):phase===2?26:64)*world.scale.x)))
     }
     camera.updateProjectionMatrix();controls.update();refresh()
    }
@@ -105,7 +128,7 @@ export function cabin(pieces,refresh,street=false){
    previous=shift=0
    resetWatch();watch.hidden=pause.hidden=count===0
    world.scale.setScalar(street?(done?.5:.42):done?.68:.49)
-   world.position.z=done?-4:-17
+   world.position.z=done?-4:japan?-20:-17
    animate();renderer.shadowMap.needsUpdate=true
    return true
   },

@@ -185,6 +185,9 @@ export async function panel(game,build){
  configure()
  el('labBody').hidden=false
  const params=new URLSearchParams(location.search)
+ if(params.get('ame')==='1'&&models.some(m=>m.living==='ame')){
+  model.value='ame.json';configure();stage.value='4';layers();run('last');return
+ }
  if(params.get('paris')==='1'&&models.some(m=>m.living==='paris')){
   model.value='paris.json';configure();stage.value='2';layers();run('last');return
  }

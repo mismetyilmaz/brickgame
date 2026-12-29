@@ -289,3 +289,15 @@ await update(0,1,{...p,x:60,z:60},true)
 await request(0,'',null)
 console.log('Paris tahta ve sepet sınırları geçti')
 
+
+const ame={file:'classic:ame.json',env:0}
+await request(0,'',{owner:uid(0),creator:uid(0),created:{'.sv':'timestamp'},last:{'.sv':'timestamp'},seats:{a:users[0].seat},settings:ame,board:{rev:0}})
+await request(0,'/start',{...ame,layout:'0'.repeat(180000)})
+await request(0,'/arrangement','f'.repeat(2679),false)
+await request(0,'/arrangement','f'.repeat(2678))
+await request(0,'/locks/p1',uid(0))
+await update(0,1,{...p,x:64},false)
+await update(0,1,{...p,x:60,z:60},true)
+await request(0,'',null)
+console.log('Japon sokağı tahta ve sepet sınırları geçti')
+

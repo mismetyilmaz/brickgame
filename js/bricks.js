@@ -21,7 +21,10 @@ let styles={}
 export function modelParts(map={}){
  styles=map
 }
+const japaneseParts={0:['bamboo','Bambu'],2:['sticks','Yemek çubuğu'],19:['sushi','Suşi'],22:['tile','Kavisli kiremit'],23:['bowl','Kâse'],25:['koi','Koi balığı'],26:['umbrella','Şemsiye'],35:['lantern','Kâğıt fener']}
 export function profile(type){
+ const special=japaneseParts[type]
+ if(special&&styles[type]===special[0])return special
  if(type===2&&styles[type]==='croissant')return ['croissant','Kruvasan']
  if(type===4&&styles[type]==='bike')return ['bike','Bisiklet']
  if(type===35&&styles[type]==='cup')return ['cup','Fincan']
@@ -49,6 +52,41 @@ export function geometry(type,covered=false){
    const a=i*Math.PI/4
    shapes.push(cylinder(.063,height-.24).translate(.41*Math.cos(a),.12,.41*Math.sin(a)))
   }
+ }
+ if(variant==='bamboo'||variant==='lantern'){
+  const lamp=variant==='lantern'
+  shapes[0]=lamp?new T.SphereGeometry(.48,12,8).toNonIndexed().translate(0,.47,0):cylinder(.28,height)
+  for(const y of [.02,.83])shapes.push(cylinder(.355,.09).translate(0,y,0))
+  if(lamp)for(const y of [.25,.47,.69])shapes.push(cylinder(y===.47?.49:.44,.045).translate(0,y,0))
+ }
+ if(variant==='sticks'){
+  shapes.length=0
+  for(const sign of [-1,1])shapes.push(cylinder(.097,2.91).rotateZ(Math.PI/2).translate(1.455,.1,0).rotateY(sign*.095).translate(0,0,sign*.25))
+ }
+ if(variant==='bowl'){
+  const outline=[[0,0],[.43,0],[.46,.12],[.72,.31],[.96,.74],[.96,.82],[.83,.82],[.62,.43],[.3,.23],[0,.23]]
+  shapes[0]=new T.LatheGeometry(outline.map(p=>new T.Vector2(...p)),20).toNonIndexed()
+  for(const x of [-.34,0,.34])shapes.push(new T.TorusGeometry(.27,.053,6,14).toNonIndexed().rotateX(1.57).translate(x,.54,0))
+ }
+ if(variant==='sushi'){
+  shapes[0]=new RoundedBoxGeometry(1.48,.34,.83,3,.16).translate(0,.17,0)
+  shapes.push(new RoundedBoxGeometry(1.86,.22,.9,3,.1).translate(0,.4,0))
+  for(let x=-.6;x<.7;x+=.4)shapes.push(new RoundedBoxGeometry(.06,.06,.8,1,.02).rotateY(.3).translate(x,.515,0))
+ }
+ if(variant==='tile'){
+  shapes.length=0
+  for(let x=-2.5;x<3;x++)shapes.push(cylinder(.485,.92).rotateX(Math.PI/2).translate(x,0,-.46))
+ }
+ if(variant==='koi'){
+  shapes[0]=new T.SphereGeometry(1,14,8).toNonIndexed().scale(1.38,.4,.58).translate(.46,.4,0)
+  for(const sign of [-1,1]){
+   shapes.push(new T.SphereGeometry(1,10,6).toNonIndexed().scale(.71,.14,.31).rotateY(-sign*.63).translate(-1.3,.34,sign*.32))
+   shapes.push(cylinder(.09,.11).translate(1.29,.64,sign*.26))
+  }
+ }
+ if(variant==='umbrella'){
+  shapes[0]=new T.ConeGeometry(1,.92,12).toNonIndexed().scale(2.92,1,.98).translate(0,.46,0)
+  shapes.push(cylinder(.12,1.08))
  }
  if(variant==='croissant'){
   shapes.length=0
@@ -134,7 +172,7 @@ export function geometry(type,covered=false){
   }
   shapes.push(new RoundedBoxGeometry(2.8,.22,.15,1,.045).translate(0,.13,0))
  }
- if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup'&&variant!=='bike'&&variant!=='croissant')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
+ if(!covered&&kind!=='Karo'&&variant!=='flame'&&variant!=='cup'&&variant!=='bike'&&variant!=='croissant'&&variant!=='sticks')for(let x=0;x<w;x++)for(let z=0;z<d;z++){
   if(kind==='Eğim'&&x)continue
   shapes.push((size===64?new T.CylinderGeometry(.276,.29,.175,12,1,false).toNonIndexed().translate(0,.0875,0):stud(.29,.175)).translate(x-(w-1)/2,height,z-(d-1)/2))
  }
